@@ -807,7 +807,7 @@ dependencies {
     cucumberJvm("io.cucumber:cucumber-java:7.18.1")
 }
 
-afterEvaluate {
+if (isCucumberRun) afterEvaluate {
     val compileSteps = tasks.named<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>(
         "compileDevBlackDebugAndroidTestKotlin"
     )
