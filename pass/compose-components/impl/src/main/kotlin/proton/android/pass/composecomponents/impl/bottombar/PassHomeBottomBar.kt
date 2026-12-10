@@ -18,21 +18,45 @@
 
 package proton.android.pass.composecomponents.impl.bottombar
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.BottomNavigation
-import androidx.compose.material.BottomNavigationItem
-import androidx.compose.material.Icon
-import androidx.compose.material.Surface
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -89,134 +113,202 @@ fun HomeBottomBarContent(
         .calculateBottomPadding()
 
     val bottomPadding by animateDpAsState(
-        targetValue = if (isKeyboardAffectingBottom) 0.dp else navigationBarsPadding,
-        animationSpec = tween(durationMillis = 300),
+        targetValue = if (isKeyboardAffectingBottom) 8.dp else navigationBarsPadding + 10.dp,
+        animationSpec = tween(durationMillis = 260),
         label = "BottomBarPadding"
     )
 
-    BottomNavigation(
-        modifier = modifier,
-        backgroundColor = PassTheme.colors.bottomBarBackground
+    val colorScheme = MaterialTheme.colorScheme
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(Color.Transparent)
+            .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = bottomPadding),
+        contentAlignment = Alignment.Center
     ) {
-        if (showExplore) {
-            BottomNavigationItem(
-                modifier = Modifier.padding(bottom = bottomPadding),
-                selected = selection == BottomBarSelection.Home,
-                selectedContentColor = PassTheme.colors.interactionNormMajor2,
-                unselectedContentColor = PassTheme.colors.textNorm,
-                onClick = { onEvent(HomeBottomBarEvent.OnHomeSelected) },
-                icon = {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_proton_list_bullets),
-                        contentDescription = stringResource(CompR.string.bottom_bar_list_items_icon_content_description)
-                    )
-                }
-            )
+        Surface(
+            shape = RoundedCornerShape(32.dp),
+            color = colorScheme.surfaceContainerHigh,
+            tonalElevation = 3.dp,
+            shadowElevation = 6.dp,
+            border = BorderStroke(1.dp, colorScheme.outlineVariant.copy(alpha = 0.45f))
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(64.dp)
+                    .padding(horizontal = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                if (showExplore) {
+                    ExpressiveNavPillItem(
+                        selected = selection == BottomBarSelection.Home,
+                        onClick = { onEvent(HomeBottomBarEvent.OnHomeSelected) }
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_proton_list_bullets),
+                            contentDescription = stringResource(CompR.string.bottom_bar_list_items_icon_content_description)
+                        )
+                    }
 
-            BottomNavigationItem(
-                modifier = Modifier.padding(bottom = bottomPadding),
-                selected = selection == BottomBarSelection.SecurityCenter,
-                selectedContentColor = PassTheme.colors.interactionNormMajor2,
-                unselectedContentColor = PassTheme.colors.textNorm,
-                onClick = { onEvent(HomeBottomBarEvent.OnSecurityCenterSelected) },
-                icon = {
-                    PassHomeBottomBarMonitorIcon(
-                        planType = planType,
-                        monitorStatus = monitorStatus
-                    )
-                }
-            )
+                    ExpressiveNavPillItem(
+                        selected = selection == BottomBarSelection.SecurityCenter,
+                        onClick = { onEvent(HomeBottomBarEvent.OnSecurityCenterSelected) }
+                    ) {
+                        PassHomeBottomBarMonitorIcon(
+                            planType = planType,
+                            monitorStatus = monitorStatus
+                        )
+                    }
 
-            BottomNavigationItem(
-                modifier = Modifier.padding(bottom = bottomPadding),
-                selected = selection == BottomBarSelection.ItemCreate,
-                selectedContentColor = PassTheme.colors.interactionNormMajor2,
-                unselectedContentColor = PassTheme.colors.textNorm,
-                onClick = { onEvent(HomeBottomBarEvent.OnNewItemSelected) },
-                icon = {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_proton_plus),
-                        contentDescription = stringResource(CompR.string.bottom_bar_add_item_icon_content_description)
+                    ExpressiveCreatePillButton(
+                        onClick = { onEvent(HomeBottomBarEvent.OnNewItemSelected) }
                     )
-                }
-            )
 
-            BottomNavigationItem(
-                modifier = Modifier.padding(bottom = bottomPadding),
-                selected = selection == BottomBarSelection.Explore,
-                selectedContentColor = PassTheme.colors.interactionNormMajor2,
-                unselectedContentColor = PassTheme.colors.textNorm,
-                onClick = { onEvent(HomeBottomBarEvent.OnExploreSelected) },
-                icon = {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_proton_grid_2),
-                        contentDescription = stringResource(CompR.string.bottom_bar_explore_icon_content_description)
+                    ExpressiveNavPillItem(
+                        selected = selection == BottomBarSelection.Explore,
+                        onClick = { onEvent(HomeBottomBarEvent.OnExploreSelected) }
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_proton_grid_2),
+                            contentDescription = stringResource(CompR.string.bottom_bar_explore_icon_content_description)
+                        )
+                    }
+
+                    ExpressiveNavPillItem(
+                        modifier = Modifier.testTag(BottomBarTestTag.PROFILE_TEST_TAG),
+                        selected = selection == BottomBarSelection.Profile,
+                        onClick = { onEvent(HomeBottomBarEvent.OnProfileSelected) }
+                    ) {
+                        ProfileBottomBarIcon(planType = planType)
+                    }
+                } else {
+                    ExpressiveNavPillItem(
+                        selected = selection == BottomBarSelection.Home,
+                        onClick = { onEvent(HomeBottomBarEvent.OnHomeSelected) }
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_proton_list_bullets),
+                            contentDescription = stringResource(CompR.string.bottom_bar_list_items_icon_content_description)
+                        )
+                    }
+
+                    ExpressiveCreatePillButton(
+                        onClick = { onEvent(HomeBottomBarEvent.OnNewItemSelected) }
                     )
-                }
-            )
 
-            BottomNavigationItem(
-                selected = selection == BottomBarSelection.Profile,
-                selectedContentColor = PassTheme.colors.interactionNormMajor2,
-                unselectedContentColor = PassTheme.colors.textNorm,
-                onClick = { onEvent(HomeBottomBarEvent.OnProfileSelected) },
-                icon = {
-                    ProfileBottomBarIcon(planType = planType)
-                },
-                modifier = Modifier.padding(bottom = bottomPadding).testTag(BottomBarTestTag.PROFILE_TEST_TAG)
-            )
-        } else {
-            BottomNavigationItem(
-                modifier = Modifier.padding(bottom = bottomPadding),
-                selected = selection == BottomBarSelection.Home,
-                selectedContentColor = PassTheme.colors.interactionNormMajor2,
-                unselectedContentColor = PassTheme.colors.textNorm,
-                onClick = { onEvent(HomeBottomBarEvent.OnHomeSelected) },
-                icon = {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_proton_list_bullets),
-                        contentDescription = stringResource(CompR.string.bottom_bar_list_items_icon_content_description)
-                    )
-                }
-            )
+                    ExpressiveNavPillItem(
+                        selected = selection == BottomBarSelection.SecurityCenter,
+                        onClick = { onEvent(HomeBottomBarEvent.OnSecurityCenterSelected) }
+                    ) {
+                        PassHomeBottomBarMonitorIcon(
+                            planType = planType,
+                            monitorStatus = monitorStatus
+                        )
+                    }
 
-            BottomNavigationItem(
-                modifier = Modifier.padding(bottom = bottomPadding),
-                selected = selection == BottomBarSelection.ItemCreate,
-                selectedContentColor = PassTheme.colors.interactionNormMajor2,
-                unselectedContentColor = PassTheme.colors.textNorm,
-                onClick = { onEvent(HomeBottomBarEvent.OnNewItemSelected) },
-                icon = {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_proton_plus),
-                        contentDescription = stringResource(CompR.string.bottom_bar_add_item_icon_content_description)
-                    )
+                    ExpressiveNavPillItem(
+                        modifier = Modifier.testTag(BottomBarTestTag.PROFILE_TEST_TAG),
+                        selected = selection == BottomBarSelection.Profile,
+                        onClick = { onEvent(HomeBottomBarEvent.OnProfileSelected) }
+                    ) {
+                        ProfileBottomBarIcon(planType = planType)
+                    }
                 }
-            )
+            }
+        }
+    }
+}
 
-            BottomNavigationItem(
-                modifier = Modifier.padding(bottom = bottomPadding),
-                selected = selection == BottomBarSelection.SecurityCenter,
-                selectedContentColor = PassTheme.colors.interactionNormMajor2,
-                unselectedContentColor = PassTheme.colors.textNorm,
-                onClick = { onEvent(HomeBottomBarEvent.OnSecurityCenterSelected) },
-                icon = {
-                    PassHomeBottomBarMonitorIcon(
-                        planType = planType,
-                        monitorStatus = monitorStatus
-                    )
+@Composable
+private fun ExpressiveNavPillItem(
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    icon: @Composable () -> Unit
+) {
+    val haptic = LocalHapticFeedback.current
+    val colorScheme = MaterialTheme.colorScheme
+    val pillWidth by animateDpAsState(
+        targetValue = if (selected) 58.dp else 44.dp,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMediumLow
+        ),
+        label = "NavPillWidth"
+    )
+    val iconScale by animateFloatAsState(
+        targetValue = if (selected) 1.08f else 1f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMedium
+        ),
+        label = "NavIconScale"
+    )
+    val pillColor by animateColorAsState(
+        targetValue = if (selected) colorScheme.secondaryContainer else Color.Transparent,
+        animationSpec = tween(durationMillis = 220),
+        label = "NavPillColor"
+    )
+    val contentColor by animateColorAsState(
+        targetValue = if (selected) colorScheme.onSecondaryContainer else colorScheme.onSurfaceVariant,
+        animationSpec = tween(durationMillis = 220),
+        label = "NavContentColor"
+    )
+
+    Box(
+        modifier = modifier
+            .width(pillWidth)
+            .height(44.dp)
+            .clip(RoundedCornerShape(22.dp))
+            .background(pillColor)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onClick()
                 }
-            )
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        CompositionLocalProvider(
+            LocalContentColor provides contentColor,
+            androidx.compose.material.LocalContentColor provides contentColor
+        ) {
+            Box(modifier = Modifier.scale(iconScale)) {
+                icon()
+            }
+        }
+    }
+}
 
-            BottomNavigationItem(
-                selected = selection == BottomBarSelection.Profile,
-                selectedContentColor = PassTheme.colors.interactionNormMajor2,
-                unselectedContentColor = PassTheme.colors.textNorm,
-                onClick = { onEvent(HomeBottomBarEvent.OnProfileSelected) },
-                icon = {
-                    ProfileBottomBarIcon(planType = planType)
-                },
-                modifier = Modifier.padding(bottom = bottomPadding).testTag(BottomBarTestTag.PROFILE_TEST_TAG)
+@Composable
+private fun ExpressiveCreatePillButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val haptic = LocalHapticFeedback.current
+    val colorScheme = MaterialTheme.colorScheme
+
+    Surface(
+        modifier = modifier
+            .size(width = 52.dp, height = 44.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .clickable {
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                onClick()
+            },
+        shape = RoundedCornerShape(18.dp),
+        color = colorScheme.primaryContainer,
+        contentColor = colorScheme.onPrimaryContainer
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                painter = painterResource(R.drawable.ic_proton_plus),
+                contentDescription = stringResource(CompR.string.bottom_bar_add_item_icon_content_description)
             )
         }
     }

@@ -157,7 +157,7 @@ if (isCucumberRun) {
 val jobId: Int = System.getenv("CI_JOB_ID")?.take(3)?.toInt() ?: 0
 val appVersionName: String = "1.43.0"
 val appVersionCode: Int = versionCode(appVersionName)
-val archivesBaseName = "ProtonPass-$appVersionName"
+val archivesBaseName = "Positron-$appVersionName"
 
 fun versionCode(versionName: String): Int {
     val segment = versionName.split('.').map { it.toInt() }
@@ -179,7 +179,7 @@ android {
     namespace = "proton.android.pass"
 
     defaultConfig {
-        applicationId = "proton.android.pass"
+        applicationId = "dev.altsquad.positron"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = appVersionCode
@@ -283,7 +283,6 @@ android {
         }
         create("fdroid") {
             dimension = "version"
-            applicationIdSuffix = ".fdroid"
             buildConfigField("Boolean", "ALLOW_SCREENSHOTS_DEFAULT_VALUE", "false")
             proguardFiles.add(file("fdroid-no-obfuscate.pro"))
         }
@@ -387,7 +386,7 @@ android {
         val flavorName = variant.flavorName
         val originalNameFlavors = listOf("playProd", "questProd", "fdroidProd", "nogmsProd")
         if (flavorName !in originalNameFlavors) {
-            val appName = "($flavorName) Proton Pass"
+            val appName = "($flavorName) Positron"
             variant.resValue("string", "app_name", appName)
             variant.resValue("string", "autofill_service_name", appName)
         }

@@ -37,15 +37,15 @@ data class PassShapes(
     companion object {
         val Default: PassShapes = PassShapes(
             bottomsheetShape = RoundedCornerShape(
-                topStart = Radius.medium,
-                topEnd = Radius.medium,
+                topStart = 28.dp,
+                topEnd = 28.dp,
                 bottomStart = 0.dp,
                 bottomEnd = 0.dp
             ),
-            containerInputShape = RoundedCornerShape(Radius.medium),
-            squircleSmallShape = RoundedCornerShape(Radius.small),
-            squircleMediumShape = RoundedCornerShape(Radius.medium),
-            squircleMediumLargeShape = RoundedCornerShape(Radius.medium + Radius.small)
+            containerInputShape = RoundedCornerShape(20.dp),
+            squircleSmallShape = RoundedCornerShape(12.dp),
+            squircleMediumShape = RoundedCornerShape(20.dp),
+            squircleMediumLargeShape = RoundedCornerShape(24.dp)
         )
     }
 }
