@@ -42,7 +42,10 @@ import proton.android.pass.commonui.api.ThemedBooleanPreviewProvider
 import proton.android.pass.commonui.api.applyIf
 import proton.android.pass.composecomponents.impl.container.Circle
 import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
+import androidx.compose.ui.graphics.Color
+import me.proton.core.presentation.R as CoreR
 import proton.android.pass.composecomponents.impl.icon.PassPlusIcon
+import proton.android.pass.composecomponents.impl.setting.PastelMenuIcon
 import proton.android.pass.composecomponents.impl.R as CompR
 
 @Composable
@@ -66,11 +69,20 @@ internal fun ProfileSecureLinksSection(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(
-            text = stringResource(R.string.profile_option_secure_links),
-            style = ProtonTheme.typography.defaultWeak,
-            color = PassTheme.colors.textNorm
-        )
+        Row(
+            modifier = Modifier.weight(1f),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            PastelMenuIcon(
+                iconRes = CoreR.drawable.ic_proton_link,
+                tint = Color(0xFFFFCA28)
+            )
+            Text(
+                text = stringResource(R.string.profile_option_secure_links),
+                style = ProtonTheme.typography.defaultWeak,
+                color = PassTheme.colors.textNorm
+            )
+        }
 
         if (shouldShowPlusIcon) {
             PassPlusIcon()

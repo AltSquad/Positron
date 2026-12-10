@@ -21,8 +21,7 @@ package proton.android.pass.features.password.bottomsheet
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.Slider
-import androidx.compose.material.SliderDefaults
+import proton.android.pass.composecomponents.impl.setting.MoltenSlider
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
@@ -81,15 +80,10 @@ internal fun GeneratePasswordSliderRow(
             style = ProtonTheme.typography.defaultSmallNorm
         )
 
-        Slider(
+        MoltenSlider(
             modifier = Modifier.weight(weight = SLIDER_WEIGHT_CONTENT),
             value = sliderValue,
             valueRange = sliderValueRange,
-            colors = SliderDefaults.colors(
-                thumbColor = PassTheme.colors.loginInteractionNormMajor1,
-                activeTrackColor = PassTheme.colors.loginInteractionNormMajor1,
-                inactiveTrackColor = PassTheme.colors.loginInteractionNormMinor1
-            ),
             onValueChange = { newValue ->
                 sliderValue = newValue
                 onValueChange(newValue.div(normalizationCoefficient).toInt())

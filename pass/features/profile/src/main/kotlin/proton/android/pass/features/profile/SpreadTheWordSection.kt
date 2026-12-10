@@ -39,6 +39,9 @@ import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
 import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
 import proton.android.pass.composecomponents.impl.form.PassDivider
+import androidx.compose.ui.graphics.Color
+import me.proton.core.presentation.R as CoreR
+import proton.android.pass.composecomponents.impl.setting.PastelMenuIcon
 import proton.android.pass.composecomponents.impl.setting.SettingOption
 
 @Composable
@@ -58,12 +61,9 @@ internal fun SpreadTheWordSection(
             SettingOption(
                 text = stringResource(R.string.profile_option_tell_a_friend),
                 leadingIcon = {
-                    Image(
-                        modifier = Modifier
-                            .size(36.dp)
-                            .padding(end = Spacing.small),
-                        painter = painterResource(R.drawable.ic_tell_a_friend),
-                        contentDescription = null
+                    PastelMenuIcon(
+                        iconRes = CoreR.drawable.ic_proton_paper_plane,
+                        tint = Color(0xFF4FC3F7)
                     )
                 },
                 onClick = onTellAFriendClick
@@ -72,12 +72,9 @@ internal fun SpreadTheWordSection(
             SettingOption(
                 text = stringResource(R.string.profile_option_rating),
                 leadingIcon = {
-                    Image(
-                        modifier = Modifier
-                            .size(36.dp)
-                            .padding(end = Spacing.small),
-                        painter = painterResource(R.drawable.ic_rate),
-                        contentDescription = null
+                    PastelMenuIcon(
+                        iconRes = CoreR.drawable.ic_proton_heart,
+                        tint = Color(0xFFF06292)
                     )
                 },
                 onClick = onRateAppClick

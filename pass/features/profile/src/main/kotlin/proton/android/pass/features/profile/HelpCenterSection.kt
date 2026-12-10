@@ -34,6 +34,9 @@ import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
 import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
 import proton.android.pass.composecomponents.impl.form.PassDivider
+import androidx.compose.ui.graphics.Color
+import me.proton.core.presentation.R as CoreR
+import proton.android.pass.composecomponents.impl.setting.PastelMenuIcon
 import proton.android.pass.composecomponents.impl.setting.SettingOption
 
 @Composable
@@ -54,23 +57,47 @@ fun HelpCenterProfileSection(
         ) {
             SettingOption(
                 text = stringResource(R.string.profile_option_autofill_troubleshooting),
+                leadingIcon = {
+                    PastelMenuIcon(
+                        iconRes = CoreR.drawable.ic_proton_question_circle,
+                        tint = Color(0xFF64B5F6)
+                    )
+                },
                 onClick = onAutofillTroubleshootingClick
             )
             PassDivider()
             SettingOption(
                 text = stringResource(R.string.profile_option_feedback),
+                leadingIcon = {
+                    PastelMenuIcon(
+                        iconRes = CoreR.drawable.ic_proton_speech_bubble,
+                        tint = Color(0xFFFFB74D)
+                    )
+                },
                 onClick = onFeedbackClick
             )
             PassDivider()
             SettingOption(
                 text = stringResource(R.string.profile_option_import_export),
                 isLink = true,
+                leadingIcon = {
+                    PastelMenuIcon(
+                        iconRes = CoreR.drawable.ic_proton_arrow_in_to_rectangle,
+                        tint = Color(0xFF81C784)
+                    )
+                },
                 onClick = onImportExportClick
             )
             PassDivider()
             SettingOption(
                 text = stringResource(R.string.profile_option_tutorial),
                 isLink = true,
+                leadingIcon = {
+                    PastelMenuIcon(
+                        iconRes = CoreR.drawable.ic_proton_lightbulb,
+                        tint = Color(0xFFBA68C8)
+                    )
+                },
                 onClick = onTutorialClick
             )
         }

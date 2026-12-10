@@ -36,8 +36,7 @@ import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Divider
 import androidx.compose.material.OutlinedButton
 import androidx.compose.material.Surface
-import androidx.compose.material.Switch
-import androidx.compose.material.SwitchDefaults
+import proton.android.pass.composecomponents.impl.setting.MoltenSwitch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -208,12 +207,9 @@ private fun SharedItemsToggleRow(
             overflow = TextOverflow.Ellipsis
         )
 
-        Switch(
+        MoltenSwitch(
             checked = isChecked,
-            onCheckedChange = onToggle,
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = PassTheme.colors.interactionNormMajor1
-            )
+            onCheckedChange = onToggle
         )
     }
 }
@@ -244,12 +240,9 @@ private fun VaultToggleRow(vault: VaultConfigItem, onToggle: (Boolean) -> Unit) 
             overflow = TextOverflow.Ellipsis
         )
 
-        Switch(
+        MoltenSwitch(
             checked = vault.offlineEnabled,
-            onCheckedChange = onToggle,
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = PassTheme.colors.interactionNormMajor1
-            )
+            onCheckedChange = onToggle
         )
     }
 }
@@ -272,12 +265,9 @@ private fun ToggleRow(
             text = text
         )
 
-        Switch(
+        MoltenSwitch(
             checked = isChecked,
-            onCheckedChange = onToggle,
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = PassTheme.colors.interactionNormMajor1
-            )
+            onCheckedChange = onToggle
         )
     }
 }

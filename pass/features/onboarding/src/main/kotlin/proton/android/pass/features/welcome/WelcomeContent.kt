@@ -39,6 +39,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Surface
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -173,7 +174,7 @@ internal fun WelcomeContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = Spacing.medium),
-                    color = PassPalette.Indigo,
+                    color = MaterialTheme.colorScheme.primary,
                     elevation = ButtonDefaults.elevation(0.dp),
                     onClick = onSignUp
                 ) {
@@ -200,9 +201,9 @@ internal fun WelcomeContent(
                 }
             }
         }
-        Image.Default(
+        Text.Body3Weak(
             modifier = Modifier.padding(Spacing.medium),
-            id = R.drawable.proton_privacy_by_default_small
+            text = "Positron  •  AltSquad"
         )
     }
 }

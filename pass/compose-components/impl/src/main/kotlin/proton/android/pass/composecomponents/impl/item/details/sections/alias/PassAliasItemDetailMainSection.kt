@@ -31,8 +31,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.Icon
-import androidx.compose.material.Switch
-import androidx.compose.material.SwitchDefaults
+import proton.android.pass.composecomponents.impl.setting.MoltenSwitch
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -191,7 +190,7 @@ private fun PassAliasItemDetailAddressRow(
                         color = itemColors.norm
                     )
                 } else {
-                    Switch(
+                    MoltenSwitch(
                         checked = isAliasEnabled,
                         onCheckedChange = {
                             onEvent(
@@ -199,11 +198,7 @@ private fun PassAliasItemDetailAddressRow(
                                     field = AliasItemAction.ToggleAlias(shareId, itemId, it)
                                 )
                             )
-                        },
-                        colors = SwitchDefaults.colors(
-                            checkedThumbColor = itemColors.norm,
-                            checkedTrackColor = itemColors.majorPrimary
-                        )
+                        }
                     )
                 }
             }

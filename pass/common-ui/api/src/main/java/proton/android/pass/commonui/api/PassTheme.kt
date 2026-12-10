@@ -30,6 +30,8 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Brush
@@ -153,6 +155,13 @@ fun PassTheme(
 ) {
     val context = LocalContext.current
     val isScreenshot = LocalIsScreenshotTest.current
+    if (!isScreenshot) {
+        remember(context) {
+            AppearanceStore.init(context)
+            true
+        }
+    }
+    val appearanceConfig by AppearanceStore.config.collectAsState()
     val colorScheme = remember(isDark, isScreenshot, context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !isScreenshot) {
             if (isDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
@@ -174,7 +183,8 @@ fun PassTheme(
             LocalPassDimens provides passDimens,
             LocalPassShapes provides passShapes,
             LocalPassTypography provides passTypography,
-            LocalDark provides isDark
+            LocalDark provides isDark,
+            LocalAppearanceConfig provides appearanceConfig
         ) {
             ProtonTheme(
                 isDark = isDark,

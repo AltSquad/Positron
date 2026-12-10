@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_appearance_title">Внешний вид</string>
+    <string name="profile_appearance_subtitle">Настройка интерфейса Positron в стиле MoltenGram</string>
+    <string name="profile_appearance_preview">Предпросмотр</string>
+    <string name="profile_appearance_navbar">Нижняя панель</string>
+    <string name="profile_appearance_navbar_expressive">Expressive</string>
+    <string name="profile_appearance_navbar_md3">Обычная MD3</string>
+    <string name="profile_appearance_switch">Стиль переключателей</string>
+    <string name="profile_appearance_switch_expressive">Expressive</string>
+    <string name="profile_appearance_switch_md3">Material 3</string>
+    <string name="profile_appearance_switch_molten">Molten</string>
+    <string name="profile_appearance_switch_default">Обычный</string>
+    <string name="profile_appearance_slider">Стиль слайдеров</string>
+    <string name="profile_appearance_slider_expressive">Expressive</string>
+    <string name="profile_appearance_slider_md3">Обычный MD3</string>
+    <string name="profile_appearance_slider_pill">Molten Pill</string>
+    <string name="profile_appearance_pastel_icons">Круглые пастельные иконки меню</string>
+</resources>

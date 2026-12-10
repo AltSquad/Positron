@@ -40,6 +40,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -71,6 +72,8 @@ import proton.android.pass.commonpresentation.api.bars.bottom.home.presentation.
 import proton.android.pass.commonpresentation.api.bars.bottom.home.presentation.HomeBottomBarState
 import proton.android.pass.commonpresentation.api.bars.bottom.home.presentation.HomeBottomBarViewModel
 import proton.android.pass.commonpresentation.impl.bars.bottom.home.presentation.HomeBottomBarViewModelImpl
+import proton.android.pass.commonui.api.LocalAppearanceConfig
+import proton.android.pass.commonui.api.NavBarStyle
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.ThemePreviewProvider
 import proton.android.pass.domain.PlanType
@@ -119,26 +122,38 @@ fun HomeBottomBarContent(
     )
 
     val colorScheme = MaterialTheme.colorScheme
+    val navBarStyle = LocalAppearanceConfig.current.navBarStyle
+    val isExpressive = navBarStyle == NavBarStyle.EXPRESSIVE
 
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(Color.Transparent)
-            .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = bottomPadding),
+            .background(if (isExpressive) Color.Transparent else colorScheme.surfaceContainer)
+            .then(
+                if (isExpressive) {
+                    Modifier.padding(start = 20.dp, end = 20.dp, top = 6.dp, bottom = bottomPadding)
+                } else {
+                    Modifier.padding(bottom = if (isKeyboardAffectingBottom) 0.dp else navigationBarsPadding)
+                }
+            ),
         contentAlignment = Alignment.Center
     ) {
         Surface(
-            shape = RoundedCornerShape(32.dp),
-            color = colorScheme.surfaceContainerHigh,
+            shape = if (isExpressive) RoundedCornerShape(30.dp) else RoundedCornerShape(0.dp),
+            color = if (isExpressive) colorScheme.surfaceContainerHigh else colorScheme.surfaceContainer,
             tonalElevation = 3.dp,
-            shadowElevation = 6.dp,
-            border = BorderStroke(1.dp, colorScheme.outlineVariant.copy(alpha = 0.45f))
+            shadowElevation = if (isExpressive) 8.dp else 0.dp,
+            border = if (isExpressive) {
+                BorderStroke(1.dp, colorScheme.outlineVariant.copy(alpha = 0.25f))
+            } else {
+                null
+            }
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(64.dp)
-                    .padding(horizontal = 8.dp),
+                    .height(if (isExpressive) 60.dp else 68.dp)
+                    .padding(horizontal = if (isExpressive) 8.dp else 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
@@ -293,17 +308,18 @@ private fun ExpressiveCreatePillButton(
     val haptic = LocalHapticFeedback.current
     val colorScheme = MaterialTheme.colorScheme
 
+    val isExpressive = LocalAppearanceConfig.current.navBarStyle == NavBarStyle.EXPRESSIVE
     Surface(
         modifier = modifier
-            .size(width = 52.dp, height = 44.dp)
-            .clip(RoundedCornerShape(18.dp))
+            .size(width = if (isExpressive) 48.dp else 52.dp, height = if (isExpressive) 42.dp else 40.dp)
+            .clip(if (isExpressive) CircleShape else RoundedCornerShape(16.dp))
             .clickable {
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 onClick()
             },
-        shape = RoundedCornerShape(18.dp),
-        color = colorScheme.primaryContainer,
-        contentColor = colorScheme.onPrimaryContainer
+        shape = if (isExpressive) CircleShape else RoundedCornerShape(16.dp),
+        color = if (isExpressive) colorScheme.primary else colorScheme.primaryContainer,
+        contentColor = if (isExpressive) colorScheme.onPrimary else colorScheme.onPrimaryContainer
     ) {
         Box(contentAlignment = Alignment.Center) {
             Icon(

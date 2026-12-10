@@ -8,7 +8,7 @@
   <string name="action_restart">Перезапустити</string>
   <string name="shortcut_share_logs_title">Поділитися журналом</string>
   <string name="shortcut_share_logs_confirmation_title">Поділитися діагностичними журналами?</string>
-  <string name="shortcut_share_logs_confirmation_message">Це відкриє ваш поштовий застосунок для надсилання діагностичних журналів Proton Pass. Дані сховища не додаються.</string>
+  <string name="shortcut_share_logs_confirmation_message">Це відкриє ваш поштовий застосунок для надсилання діагностичних журналів Positron. Дані сховища не додаються.</string>
   <string name="no_account_found">Не знайдено облікового запису</string>
   <string name="no_session_found">Сеанс не знайдено</string>
   <string name="auth_with_extra_password_failed">Не вдалося увійти з додатковим паролем</string>

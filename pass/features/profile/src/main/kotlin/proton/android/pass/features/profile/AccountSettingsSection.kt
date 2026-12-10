@@ -28,6 +28,9 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.ThemePreviewProvider
 import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
+import androidx.compose.material3.MaterialTheme
+import me.proton.core.presentation.R as CoreR
+import proton.android.pass.composecomponents.impl.setting.PastelMenuIcon
 import proton.android.pass.composecomponents.impl.setting.SettingOption
 
 @Composable
@@ -41,6 +44,12 @@ internal fun AccountProfileSection(
     ) {
         SettingOption(
             text = stringResource(R.string.profile_option_settings),
+            leadingIcon = {
+                PastelMenuIcon(
+                    iconRes = CoreR.drawable.ic_proton_cog_wheel,
+                    tint = MaterialTheme.colorScheme.secondary
+                )
+            },
             onClick = onSettingsClick
         )
     }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_appearance_title">Appearance</string>
+    <string name="profile_appearance_subtitle">Customize Positron MD3 Expressive UI</string>
+    <string name="profile_appearance_preview">Live preview</string>
+    <string name="profile_appearance_navbar">Bottom navigation bar</string>
+    <string name="profile_appearance_navbar_expressive">Expressive</string>
+    <string name="profile_appearance_navbar_md3">Default MD3</string>
+    <string name="profile_appearance_switch">Switch style</string>
+    <string name="profile_appearance_switch_expressive">Expressive</string>
+    <string name="profile_appearance_switch_md3">Material 3</string>
+    <string name="profile_appearance_switch_molten">Molten</string>
+    <string name="profile_appearance_switch_default">Default</string>
+    <string name="profile_appearance_slider">Slider style</string>
+    <string name="profile_appearance_slider_expressive">Expressive</string>
+    <string name="profile_appearance_slider_md3">Default MD3</string>
+    <string name="profile_appearance_slider_pill">Molten Pill</string>
+    <string name="profile_appearance_pastel_icons">Pastel round menu icons</string>
+</resources>

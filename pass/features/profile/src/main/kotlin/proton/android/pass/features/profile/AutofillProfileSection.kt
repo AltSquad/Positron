@@ -33,6 +33,9 @@ import me.proton.core.compose.theme.captionWeak
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.ThemePreviewProvider
 import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
+import androidx.compose.ui.graphics.Color
+import me.proton.core.presentation.R as CoreR
+import proton.android.pass.composecomponents.impl.setting.PastelMenuIcon
 import proton.android.pass.composecomponents.impl.setting.SettingToggle
 
 @Composable
@@ -51,6 +54,12 @@ fun AutofillProfileSection(
             SettingToggle(
                 text = stringResource(R.string.profile_option_autofill),
                 isChecked = isChecked,
+                leadingIcon = {
+                    PastelMenuIcon(
+                        iconRes = CoreR.drawable.ic_proton_bolt,
+                        tint = Color(0xFF4CAF87)
+                    )
+                },
                 onClick = { onClick(isChecked) }
             )
         }
