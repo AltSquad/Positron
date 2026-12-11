@@ -3,7 +3,7 @@
   <string name="title_settings">Asetukset</string>
   <string name="settings_autofill_section_title">Automaattitäyttö</string>
   <string name="settings_autofill_preference_title">Automaattitäyttö</string>
-  <string name="settings_autofill_preference_description">Kirjaudu nopeasti ja helposti antamalla Proton Passin täyttää käyttäjätunnuksesi ja salasanasi.</string>
+  <string name="settings_autofill_preference_description">Kirjaudu nopeasti ja helposti antamalla Positronin täyttää käyttäjätunnuksesi ja salasanasi.</string>
   <string name="settings_authentication_section_title">Tunnistautuminen</string>
   <string name="settings_authentication_preference_title">Sormenjälkilukitus</string>
   <string name="settings_authentication_preference_description_enabled">Avaa sovellus nopeasti ja turvallisesti sormenjäljellä.</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Popup (syöttökentän yläpuolella)</string>
   <string name="settings_autofill_display_subtitle">Tekstinsisäinen tila vaatii yhteensopivan näppäimistön (esim. Gboardin). Jos sitä ei tueta, ponnahdusikkunatilaa käytetään automaattisesti.</string>
   <string name="settings_autosave_prompt_title">Kehote automaattista tallennusta varten</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass pyytää sinua tallentamaan tai päivittämään kirjautumistiedot</string>
+  <string name="settings_autosave_prompt_subtitle">Positron pyytää sinua tallentamaan tai päivittämään kirjautumistiedot</string>
   <string name="settings_offline_attachments_section_title">Offline attachments</string>
   <string name="settings_offline_attachments_download_all">Make attachments available offline</string>
   <string name="settings_offline_attachments_cellular">Download also on cellular data</string>

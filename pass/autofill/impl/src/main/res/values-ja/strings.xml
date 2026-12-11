@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="autofill_authenticate_prompt">Proton Pass から取得</string>
+  <string name="autofill_authenticate_prompt">Positron から取得</string>
   <string name="error_loading_items">アイテムを読み込むことができませんでした</string>
-  <string name="inline_suggestions_open_app">Proton Pass を開く</string>
+  <string name="inline_suggestions_open_app">Positron を開く</string>
   <string name="autofill_associate_web_app_name_dialog_title">このアプリやウェブサイトでの “%s” によるログイン詳細を使用</string>
   <string name="autofill_dialog_associate_and_autofill">常に使用</string>
   <string name="autofill_dialog_just_autofill">1 度のみ使用</string>
@@ -21,14 +21,14 @@
   <string name="autofill_troubleshooting_subtitle">自動入力するための設定が完了しているかチェックする。</string>
   <string name="autofill_troubleshooting_verdict_all_good">自動入力の設定は完了しています</string>
   <string name="autofill_troubleshooting_verdict_attention">A few things need your attention</string>
-  <string name="autofill_troubleshooting_service_ok">Proton Pass is your autofill service</string>
+  <string name="autofill_troubleshooting_service_ok">Positron is your autofill service</string>
   <string name="autofill_troubleshooting_service_current_other">Currently set to %1$s.</string>
-  <string name="autofill_troubleshooting_service_not_default_title">Proton Pass isn\'t your autofill service</string>
+  <string name="autofill_troubleshooting_service_not_default_title">Positron isn\'t your autofill service</string>
   <string name="autofill_troubleshooting_service_not_default_body">Set it as the default to autofill across your apps.</string>
   <string name="autofill_troubleshooting_service_enable_action">Enable autofill</string>
   <string name="autofill_troubleshooting_service_unsupported_title">This device doesn\'t support autofill</string>
   <string name="autofill_troubleshooting_browsers_inactive_header">Inactive browsers detected</string>
-  <string name="autofill_troubleshooting_browsers_inactive_body">Turn on autofill so that Proton Pass can fill your credentials. Tap a browser to open its settings.</string>
+  <string name="autofill_troubleshooting_browsers_inactive_body">Turn on autofill so that Positron can fill your credentials. Tap a browser to open its settings.</string>
   <string name="autofill_troubleshooting_browsers_compatible_header">Browsers are compatible</string>
   <string name="autofill_troubleshooting_browsers_compatible_body">Your browsers are connected and ready to autofill.</string>
   <string name="autofill_troubleshooting_browser_active">アクティブ</string>
@@ -37,16 +37,16 @@
   <string name="autofill_troubleshooting_open_diagnostics">Advanced diagnostics</string>
   <string name="autofill_diagnostics_title">Advanced diagnostics</string>
   <string name="autofill_diagnostics_enable">自動入力の診断ログ記録を有効にする</string>
-  <string name="autofill_diagnostics_enable_description">機能を有効にした場合、Proton Passは自動入力中の動作を記録して自動入力が失敗する原因を確認できます。
+  <string name="autofill_diagnostics_enable_description">機能を有効にした場合、Positronは自動入力中の動作を記録して自動入力が失敗する原因を確認できます。
 確認し次第、機能を無効にしてください。</string>
   <string name="autofill_diagnostics_instructions">Reproduce the autofill problem in the app or browser, then come back to this screen.</string>
   <string name="autofill_diagnostics_last_attempt_title">Last autofill attempt</string>
   <string name="autofill_diagnostics_no_attempts">No autofill attempt recorded yet.</string>
-  <string name="autofill_diagnostics_reason_not_default">Proton Pass isn\'t your autofill service, so it can\'t fill anywhere yet.</string>
-  <string name="autofill_diagnostics_outcome_offered">Proton Pass offered suggestions in %1$s.</string>
+  <string name="autofill_diagnostics_reason_not_default">Positron isn\'t your autofill service, so it can\'t fill anywhere yet.</string>
+  <string name="autofill_diagnostics_outcome_offered">Positron offered suggestions in %1$s.</string>
   <string name="autofill_diagnostics_outcome_nothing">Autofill was triggered in %1$s, but no matching login was offered. The page may have no detectable login fields, or you have no item for this site.</string>
   <string name="autofill_diagnostics_outcome_error">Autofill ran into an error in %1$s.</string>
   <string name="autofill_diagnostics_recent_title">Recent attempts</string>
   <string name="autofill_diagnostics_clear">クリア</string>
-  <string name="autofill_diagnostics_share">Proton Passサポートに共有する</string>
+  <string name="autofill_diagnostics_share">Positronサポートに共有する</string>
 </resources>

@@ -301,15 +301,15 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">Activare sincronizare SimpleLogin</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="one">Am detectat că aveți %d alias care există în SimpleLogin, dar lipsește în Proton Pass. Doriți să-l importați?</item>
-    <item quantity="few">Am detectat că aveți %d aliasuri care există în SimpleLogin, dar lipsesc în Proton Pass. Doriți să le importați?</item>
-    <item quantity="other">Am detectat că aveți %d de aliasuri care există în SimpleLogin, dar lipsesc în Proton Pass. Doriți să le importați?</item>
+    <item quantity="one">Am detectat că aveți %d alias care există în SimpleLogin, dar lipsește în Positron. Doriți să-l importați?</item>
+    <item quantity="few">Am detectat că aveți %d aliasuri care există în SimpleLogin, dar lipsesc în Positron. Doriți să le importați?</item>
+    <item quantity="other">Am detectat că aveți %d de aliasuri care există în SimpleLogin, dar lipsesc în Positron. Doriți să le importați?</item>
   </plurals>
   <string name="simple_login_widget_action">Sincronizare aliasuri</string>
   <!-- Verification codes -->
   <string name="verification_code_not_received">Nu ați primit codul?</string>
   <string name="verification_code_suggestion_spam" comment="placeholder will be replaced by an email subject">Verificați în folderul de mesaje nedorite un e-mail cu subiectul „%s”.</string>
-  <string name="verification_code_suggestion_subject_new_email_address">Confirmați adresa de e-mail pentru Proton Pass</string>
+  <string name="verification_code_suggestion_subject_new_email_address">Confirmați adresa de e-mail pentru Positron</string>
   <string name="verification_code_suggestion_subject_new_mailbox">Confirmați adresa de e-mail</string>
   <string name="verification_code_suggestion_resend" comment="The text that follows is: -request a new code.-">Dacă nu găsiți un astfel de e-mail, puteți să %s.</string>
   <string name="verification_code_suggestion_resend_link" comment="The text that precedes is: -If you can’t find such email, you can -">solicitați un cod nou</string>

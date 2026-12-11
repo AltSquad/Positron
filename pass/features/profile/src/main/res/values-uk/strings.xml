@@ -8,11 +8,11 @@
   <string name="profile_option_autofill_troubleshooting">Autofill troubleshooting</string>
   <string name="profile_option_feedback">Відгук</string>
   <string name="profile_option_import_export">Імпорт/експорт</string>
-  <string name="profile_option_tutorial">Як користуватися Proton Pass</string>
+  <string name="profile_option_tutorial">Як користуватися Positron</string>
   <string name="profile_option_rating">Оцінити програму</string>
   <string name="profile_spread_the_word">Spread the word</string>
   <string name="profile_option_tell_a_friend">Tell a friend</string>
-  <string name="profile_spread_the_word_share_message">I\'m using Proton Pass to keep my passwords secure. Try it: https://proton.me/pass/download</string>
+  <string name="profile_spread_the_word_share_message">I\'m using Positron to keep my passwords secure. Try it: https://github.com/AltSquad/Positron</string>
   <string name="profile_option_autofill">Автозаповнення</string>
   <string name="profile_option_autofill_subtitle">Автоматично заповнюйте ім\'я користувача і паролі.</string>
   <string name="profile_option_secure_links">Безпечні посилання</string>
@@ -25,7 +25,7 @@
   <string name="profile_fingerprint_lock_disabled">Блокування відбитком пальця вимкнено</string>
   <string name="profile_app_lock_disabled">App lock disabled</string>
   <string name="profile_app_version_copied_to_clipboard">Версію програми скопійовано</string>
-  <string name="feedback_option_reddit">Приєднуйтеся до спільноти Proton на Reddit</string>
+  <string name="feedback_option_reddit">Приєднуйтеся до спільноти Positron на GitHub</string>
   <string name="feedback_option_mail">Надішліть нам повідомлення</string>
   <string name="feedback_option_vote_new_features">Голосуйте за нові функції</string>
   <string name="app_lock_immediately">Негайно</string>

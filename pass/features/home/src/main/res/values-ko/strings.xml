@@ -53,7 +53,7 @@
   <string name="home_drawer_all_items">모든 항목</string>
   <string name="sl_sync_banner_title">SimpleLogin에서 별칭 동기화</string>
   <plurals name="sl_sync_banner_text">
-    <item quantity="other">SimpleLogin에 %d개의 별칭이 존재하지만 Proton Pass에는 누락된 별칭이 있음이 발견되었어요. 해당 별명을 불러오시겠어요?</item>
+    <item quantity="other">SimpleLogin에 %d개의 별칭이 존재하지만 Positron에는 누락된 별칭이 있음이 발견되었어요. 해당 별명을 불러오시겠어요?</item>
   </plurals>
   <string name="home_notification_permission_banner_title">중요한 소식 얻기</string>
   <string name="home_notification_permission_banner_text">다른 사람과 금고를 공유할 때 정보를 받을 수 있도록 푸시 알림을 허용하세요.</string>

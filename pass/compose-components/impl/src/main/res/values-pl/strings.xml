@@ -312,16 +312,16 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">Włącz synchronizację SimpleLogin</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="one">Masz %d alias SimpleLogin, który nie jest widoczny w Proton Pass. Czy chcesz go zaimportować?</item>
-    <item quantity="few">Masz %d aliasy SimpleLogin, które nie są widoczne w Proton Pass. Czy chcesz je zaimportować?</item>
-    <item quantity="many">Masz %d aliasów SimpleLogin, które nie są widoczne w Proton Pass. Czy chcesz je zaimportować?</item>
-    <item quantity="other">Masz %d aliasów SimpleLogin, które nie są widoczne w Proton Pass. Czy chcesz je zaimportować?</item>
+    <item quantity="one">Masz %d alias SimpleLogin, który nie jest widoczny w Positron. Czy chcesz go zaimportować?</item>
+    <item quantity="few">Masz %d aliasy SimpleLogin, które nie są widoczne w Positron. Czy chcesz je zaimportować?</item>
+    <item quantity="many">Masz %d aliasów SimpleLogin, które nie są widoczne w Positron. Czy chcesz je zaimportować?</item>
+    <item quantity="other">Masz %d aliasów SimpleLogin, które nie są widoczne w Positron. Czy chcesz je zaimportować?</item>
   </plurals>
   <string name="simple_login_widget_action">Synchronizuj aliasy</string>
   <!-- Verification codes -->
   <string name="verification_code_not_received">Nie otrzymano kodu?</string>
   <string name="verification_code_suggestion_spam" comment="placeholder will be replaced by an email subject">Sprawdź folder Spam w poszukiwaniu wiadomości \"%s\"</string>
-  <string name="verification_code_suggestion_subject_new_email_address">Potwierdź adres e-mail Proton Pass</string>
+  <string name="verification_code_suggestion_subject_new_email_address">Potwierdź adres e-mail Positron</string>
   <string name="verification_code_suggestion_subject_new_mailbox">Potwierdź skrzynkę pocztową</string>
   <string name="verification_code_suggestion_resend" comment="The text that follows is: -request a new code.-">Jeśli nie możesz znaleźć wiadomości, %s.</string>
   <string name="verification_code_suggestion_resend_link" comment="The text that precedes is: -If you can’t find such email, you can -">poproś o nowy kod</string>

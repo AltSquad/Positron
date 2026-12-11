@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">No se detectaron vulneraciones</string>
   <string name="security_center_home_row_data_breaches_title">Alerta de la Dark Web</string>
   <string name="security_center_home_row_data_breaches_subtitle">Vulneraciones detectadas</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">Programa de protección avanzada de cuentas</string>
   <string name="security_center_home_row_insecure_passwords_title">Contraseñas débiles</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">Cambie sus contraseñas</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">No se pudieron cargar las vulneraciones</string>
   <string name="security_center_home_section_password_health">Estado de la contraseña</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">Proton Sentinel es un programa avanzado de protección de cuentas impulsado por sofisticados sistemas de IA y especialistas que trabajan las 24 horas del día para protegerle de los malos actores y las amenazas a la seguridad.</string>
-  <string name="security_center_sentinel_button_enable">Activar Proton Sentinel</string>
-  <string name="security_center_sentinel_button_disable">Desactivar Proton Sentinel</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">Se ha cancelado la activación de la protección de Proton Sentinel</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">Ocurrió un error al activar la protección Proton Sentinel. Inténtelo de nuevo.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">Se canceló la desactivación de la protección de Proton Sentinel.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">Ocurrió un error al desactivar la protección Proton Sentinel. Inténtelo de nuevo.</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">Positron Sentinel es un programa avanzado de protección de cuentas impulsado por sofisticados sistemas de IA y especialistas que trabajan las 24 horas del día para protegerle de los malos actores y las amenazas a la seguridad.</string>
+  <string name="security_center_sentinel_button_enable">Activar Positron Sentinel</string>
+  <string name="security_center_sentinel_button_disable">Desactivar Positron Sentinel</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">Se ha cancelado la activación de la protección de Positron Sentinel</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">Ocurrió un error al activar la protección Positron Sentinel. Inténtelo de nuevo.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">Se canceló la desactivación de la protección de Positron Sentinel.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">Ocurrió un error al desactivar la protección Positron Sentinel. Inténtelo de nuevo.</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">Contraseñas débiles</string>
   <string name="security_center_weak_pass_top_bar_subtitle">Las contraseñas débiles son fáciles de adivinar. Genere contraseñas seguras para mantener sus cuentas seguras.</string>

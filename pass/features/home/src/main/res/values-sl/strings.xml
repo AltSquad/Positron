@@ -53,10 +53,10 @@
   <string name="home_drawer_all_items">Vsi predmeti</string>
   <string name="sl_sync_banner_title">Sinhronizirajte svoje vzdevke iz SimpleLogin</string>
   <plurals name="sl_sync_banner_text">
-    <item quantity="one">Imate vzdevek %d, ki je prisoten v SimpleLogin, vendar manjka v Proton Pass. Ali ga želite sinhronizirati?</item>
-    <item quantity="two">Imate vzdevka %d, ki sta prisotna v SimpleLogin, vendar manjkata v Proton Pass. Ali ju želite sinhronizirati?</item>
-    <item quantity="few">Imate vzdevke %d, ki so prisotni v SimpleLogin, vendar manjkajo v Proton Pass. Ali jih želite sinhronizirati?</item>
-    <item quantity="other">Imate vzdevke %d, ki so prisotni v SimpleLogin, vendar manjkajo v Proton Pass. Ali jih želite sinhronizirati?</item>
+    <item quantity="one">Imate vzdevek %d, ki je prisoten v SimpleLogin, vendar manjka v Positron. Ali ga želite sinhronizirati?</item>
+    <item quantity="two">Imate vzdevka %d, ki sta prisotna v SimpleLogin, vendar manjkata v Positron. Ali ju želite sinhronizirati?</item>
+    <item quantity="few">Imate vzdevke %d, ki so prisotni v SimpleLogin, vendar manjkajo v Positron. Ali jih želite sinhronizirati?</item>
+    <item quantity="other">Imate vzdevke %d, ki so prisotni v SimpleLogin, vendar manjkajo v Positron. Ali jih želite sinhronizirati?</item>
   </plurals>
   <string name="home_notification_permission_banner_title">Pridobite pomembne posodobitve</string>
   <string name="home_notification_permission_banner_text">Omogočite potisna obvestila, da boste obveščeni, ko drugi delijo trezor z vami.</string>

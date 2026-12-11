@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">감지한 침해사례 없음</string>
   <string name="security_center_home_row_data_breaches_title">다크 웹 경고</string>
   <string name="security_center_home_row_data_breaches_subtitle">침해 사례 감지됨</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">향상된 계정 보호 프로그램</string>
   <string name="security_center_home_row_insecure_passwords_title">약한 비밀번호</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">비밀번호 변경</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">침해 사례를 불러올 수 없음</string>
   <string name="security_center_home_section_password_health">비밀번호 건강도</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">Proton Sentinel은 보안 위협으로부터 사용자를 보호하기 위해 24시간 작동하는 정교한 AI 시스템과 보안계 전문가들로 이루워진 고급 계정 보호 프로그램입니다.</string>
-  <string name="security_center_sentinel_button_enable">Proton Sentinel 활성화</string>
-  <string name="security_center_sentinel_button_disable">Proton Sentinel 비활성화</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">Proton Sentinel 보호 활성화가 취소되었습니다.</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">Proton Sentinel 보호 활성화 중 오류가 발생했습니다. 다시 시도하세요.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">Proton Sentinel 보호의 비활성화가 취소되었습니다</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">Proton Sentinel 보호의 비활성화 중 오류가 발생했습니다. 다시 시도해 주세요.</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">Positron Sentinel은 보안 위협으로부터 사용자를 보호하기 위해 24시간 작동하는 정교한 AI 시스템과 보안계 전문가들로 이루워진 고급 계정 보호 프로그램입니다.</string>
+  <string name="security_center_sentinel_button_enable">Positron Sentinel 활성화</string>
+  <string name="security_center_sentinel_button_disable">Positron Sentinel 비활성화</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">Positron Sentinel 보호 활성화가 취소되었습니다.</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">Positron Sentinel 보호 활성화 중 오류가 발생했습니다. 다시 시도하세요.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">Positron Sentinel 보호의 비활성화가 취소되었습니다</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">Positron Sentinel 보호의 비활성화 중 오류가 발생했습니다. 다시 시도해 주세요.</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">약한 비밀번호</string>
   <string name="security_center_weak_pass_top_bar_subtitle">약한 비밀번호는 추측하기 쉽습니다. 계정을 안전하게 보호하기 위해 강한 비밀번호를 생성하십시오.</string>

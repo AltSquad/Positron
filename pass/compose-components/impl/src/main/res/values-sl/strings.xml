@@ -312,16 +312,16 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">Omogočanje sinhronizacije SimpleLogin</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="one">Zaznali smo, da imate %d vzdevek, ki je prisoten v SimpleLogin, vendar manjka v Proton Pass. Ali ga želite uvoziti?</item>
-    <item quantity="two">Zaznali smo, da imate v SimpleLogin %d vzdevkov, ki manjkajo v programu Proton Pass. Jih želite uvoziti?</item>
-    <item quantity="few">Zaznali smo, da imate v SimpleLogin %d vzdevkov, ki manjkajo v programu Proton Pass. Jih želite uvoziti?</item>
-    <item quantity="other">Zaznali smo, da imate %d vzdevke, ki so prisotni v SimpleLogin, a jih v programu Proton Pass ni. Jih želite uvoziti?</item>
+    <item quantity="one">Zaznali smo, da imate %d vzdevek, ki je prisoten v SimpleLogin, vendar manjka v Positron. Ali ga želite uvoziti?</item>
+    <item quantity="two">Zaznali smo, da imate v SimpleLogin %d vzdevkov, ki manjkajo v programu Positron. Jih želite uvoziti?</item>
+    <item quantity="few">Zaznali smo, da imate v SimpleLogin %d vzdevkov, ki manjkajo v programu Positron. Jih želite uvoziti?</item>
+    <item quantity="other">Zaznali smo, da imate %d vzdevke, ki so prisotni v SimpleLogin, a jih v programu Positron ni. Jih želite uvoziti?</item>
   </plurals>
   <string name="simple_login_widget_action">Sinhroniziranje vzdevkov</string>
   <!-- Verification codes -->
   <string name="verification_code_not_received">Niste prejeli kode?</string>
   <string name="verification_code_suggestion_spam" comment="placeholder will be replaced by an email subject">Preverite v mapi Neželena pošta za e-poštno sporočilo z naslovom »%s«</string>
-  <string name="verification_code_suggestion_subject_new_email_address">Prosimo potrdite svoj e-poštni naslov za Proton Pass</string>
+  <string name="verification_code_suggestion_subject_new_email_address">Prosimo potrdite svoj e-poštni naslov za Positron</string>
   <string name="verification_code_suggestion_subject_new_mailbox">Prosim potrdite svoj poštni predal</string>
   <string name="verification_code_suggestion_resend" comment="The text that follows is: -request a new code.-">Če takšnega e-poštnega sporočila ne najdete, ga lahko %s</string>
   <string name="verification_code_suggestion_resend_link" comment="The text that precedes is: -If you can’t find such email, you can -">zahtevajte novo kodo</string>

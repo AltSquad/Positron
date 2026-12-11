@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024-2026 Proton AG
+ * Copyright (c) 2023-2026 Proton AG
  * This file is part of Proton AG and Proton Pass.
  *
  * Proton Pass is free software: you can redistribute it and/or modify
@@ -21,7 +21,11 @@ package proton.android.pass.composecomponents.impl.topbar
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.Text
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,22 +35,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
-import me.proton.core.compose.component.appbar.ProtonTopAppBar
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.heroNorm
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun IconTopAppBar(
     modifier: Modifier = Modifier,
     title: String? = null,
-    backgroundColor: Color = PassTheme.colors.backgroundStrong,
+    backgroundColor: Color = MaterialTheme.colorScheme.surface,
     actions: (@Composable RowScope.() -> Unit)? = null,
     navigationIcon: (@Composable () -> Unit)
 ) {
-    ProtonTopAppBar(
+    TopAppBar(
         modifier = modifier,
-        backgroundColor = backgroundColor,
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = backgroundColor,
+            titleContentColor = MaterialTheme.colorScheme.onSurface,
+            navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
+            actionIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+        ),
         title = {
             title?.let {
                 val textStyleHero = PassTheme.typography.heroNorm()

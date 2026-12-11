@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">Ni odkritih kršitev</string>
   <string name="security_center_home_row_data_breaches_title">Opozorilo iz temnega spleta</string>
   <string name="security_center_home_row_data_breaches_subtitle">Zaznana kršitev</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">Napredni program za zaščito računa</string>
   <string name="security_center_home_row_insecure_passwords_title">Šibka gesla</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">Spremenite svoja gesla</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">Kršitev ni bilo mogoče naložiti</string>
   <string name="security_center_home_section_password_health">Kakovost gesla</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">Proton Sentinel je napreden program za zaščito računa, ki ga poganjajo prefinjeni sistemi umetne inteligence in strokovnjaki, ki delajo 24 ur na dan, da vas zaščitijo pred zlobnimi akterji in varnostnimi grožnjami.</string>
-  <string name="security_center_sentinel_button_enable">Omogoči Proton Sentinel</string>
-  <string name="security_center_sentinel_button_disable">Onemogoči Proton Sentinel</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">Aktivacija zaščite Proton Sentinel je bila preklicana</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">Pri omogočanju zaščite Proton Sentinel je prišlo do napake. Poskusite ponovno.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">Deaktivacija zaščite Proton Sentinel je bila preklicana</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">Pri onemogočanju zaščite Proton Sentinel je prišlo do napake. Poskusite ponovno.</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">Positron Sentinel je napreden program za zaščito računa, ki ga poganjajo prefinjeni sistemi umetne inteligence in strokovnjaki, ki delajo 24 ur na dan, da vas zaščitijo pred zlobnimi akterji in varnostnimi grožnjami.</string>
+  <string name="security_center_sentinel_button_enable">Omogoči Positron Sentinel</string>
+  <string name="security_center_sentinel_button_disable">Onemogoči Positron Sentinel</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">Aktivacija zaščite Positron Sentinel je bila preklicana</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">Pri omogočanju zaščite Positron Sentinel je prišlo do napake. Poskusite ponovno.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">Deaktivacija zaščite Positron Sentinel je bila preklicana</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">Pri onemogočanju zaščite Positron Sentinel je prišlo do napake. Poskusite ponovno.</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">Šibka gesla</string>
   <string name="security_center_weak_pass_top_bar_subtitle">Šibka gesla je lažje uganiti. Ustvarite močna gesla, da bodo vaši računi varni.</string>

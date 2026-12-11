@@ -22,10 +22,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Divider
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
 import proton.android.pass.commonui.api.PassTheme
 
@@ -50,9 +52,10 @@ fun BottomSheetItemList(
 @Composable
 fun BottomSheetItem(item: BottomSheetItem, horizontalPadding: Dp = PassTheme.dimens.bottomsheetHorizontalPadding) {
     if (item.isDivider) {
-        Divider(
+        HorizontalDivider(
             modifier = Modifier.padding(horizontal = PassTheme.dimens.bottomsheetHorizontalPadding),
-            color = PassTheme.colors.inputBackgroundStrong
+            thickness = 0.75.dp,
+            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.35f)
         )
     } else {
         BottomSheetItemRow(

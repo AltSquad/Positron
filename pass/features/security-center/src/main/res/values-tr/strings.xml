@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">Herhangi bir veri sızıntısı yok</string>
   <string name="security_center_home_row_data_breaches_title">Karanlık ağ uyarısı</string>
   <string name="security_center_home_row_data_breaches_subtitle">Veri sızıntısı bulundu</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">Gelişmiş hesap koruma programı</string>
   <string name="security_center_home_row_insecure_passwords_title">Zayıf parolalar</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">Parolalarınızı değiştirin</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">Veri sızıntıları yüklenemedi</string>
   <string name="security_center_home_section_password_health">Parola sağlığı</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">Proton Sentinel, sizi kötü niyetli kişilerden ve güvenlik tehditlerinden korumak için günün her saati çalışan, karmaşık yapay zeka sistemleri ile uzmanlar tarafından desteklenen gelişmiş bir hesap koruma programıdır.</string>
-  <string name="security_center_sentinel_button_enable">Proton Sentinel kullanılsın</string>
-  <string name="security_center_sentinel_button_disable">Proton Sentinel kullanılmasın</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">Proton Sentinel korumasını açma işlemi iptal edildi</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">Proton Sentinel koruması kullanıma alınırken bir sorun çıktı. Lütfen yeniden deneyin.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">Proton Sentinel korumasını kapatma işlemi iptal edildi</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">Proton Sentinel koruması kullanımdan kaldırılırken bir sorun çıktı. Lütfen yeniden deneyin.</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">Positron Sentinel, sizi kötü niyetli kişilerden ve güvenlik tehditlerinden korumak için günün her saati çalışan, karmaşık yapay zeka sistemleri ile uzmanlar tarafından desteklenen gelişmiş bir hesap koruma programıdır.</string>
+  <string name="security_center_sentinel_button_enable">Positron Sentinel kullanılsın</string>
+  <string name="security_center_sentinel_button_disable">Positron Sentinel kullanılmasın</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">Positron Sentinel korumasını açma işlemi iptal edildi</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">Positron Sentinel koruması kullanıma alınırken bir sorun çıktı. Lütfen yeniden deneyin.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">Positron Sentinel korumasını kapatma işlemi iptal edildi</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">Positron Sentinel koruması kullanımdan kaldırılırken bir sorun çıktı. Lütfen yeniden deneyin.</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">Zayıf parolalar</string>
   <string name="security_center_weak_pass_top_bar_subtitle">Zayıf parolaların öngörülmesi daha kolaydır. Hesaplarınızı güvende tutmak için güçlü parolalar oluşturun.</string>

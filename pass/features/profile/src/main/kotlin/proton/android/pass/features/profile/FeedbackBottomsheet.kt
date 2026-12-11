@@ -42,7 +42,7 @@ fun FeedbackBottomsheet(onNavigateEvent: (ProfileNavigation) -> Unit) {
 }
 
 @VisibleForTesting
-const val PASS_REDDIT = "https://www.reddit.com/r/ProtonPass/"
+const val PASS_REDDIT = "https://github.com/AltSquad/Positron"
 
 @VisibleForTesting
-const val PASS_USERVOICE = "https://protonmail.uservoice.com/forums/953584-proton-pass"
+const val PASS_USERVOICE = "https://github.com/AltSquad/Positron/issues"

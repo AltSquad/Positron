@@ -3,7 +3,7 @@
   <string name="title_settings">Indstillinger</string>
   <string name="settings_autofill_section_title">Autofyld</string>
   <string name="settings_autofill_preference_title">Autofyld</string>
-  <string name="settings_autofill_preference_description">For at logge ind hurtigt og nemt kan du lade Proton Pass udfylde dine brugernavne og adgangskoder.</string>
+  <string name="settings_autofill_preference_description">For at logge ind hurtigt og nemt kan du lade Positron udfylde dine brugernavne og adgangskoder.</string>
   <string name="settings_authentication_section_title">Godkendelse</string>
   <string name="settings_authentication_preference_title">Fingeraftrykslås</string>
   <string name="settings_authentication_preference_description_enabled">Åbn appen hurtigt og sikkert med dit fingeraftryk.</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Popup (over indtastningsfelt)</string>
   <string name="settings_autofill_display_subtitle">Inline-tilstand kræver et kompatibelt tastatur (f.eks. Gboard). Hvis det ikke understøttes, anvendes popup-tilstand automatisk.</string>
   <string name="settings_autosave_prompt_title">Spørg om auto-gem</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass vil opfordre dig til at gemme eller opdatere logins</string>
+  <string name="settings_autosave_prompt_subtitle">Positron vil opfordre dig til at gemme eller opdatere logins</string>
   <string name="settings_offline_attachments_section_title">Offline vedhæftninger</string>
   <string name="settings_offline_attachments_download_all">Gør vedhæftninger tilgængelige offline</string>
   <string name="settings_offline_attachments_cellular">Download også på mobilnetværk</string>

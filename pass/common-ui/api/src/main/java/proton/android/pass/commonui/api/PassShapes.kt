@@ -42,10 +42,10 @@ data class PassShapes(
                 bottomStart = 0.dp,
                 bottomEnd = 0.dp
             ),
-            containerInputShape = RoundedCornerShape(20.dp),
-            squircleSmallShape = RoundedCornerShape(12.dp),
+            containerInputShape = RoundedCornerShape(24.dp),
+            squircleSmallShape = RoundedCornerShape(14.dp),
             squircleMediumShape = RoundedCornerShape(20.dp),
-            squircleMediumLargeShape = RoundedCornerShape(24.dp)
+            squircleMediumLargeShape = RoundedCornerShape(28.dp)
         )
     }
 }

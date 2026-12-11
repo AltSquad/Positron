@@ -53,10 +53,10 @@
   <string name="home_drawer_all_items">Все элементы</string>
   <string name="sl_sync_banner_title">Синхронизировать ваши псевдонимы из SimpleLogin</string>
   <plurals name="sl_sync_banner_text">
-    <item quantity="one">У вас есть %d псевдоним, который присутствует в SimpleLogin, но отсутствует в Proton Pass. Не хотите ли вы его синхронизировать?</item>
-    <item quantity="few">У вас есть %d псевдонима, которые присутствуют в SimpleLogin, но отсутствуют в Proton Pass. Не хотите ли вы их синхронизировать?</item>
-    <item quantity="many">У вас есть %d псевдонимов, которые присутствуют в SimpleLogin, но отсутствуют в Proton Pass. Не хотите ли вы их синхронизировать?</item>
-    <item quantity="other">У вас есть %d псевдонимов, которые присутствуют в SimpleLogin, но отсутствуют в Proton Pass. Не хотите ли вы их синхронизировать?</item>
+    <item quantity="one">У вас есть %d псевдоним, который присутствует в SimpleLogin, но отсутствует в Positron. Не хотите ли вы его синхронизировать?</item>
+    <item quantity="few">У вас есть %d псевдонима, которые присутствуют в SimpleLogin, но отсутствуют в Positron. Не хотите ли вы их синхронизировать?</item>
+    <item quantity="many">У вас есть %d псевдонимов, которые присутствуют в SimpleLogin, но отсутствуют в Positron. Не хотите ли вы их синхронизировать?</item>
+    <item quantity="other">У вас есть %d псевдонимов, которые присутствуют в SimpleLogin, но отсутствуют в Positron. Не хотите ли вы их синхронизировать?</item>
   </plurals>
   <string name="home_notification_permission_banner_title">Получайте важные обновления</string>
   <string name="home_notification_permission_banner_text">Включите push-уведомления, чтобы получать информацию о том, что другие пользователи разделяют с вами хранилище.</string>

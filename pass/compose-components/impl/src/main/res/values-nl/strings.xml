@@ -290,14 +290,14 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">Schakel SimpleLogin synchronisatie in</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="one">We hebben gedetecteerd dat u %d alias hebt die aanwezig is in SimpleLogin, maar ontbreekt in Proton Pass. Wilt u deze importeren?</item>
-    <item quantity="other">We hebben gedetecteerd dat u %d aliassen hebt die aanwezig zijn in SimpleLogin, maar ontbreken in Proton Pass. Wilt u deze importeren?</item>
+    <item quantity="one">We hebben gedetecteerd dat u %d alias hebt die aanwezig is in SimpleLogin, maar ontbreekt in Positron. Wilt u deze importeren?</item>
+    <item quantity="other">We hebben gedetecteerd dat u %d aliassen hebt die aanwezig zijn in SimpleLogin, maar ontbreken in Positron. Wilt u deze importeren?</item>
   </plurals>
   <string name="simple_login_widget_action">Synchroniseer aliassen</string>
   <!-- Verification codes -->
   <string name="verification_code_not_received">Code niet ontvangen?</string>
   <string name="verification_code_suggestion_spam" comment="placeholder will be replaced by an email subject">Controleer in uw spam voor een e-mail met onderwerp \"%s\"</string>
-  <string name="verification_code_suggestion_subject_new_email_address">Bevestig uw e-mailadres voor Proton Pass</string>
+  <string name="verification_code_suggestion_subject_new_email_address">Bevestig uw e-mailadres voor Positron</string>
   <string name="verification_code_suggestion_subject_new_mailbox">Bevestig uw mailbox</string>
   <string name="verification_code_suggestion_resend" comment="The text that follows is: -request a new code.-">Als u dergelijke e-mail niet kan vinden, kunt u %s gebruiken.</string>
   <string name="verification_code_suggestion_resend_link" comment="The text that precedes is: -If you can’t find such email, you can -">nieuwe code aanvragen</string>

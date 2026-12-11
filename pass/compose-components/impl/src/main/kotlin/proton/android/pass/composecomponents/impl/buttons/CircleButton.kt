@@ -21,16 +21,18 @@ package proton.android.pass.composecomponents.impl.buttons
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.Button
-import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.ButtonElevation
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.Button as Material3Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.unit.dp
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.ThemePreviewProvider
 
@@ -39,18 +41,28 @@ fun CircleButton(
     modifier: Modifier = Modifier,
     color: Color,
     contentPadding: PaddingValues = PaddingValues(),
-    elevation: ButtonElevation = ButtonDefaults.elevation(),
+    @Suppress("UNUSED_PARAMETER") elevation: ButtonElevation? = null,
     enabled: Boolean = true,
     onClick: () -> Unit,
     content: @Composable RowScope.() -> Unit
 ) {
-    Button(
+    Material3Button(
         modifier = modifier,
         contentPadding = contentPadding,
         enabled = enabled,
-        colors = ButtonDefaults.buttonColors(backgroundColor = color),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = color,
+            contentColor = contentColorFor(color),
+            disabledContainerColor = color.copy(alpha = 0.3f),
+            disabledContentColor = contentColorFor(color).copy(alpha = 0.38f)
+        ),
         shape = CircleShape,
-        elevation = elevation,
+        elevation = ButtonDefaults.buttonElevation(
+            defaultElevation = 0.dp,
+            pressedElevation = 0.dp,
+            focusedElevation = 0.dp,
+            hoveredElevation = 0.dp
+        ),
         onClick = onClick
     ) {
         content()

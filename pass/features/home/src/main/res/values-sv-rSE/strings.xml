@@ -53,8 +53,8 @@
   <string name="home_drawer_all_items">Alla objekt</string>
   <string name="sl_sync_banner_title">Synkronisera dina alias från SimpleLogin</string>
   <plurals name="sl_sync_banner_text">
-    <item quantity="one">Du har %d alias som finns i SimpleLogin men saknas i Proton Pass. Vill du synkronisera det?</item>
-    <item quantity="other">Du har %d alias som finns i SimpleLogin men saknas i Proton Pass. Vill du synkronisera dem?</item>
+    <item quantity="one">Du har %d alias som finns i SimpleLogin men saknas i Positron. Vill du synkronisera det?</item>
+    <item quantity="other">Du har %d alias som finns i SimpleLogin men saknas i Positron. Vill du synkronisera dem?</item>
   </plurals>
   <string name="home_notification_permission_banner_title">Få viktiga uppdateringar</string>
   <string name="home_notification_permission_banner_text">Aktivera pushaviseringar för att informeras när andra delar ett valv med dig.</string>

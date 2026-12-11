@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">侵害は検出されませんでした</string>
   <string name="security_center_home_row_data_breaches_title">ダークウェブアラート</string>
   <string name="security_center_home_row_data_breaches_subtitle">侵害が検出されました</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">高度なアカウント保護プログラム</string>
   <string name="security_center_home_row_insecure_passwords_title">弱いパスワード</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">パスワードを変更してください</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">侵害を読み込めませんでした</string>
   <string name="security_center_home_section_password_health">パスワードの健全性</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">Proton Sentinel は、洗練された AI システムとスペシャリストを活用した高度なアカウント保護プログラムで、悪者やセキュリティの脅威からユーザーを保護するために 24 時間体制で働いています。</string>
-  <string name="security_center_sentinel_button_enable">Proton Sentinelを有効にする</string>
-  <string name="security_center_sentinel_button_disable">Proton Sentinelを無効にする</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">Proton Sentinel保護アクティベーションはキャンセルされました</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">Proton Sentinel保護の有効化にエラーが発生しました。再度お試しください。</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">Proton Sentinel保護の非アクティベーションがキャンセルされました</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">Proton Sentinel保護の無効化にエラーが発生しました。再度お試しください。</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">Positron Sentinel は、洗練された AI システムとスペシャリストを活用した高度なアカウント保護プログラムで、悪者やセキュリティの脅威からユーザーを保護するために 24 時間体制で働いています。</string>
+  <string name="security_center_sentinel_button_enable">Positron Sentinelを有効にする</string>
+  <string name="security_center_sentinel_button_disable">Positron Sentinelを無効にする</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">Positron Sentinel保護アクティベーションはキャンセルされました</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">Positron Sentinel保護の有効化にエラーが発生しました。再度お試しください。</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">Positron Sentinel保護の非アクティベーションがキャンセルされました</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">Positron Sentinel保護の無効化にエラーが発生しました。再度お試しください。</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">弱いパスワード</string>
   <string name="security_center_weak_pass_top_bar_subtitle">弱いパスワードは推測されやすく、安全ではありません。アカウントを安全に保つために強力なパスワードを生成してください。</string>

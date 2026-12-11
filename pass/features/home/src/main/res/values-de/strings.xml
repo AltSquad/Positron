@@ -53,8 +53,8 @@
   <string name="home_drawer_all_items">Alle Einträge</string>
   <string name="sl_sync_banner_title">Synchronisiere deine Aliasse von SimpleLogin</string>
   <plurals name="sl_sync_banner_text">
-    <item quantity="one">Du hast %d Alias, der in SimpleLogin vorhanden ist, aber in Proton Pass fehlt. Möchtest du ihn synchronisieren?</item>
-    <item quantity="other">Du hast %d Aliasse, die in SimpleLogin vorhanden sind, aber in Proton Pass fehlen. Möchtest du sie synchronisieren?</item>
+    <item quantity="one">Du hast %d Alias, der in SimpleLogin vorhanden ist, aber in Positron fehlt. Möchtest du ihn synchronisieren?</item>
+    <item quantity="other">Du hast %d Aliasse, die in SimpleLogin vorhanden sind, aber in Positron fehlen. Möchtest du sie synchronisieren?</item>
   </plurals>
   <string name="home_notification_permission_banner_title">Erhalte wichtige Updates</string>
   <string name="home_notification_permission_banner_text">Aktiviere Push-Benachrichtigungen, um informiert zu werden, wenn andere einen Tresor mit dir teilen.</string>

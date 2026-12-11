@@ -3,7 +3,7 @@
   <string name="title_settings">Cài đặt</string>
   <string name="settings_autofill_section_title">Tự động điền</string>
   <string name="settings_autofill_preference_title">Tự động điền</string>
-  <string name="settings_autofill_preference_description">Để đăng nhập nhanh gọn lẹ, để Proton Pass điền các tên đăng nhập và mật khẩu của bạn.</string>
+  <string name="settings_autofill_preference_description">Để đăng nhập nhanh gọn lẹ, để Positron điền các tên đăng nhập và mật khẩu của bạn.</string>
   <string name="settings_authentication_section_title">Xác thực</string>
   <string name="settings_authentication_preference_title">Mở khoá vân tay</string>
   <string name="settings_authentication_preference_description_enabled">Mở khóa ứng dụng nhanh chóng và bảo mật với vân tay của bạn.</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Popup (over input field)</string>
   <string name="settings_autofill_display_subtitle">Inline mode requires a compatible keyboard (e.g. Gboard). If unsupported, popup mode will be used automatically.</string>
   <string name="settings_autosave_prompt_title">Nhắc nhở tự động lưu</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass will prompt you to save or update logins</string>
+  <string name="settings_autosave_prompt_subtitle">Positron will prompt you to save or update logins</string>
   <string name="settings_offline_attachments_section_title">Offline attachments</string>
   <string name="settings_offline_attachments_download_all">Make attachments available offline</string>
   <string name="settings_offline_attachments_cellular">Download also on cellular data</string>

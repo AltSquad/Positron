@@ -3,7 +3,7 @@
   <string name="title_settings">Setări</string>
   <string name="settings_autofill_section_title">Autocompletare</string>
   <string name="settings_autofill_preference_title">Autocompletare</string>
-  <string name="settings_autofill_preference_description">Pentru autentificări rapide și ușoare, lăsați Proton Pass să vă completeze numele de utilizator și parolele.</string>
+  <string name="settings_autofill_preference_description">Pentru autentificări rapide și ușoare, lăsați Positron să vă completeze numele de utilizator și parolele.</string>
   <string name="settings_authentication_section_title">Autentificare</string>
   <string name="settings_authentication_preference_title">Blocare cu amprentă</string>
   <string name="settings_authentication_preference_description_enabled">Deschidere rapidă și sigură a aplicației cu amprenta.</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Flotant (peste câmpul de intrare)</string>
   <string name="settings_autofill_display_subtitle">Modul integrat necesită o tastatură compatibilă (de ex. Gboard). Dacă nu este acceptat, modul flotant va fi utilizat automat.</string>
   <string name="settings_autosave_prompt_title">Solicitare autosalvare</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass vă va solicita să salvați sau să actualizați datele.</string>
+  <string name="settings_autosave_prompt_subtitle">Positron vă va solicita să salvați sau să actualizați datele.</string>
   <string name="settings_offline_attachments_section_title">Atașamente locale</string>
   <string name="settings_offline_attachments_download_all">Atașamente disponibile fără conexiune</string>
   <string name="settings_offline_attachments_cellular">Descărcare și prin datele mobile</string>

@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <string name="create_contact_button">Criar um contacto</string>
@@ -63,6 +63,6 @@
   <string name="alias_contacts_bottomsheet_subtitle">Para manter o seu endereço de e-mail pessoal oculto, pode criar um alias de contacto para ocultar o seu endereço.</string>
   <string name="alias_contacts_explanation">Aqui está como funciona:</string>
   <string name="alias_contacts_bottomsheet_section_1">Introduza o endereço para o qual deseja enviar um e-mail.</string>
-  <string name="alias_contacts_bottomsheet_section_2">O Proton Pass irá gerar um endereço de encaminhamento (também conhecido como alias reverso).</string>
+  <string name="alias_contacts_bottomsheet_section_2">O Positron irá gerar um endereço de encaminhamento (também conhecido como alias reverso).</string>
   <string name="alias_contacts_bottomsheet_section_3" comment="an email will follow this sentence">Envie um e-mail para este endereço e ele parecerá ter sido enviado a partir de</string>
 </resources>

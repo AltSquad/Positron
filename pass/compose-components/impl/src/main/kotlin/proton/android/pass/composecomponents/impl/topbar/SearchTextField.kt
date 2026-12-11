@@ -24,8 +24,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Icon
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -38,9 +39,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultNorm
-import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.applyIf
 import proton.android.pass.composecomponents.impl.R
 import proton.android.pass.composecomponents.impl.form.ProtonStateTextField
@@ -69,36 +67,37 @@ fun SearchTextField(
     BackHandler(enabled = inSearchMode) {
         onStopSearch()
     }
+    val colorScheme = MaterialTheme.colorScheme
     ProtonStateTextField(
         modifier = modifier
             .focusRequester(focusRequester)
-            .height(48.dp)
-            .clip(RoundedCornerShape(16.dp))
+            .height(52.dp)
+            .clip(CircleShape)
             .applyIf(
                 condition = !inSearchMode,
-                ifTrue = { background(PassTheme.colors.searchBarBackground) }
+                ifTrue = { background(colorScheme.surfaceContainerHigh) }
             ),
         value = searchQuery,
         placeholder = {
             Row(
                 modifier = Modifier.applyIf(
                     condition = !inSearchMode,
-                    ifTrue = { padding(horizontal = 16.dp) }
+                    ifTrue = { padding(horizontal = 18.dp) }
                 ),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 if (!inSearchMode) {
                     Icon(
                         painter = painterResource(me.proton.core.presentation.R.drawable.ic_proton_magnifier),
                         contentDescription = stringResource(R.string.search_topbar_icon_content_description),
-                        tint = PassTheme.colors.textWeak
+                        tint = colorScheme.onSurfaceVariant
                     )
                 }
                 ProtonTextFieldPlaceHolder(text = placeholderText)
             }
         },
-        textStyle = ProtonTheme.typography.defaultNorm,
+        textStyle = MaterialTheme.typography.bodyLarge.copy(color = colorScheme.onSurface),
         onFocusChange = {
             if (it && !inSearchMode) {
                 onEnterSearch()

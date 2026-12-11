@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">Утечки не обнаружены</string>
   <string name="security_center_home_row_data_breaches_title">Тревога из-за Темной паутины</string>
   <string name="security_center_home_row_data_breaches_subtitle">Обнаружены утечки</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">Расширенная программа защиты аккаунта</string>
   <string name="security_center_home_row_insecure_passwords_title">Ненадежные пароли</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">Измените свои пароли</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">Не удалось загрузить утечки</string>
   <string name="security_center_home_section_password_health">Надежность паролей</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">Proton Sentinel это продвинутая программа для защиты аккаунта, которая защищает вас от злоумышленников и угроз безопасности при помощи мощных ИИ и круглосуточно работающих специалистов.</string>
-  <string name="security_center_sentinel_button_enable">Включить Proton Sentinel</string>
-  <string name="security_center_sentinel_button_disable">Отключить Proton Sentinel</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">Активация защиты Proton Sentinel отменена</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">Произошла ошибка при отключении защиты Proton Sentinel. Попробуйте еще раз.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">Отключение защиты Proton Sentinel отменено</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">Произошла ошибка при отключении защиты Proton Sentinel. Попробуйте еще раз.</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">Positron Sentinel это продвинутая программа для защиты аккаунта, которая защищает вас от злоумышленников и угроз безопасности при помощи мощных ИИ и круглосуточно работающих специалистов.</string>
+  <string name="security_center_sentinel_button_enable">Включить Positron Sentinel</string>
+  <string name="security_center_sentinel_button_disable">Отключить Positron Sentinel</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">Активация защиты Positron Sentinel отменена</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">Произошла ошибка при отключении защиты Positron Sentinel. Попробуйте еще раз.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">Отключение защиты Positron Sentinel отменено</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">Произошла ошибка при отключении защиты Positron Sentinel. Попробуйте еще раз.</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">Ненадежные пароли</string>
   <string name="security_center_weak_pass_top_bar_subtitle">Простые пароли легче угадать. Создавайте сложные пароли, чтобы обезопасить свои аккаунты.</string>
@@ -94,13 +94,13 @@
     <item quantity="other">Найдено в %s утечках</item>
   </plurals>
   <string name="security_center_dark_web_monitor_found_in_breaches">Утечки не обнаружены</string>
-  <string name="security_center_dark_web_monitor_proton_addresses">Адреса Proton</string>
+  <string name="security_center_dark_web_monitor_proton_addresses">Адреса аккаунта</string>
   <string name="security_center_dark_web_monitor_hide_my_email_aliases">Псевдонимы hide-my-email</string>
-  <string name="security_center_dark_web_monitor_proton_addresses_error">Ошибка при получении адресов Proton</string>
+  <string name="security_center_dark_web_monitor_proton_addresses_error">Ошибка при получении адресов аккаунта</string>
   <string name="security_center_dark_web_monitor_alias_addresses_error">Ошибка при получении псевдонимов Hide-my-email</string>
   <string name="security_center_dark_web_monitor_monitoring_disabled">Не отслеживается</string>
   <string name="security_center_dark_web_monitor_see_all">Посмотреть все</string>
-  <string name="security_center_dark_web_monitor_no_proton_addresses">Нет адресов Proton</string>
+  <string name="security_center_dark_web_monitor_no_proton_addresses">Нет адресов аккаунта</string>
   <string name="security_center_dark_web_monitor_no_aliases">Нет псевдонимов</string>
   <string name="security_center_custom_email_bottomsheet_snackbar_message_resend_code_error">Произошла ошибка при отправке кода подтверждения. Повторите попытку позже.</string>
   <string name="security_center_custom_email_bottomsheet_snackbar_message_remove_email_error">Произошла ошибка при удалении письма. Попробуйте еще раз позже.</string>
@@ -137,19 +137,19 @@
   <string name="security_center_report_detail_details">Информация</string>
   <string name="security_center_report_detail_password">Пароль</string>
   <string name="security_center_report_detail_recommended_actions">Рекомендуемые действия</string>
-  <string name="security_center_report_detail_note" comment="The placeholder argument contains the name of the service where the breach occurred.">Произошла утечка раскрытой информации %s. Информация вашего аккаунта Proton остается защищенной и зашифрованной.</string>
+  <string name="security_center_report_detail_note" comment="The placeholder argument contains the name of the service where the breach occurred.">Произошла утечка раскрытой информации %s. Информация вашего аккаунта Positron остается защищенной и зашифрованной.</string>
   <string name="security_center_report_detail_learn_more">Узнать больше</string>
   <string name="security_center_report_detail_snackbar_error">Не удалось загрузить информацию об утечке</string>
   <string name="security_center_report_detail_excluded_from_monitoring">Исключено из мониторинга</string>
   <string name="security_center_report_resolve_confirmation_dialog_title">Устраненить все утечки?</string>
   <string name="security_center_report_resolve_confirmation_dialog_message">Все текущие утечки будут отмечены как устраненные. В случае будущих утечек данных вы будете уведомлены.</string>
   <!-- Proton list -->
-  <string name="security_center_proton_list_top_bar_title">Адреса Proton</string>
+  <string name="security_center_proton_list_top_bar_title">Адреса аккаунта</string>
   <string name="security_center_proton_list_no_breaches_detected">Утечки не обнаружены</string>
   <string name="security_center_proton_list_excluded_from_monitoring">Исключено из мониторинга</string>
   <string name="security_center_proton_list_error">Не удалось загрузить адреса</string>
-  <string name="security_center_proton_list_included_in_monitoring">Включите мониторинг, чтобы получать уведомления при утечках ваших адресов Proton.</string>
-  <string name="security_center_proton_list_options_menu">Меню параметров экрана Proton</string>
+  <string name="security_center_proton_list_included_in_monitoring">Включите мониторинг, чтобы получать уведомления при утечках ваших адресов аккаунта.</string>
+  <string name="security_center_proton_list_options_menu">Меню параметров экрана аккаунта</string>
   <string name="security_center_proton_list_not_monitored">Не отслеживается</string>
   <!-- Address Bottomsheet options -->
   <string name="security_center_address_bottomsheet_disable_monitoring">Приостановить мониторинг</string>
@@ -171,7 +171,7 @@
   <string name="security_center_alias_list_options_menu">Меню параметров экрана псевдонима</string>
   <!-- Dark web help dialogs -->
   <string name="dark_web_help_dialog_title">Безопасность данных</string>
-  <string name="dark_web_help_dialog_subtitle">Proton никогда не передает вашу информацию третьим лицам. Все данные получены в результате поиска появления доменов Proton в темной паутине.</string>
+  <string name="dark_web_help_dialog_subtitle">Positron никогда не передает вашу информацию третьим лицам. Все данные получены в результате поиска появления доменов аккаунта в темной паутине.</string>
   <!-- Cannot add custom emails -->
   <string name="dark_web_cannot_add_custom_emails_dialog_title">Не удается добавить пользовательскую электронную почту</string>
   <string name="dark_web_cannot_add_custom_emails_dialog_subtitle">Вы достигли предела пользовательских адресов электронной почты.</string>

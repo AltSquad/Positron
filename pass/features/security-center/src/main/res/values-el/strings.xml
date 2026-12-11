@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">Δεν εντοπίστηκαν παραβιάσεις</string>
   <string name="security_center_home_row_data_breaches_title">Ειδοποίηση Dark Web</string>
   <string name="security_center_home_row_data_breaches_subtitle">Εντοπίστηκαν παραβιάσεις</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">Προηγμένο πρόγραμμα προστασίας λογαριασμού</string>
   <string name="security_center_home_row_insecure_passwords_title">Αδύναμοι κωδικοί πρόσβασης</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">Αλλάξτε τους κωδικούς πρόσβασής σας</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">Δεν ήταν δυνατή η φόρτωση παραβιάσεων</string>
   <string name="security_center_home_section_password_health">Υγεία κωδικού πρόσβασης</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">Το Proton Sentinel είναι ένα προηγμένο πρόγραμμα προστασίας λογαριασμού που λειτουργεί με προηγμένα συστήματα Τεχνητής Νοημοσύνης και οι ειδικοί εργάζονται συνεχώς για να σας προστατεύσουν από κακούς λειτουργούς και από απειλές ασφαλείας.</string>
-  <string name="security_center_sentinel_button_enable">Ενεργοποίηση Proton Sentinel</string>
-  <string name="security_center_sentinel_button_disable">Απενεργοποίηση Proton Sentinel</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">Η ενεργοποίηση της προστασίας Proton Sentinel ακυρώθηκε</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">Παρουσιάστηκε σφάλμα κατά την ενεργοποίηση της προστασίας Proton Sentinel. Παρακαλούμε προσπαθήστε ξανά.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">Η απενεργοποίηση της προστασίας Proton Sentinel ακυρώθηκε</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">Παρουσιάστηκε σφάλμα κατά την απενεργοποίηση της προστασίας Proton Sentinel. Παρακαλούμε προσπαθήστε ξανά.</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">Το Positron Sentinel είναι ένα προηγμένο πρόγραμμα προστασίας λογαριασμού που λειτουργεί με προηγμένα συστήματα Τεχνητής Νοημοσύνης και οι ειδικοί εργάζονται συνεχώς για να σας προστατεύσουν από κακούς λειτουργούς και από απειλές ασφαλείας.</string>
+  <string name="security_center_sentinel_button_enable">Ενεργοποίηση Positron Sentinel</string>
+  <string name="security_center_sentinel_button_disable">Απενεργοποίηση Positron Sentinel</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">Η ενεργοποίηση της προστασίας Positron Sentinel ακυρώθηκε</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">Παρουσιάστηκε σφάλμα κατά την ενεργοποίηση της προστασίας Positron Sentinel. Παρακαλούμε προσπαθήστε ξανά.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">Η απενεργοποίηση της προστασίας Positron Sentinel ακυρώθηκε</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">Παρουσιάστηκε σφάλμα κατά την απενεργοποίηση της προστασίας Positron Sentinel. Παρακαλούμε προσπαθήστε ξανά.</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">Αδύναμοι κωδικοί πρόσβασης</string>
   <string name="security_center_weak_pass_top_bar_subtitle">Οι αδύναμοι κωδικοί πρόσβασης είναι πιο εύκολο να μαντέψουν. Δημιουργήστε ισχυρούς κωδικούς πρόσβασης για να διατηρήσετε τους λογαριασμούς σας ασφαλείς.</string>

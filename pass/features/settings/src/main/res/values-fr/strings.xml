@@ -3,7 +3,7 @@
   <string name="title_settings">Paramètres</string>
   <string name="settings_autofill_section_title">Remplissage automatique</string>
   <string name="settings_autofill_preference_title">Remplissage automatique</string>
-  <string name="settings_autofill_preference_description">Pour des connexions rapides et faciles, laissez Proton Pass compléter vos noms d\'utilisateur et vos mots de passe.</string>
+  <string name="settings_autofill_preference_description">Pour des connexions rapides et faciles, laissez Positron compléter vos noms d\'utilisateur et vos mots de passe.</string>
   <string name="settings_authentication_section_title">Authentification</string>
   <string name="settings_authentication_preference_title">Verrouillage biométrique</string>
   <string name="settings_authentication_preference_description_enabled">Ouvrez l\'application de manière rapide et sécurisée avec votre empreinte digitale.</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Pop-up (au-dessus du champ de saisie)</string>
   <string name="settings_autofill_display_subtitle">Le mode dans le message nécessite un clavier compatible (par ex. Gboard). S\'il n\'est pas pris en charge, le mode pop-up sera utilisé automatiquement.</string>
   <string name="settings_autosave_prompt_title">Demander l\'enregistrement automatique</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass vous invitera à enregistrer ou à mettre à jour vos identifiants</string>
+  <string name="settings_autosave_prompt_subtitle">Positron vous invitera à enregistrer ou à mettre à jour vos identifiants</string>
   <string name="settings_offline_attachments_section_title">Pièces jointes hors ligne</string>
   <string name="settings_offline_attachments_download_all">Rendre les pièces jointes accessibles hors ligne</string>
   <string name="settings_offline_attachments_cellular">Télécharger également via les données mobiles</string>

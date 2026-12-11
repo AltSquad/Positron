@@ -53,10 +53,10 @@
   <string name="home_drawer_all_items">Wszystkie elementy</string>
   <string name="sl_sync_banner_title">Synchronizuj aliasy z SimpleLogin</string>
   <plurals name="sl_sync_banner_text">
-    <item quantity="one">Masz %d alias SimpleLogin, który nie jest widoczny w Proton Pass. Czy chcesz go zsynchronizować?</item>
-    <item quantity="few">Masz %d aliasy SimpleLogin, które nie są widoczne w Proton Pass. Czy chcesz je zsynchronizować?</item>
-    <item quantity="many">Masz %d aliasów SimpleLogin, które nie są widoczne w Proton Pass. Czy chcesz je zsynchronizować?</item>
-    <item quantity="other">Masz %d aliasów SimpleLogin, które nie są widoczne w Proton Pass. Czy chcesz je zsynchronizować?</item>
+    <item quantity="one">Masz %d alias SimpleLogin, który nie jest widoczny w Positron. Czy chcesz go zsynchronizować?</item>
+    <item quantity="few">Masz %d aliasy SimpleLogin, które nie są widoczne w Positron. Czy chcesz je zsynchronizować?</item>
+    <item quantity="many">Masz %d aliasów SimpleLogin, które nie są widoczne w Positron. Czy chcesz je zsynchronizować?</item>
+    <item quantity="other">Masz %d aliasów SimpleLogin, które nie są widoczne w Positron. Czy chcesz je zsynchronizować?</item>
   </plurals>
   <string name="home_notification_permission_banner_title">Otrzymuj ważne aktualizacje</string>
   <string name="home_notification_permission_banner_text">Włącz powiadomienia, aby otrzymywać informacje, gdy inne osoby udostępnią Ci sejf.</string>

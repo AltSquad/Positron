@@ -53,7 +53,7 @@
   <string name="home_drawer_all_items">Tất cả mục</string>
   <string name="sl_sync_banner_title">Đồng bộ bí danh của bạn từ SimpleLogin</string>
   <plurals name="sl_sync_banner_text">
-    <item quantity="other">Bạn có %d bí danh có trong SimpleLogin nhưng thiếu trong Proton Pass. Bạn có muốn đồng bộ hóa không?</item>
+    <item quantity="other">Bạn có %d bí danh có trong SimpleLogin nhưng thiếu trong Positron. Bạn có muốn đồng bộ hóa không?</item>
   </plurals>
   <string name="home_notification_permission_banner_title">Nhận thông báo quan trọng</string>
   <string name="home_notification_permission_banner_text">Bật thông báo đẩy để biết được khi nào người khác chia sẻ két sắt với bạn.</string>

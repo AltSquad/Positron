@@ -290,14 +290,14 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">SimpleLogin eşitlemesini aç</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="one">SimpleLogin üzerinde bulunan ancak Proton Pass üzerinde bulunmayan %d takma adınızın olduğunu gördük. Bunu içe aktarmak ister misiniz?</item>
-    <item quantity="other">SimpleLogin üzerinde bulunan ancak Proton Pass üzerinde bulunmayan %d takma adınızın olduğunu gördük. Bunları içe aktarmak ister misiniz?</item>
+    <item quantity="one">SimpleLogin üzerinde bulunan ancak Positron üzerinde bulunmayan %d takma adınızın olduğunu gördük. Bunu içe aktarmak ister misiniz?</item>
+    <item quantity="other">SimpleLogin üzerinde bulunan ancak Positron üzerinde bulunmayan %d takma adınızın olduğunu gördük. Bunları içe aktarmak ister misiniz?</item>
   </plurals>
   <string name="simple_login_widget_action">Takma adları eşitle</string>
   <!-- Verification codes -->
   <string name="verification_code_not_received">Kodu almadınız mı?</string>
   <string name="verification_code_suggestion_spam" comment="placeholder will be replaced by an email subject">Lütfen istenmeyen klasörünüzde “%s“ konulu bir e-posta olup olmadığına bakın</string>
-  <string name="verification_code_suggestion_subject_new_email_address">Lütfen Proton Pass ile kullanmak istediğiniz e-posta adresini doğrulayın</string>
+  <string name="verification_code_suggestion_subject_new_email_address">Lütfen Positron ile kullanmak istediğiniz e-posta adresini doğrulayın</string>
   <string name="verification_code_suggestion_subject_new_mailbox">Lütfen e-posta kutunuzu doğrulayın</string>
   <string name="verification_code_suggestion_resend" comment="The text that follows is: -request a new code.-">Böyle bir e-posta bulamıyorsanız, %s.</string>
   <string name="verification_code_suggestion_resend_link" comment="The text that precedes is: -If you can’t find such email, you can -">yeni bir kod isteyin</string>

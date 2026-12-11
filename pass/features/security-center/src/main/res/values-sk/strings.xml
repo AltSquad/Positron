@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">Nebol zistený žiadny únik</string>
   <string name="security_center_home_row_data_breaches_title">Výstraha z Dark Webu</string>
   <string name="security_center_home_row_data_breaches_subtitle">Zistené úniky</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">Program rozšírenej ochrany účtu</string>
   <string name="security_center_home_row_insecure_passwords_title">Slabé heslá</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">Zmeňte vaše heslá</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">Nepodarilo sa načítať úniky</string>
   <string name="security_center_home_section_password_health">Stav hesla</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">Proton Sentinel je pokročilý program na ochranu účtov založený na sofistikovaných systémoch AI a nepretržite pracujúcich špecialistoch, aby vás chránili pred útočníkmi a bezpečnostnými hrozbami.</string>
-  <string name="security_center_sentinel_button_enable">Povoliť Proton Sentinel</string>
-  <string name="security_center_sentinel_button_disable">Zakázať Proton Sentinel</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">Aktivácia ochrany Proton Sentinel bola zrušená</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">Došlo k chybe pri zapínaní ochrany Proton Sentinel. Skúste to znova, prosím.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">Vypnutie ochrany Proton Sentinel bolo zrušené.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">Došlo k chybe pri vypnutí ochrany Proton Sentinel. Skúste to znova, prosím.</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">Positron Sentinel je pokročilý program na ochranu účtov založený na sofistikovaných systémoch AI a nepretržite pracujúcich špecialistoch, aby vás chránili pred útočníkmi a bezpečnostnými hrozbami.</string>
+  <string name="security_center_sentinel_button_enable">Povoliť Positron Sentinel</string>
+  <string name="security_center_sentinel_button_disable">Zakázať Positron Sentinel</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">Aktivácia ochrany Positron Sentinel bola zrušená</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">Došlo k chybe pri zapínaní ochrany Positron Sentinel. Skúste to znova, prosím.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">Vypnutie ochrany Positron Sentinel bolo zrušené.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">Došlo k chybe pri vypnutí ochrany Positron Sentinel. Skúste to znova, prosím.</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">Slabé heslá</string>
   <string name="security_center_weak_pass_top_bar_subtitle">Slabé heslá sa dajú ľahšie uhádnuť. Vygenerujte si silné heslá, aby boli vaše účty v bezpečí.</string>

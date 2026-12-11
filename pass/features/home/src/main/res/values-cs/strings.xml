@@ -53,10 +53,10 @@
   <string name="home_drawer_all_items">Všechny položky</string>
   <string name="sl_sync_banner_title">Synchronizujte své aliasy ze SimpleLogin</string>
   <plurals name="sl_sync_banner_text">
-    <item quantity="one">Máte %d alias, který je přítomen v SimpleLogin, ale chybí v Proton Pass. Chcete jej synchronizovat?</item>
-    <item quantity="few">Máte %d aliasy, které jsou přítomné v SimpleLogin, ale chybí v Proton Pass. Chcete je synchronizovat?</item>
-    <item quantity="many">Máte %d aliasů, které jsou přítomné v SimpleLogin, ale chybí v Proton Pass. Chcete je synchronizovat?</item>
-    <item quantity="other">Máte %d aliasů, které jsou přítomné v SimpleLogin, ale chybí v Proton Pass. Chcete je synchronizovat?</item>
+    <item quantity="one">Máte %d alias, který je přítomen v SimpleLogin, ale chybí v Positron. Chcete jej synchronizovat?</item>
+    <item quantity="few">Máte %d aliasy, které jsou přítomné v SimpleLogin, ale chybí v Positron. Chcete je synchronizovat?</item>
+    <item quantity="many">Máte %d aliasů, které jsou přítomné v SimpleLogin, ale chybí v Positron. Chcete je synchronizovat?</item>
+    <item quantity="other">Máte %d aliasů, které jsou přítomné v SimpleLogin, ale chybí v Positron. Chcete je synchronizovat?</item>
   </plurals>
   <string name="home_notification_permission_banner_title">Získejte důležité aktualizace</string>
   <string name="home_notification_permission_banner_text">Povolte vyskakovací oznámení, abyste byli informováni, když s vámi ostatní sdílejí trezor.</string>

@@ -3,7 +3,7 @@
   <string name="title_settings">Innstillinger</string>
   <string name="settings_autofill_section_title">Automatisk utfylling</string>
   <string name="settings_autofill_preference_title">Automatisk utfylling</string>
-  <string name="settings_autofill_preference_description">For raske, enkle pålogginger, la Proton Pass fylle ut brukernavn og passord.</string>
+  <string name="settings_autofill_preference_description">For raske, enkle pålogginger, la Positron fylle ut brukernavn og passord.</string>
   <string name="settings_authentication_section_title">Autentisering</string>
   <string name="settings_authentication_preference_title">Lås opp med fingeravtrykk</string>
   <string name="settings_authentication_preference_description_enabled">Åpne appen raskt og trygt med ditt fingeravtrykk.</string>

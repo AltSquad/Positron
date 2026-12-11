@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <string name="create_contact_button">創建聯絡人</string>
@@ -60,6 +60,6 @@
   <string name="alias_contacts_bottomsheet_subtitle">為了隱藏您的個人電郵位址，您可以建立一個別名聯絡人以遮罩您的位址。</string>
   <string name="alias_contacts_explanation">運作方式如下：</string>
   <string name="alias_contacts_bottomsheet_section_1">輸入您想傳送電子郵件的位址。</string>
-  <string name="alias_contacts_bottomsheet_section_2">Proton Pass 將產生一個轉寄位址（也稱為反向別名）。</string>
+  <string name="alias_contacts_bottomsheet_section_2">Positron 將產生一個轉寄位址（也稱為反向別名）。</string>
   <string name="alias_contacts_bottomsheet_section_3" comment="an email will follow this sentence">將電子郵件傳送至此位址，且將顯示為從</string>
 </resources>

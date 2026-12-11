@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">Nincs adatvédelmi incidens észlelve</string>
   <string name="security_center_home_row_data_breaches_title">Dark web figyelmeztetés</string>
   <string name="security_center_home_row_data_breaches_subtitle">Adatvédelmi incidensek észlelve</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">Fejlett fiókvédelmi program</string>
   <string name="security_center_home_row_insecure_passwords_title">Gyenge jelszavak</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">Változtassa meg a jelszavait</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">Nem sikerült az adatvédelmi incidensek betöltése</string>
   <string name="security_center_home_section_password_health">Jelszó-egészség</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">A Proton Sentinel egy komplex MI rendszerekkel vezérelt, fejlett fiókvédelmi program, amely szakemberek folyamatos támogatásával védi a támadóktól és biztonsági fenyegetésekről.</string>
-  <string name="security_center_sentinel_button_enable">Proton Sentinel bekapcsolása</string>
-  <string name="security_center_sentinel_button_disable">Proton Sentinel kikapcsolása</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">Proton Sentinel védelem bekapcsolása visszavonva</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">Hiba történt a Proton Sentinel bekapcsolása során. Kérjük próbálja meg újra.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">Proton Sentinel védelem kikapcsolása visszavonva</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">Hiba történt a Proton Sentinel kikapcsolása során. Kérjük próbálja meg újra.</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">A Positron Sentinel egy komplex MI rendszerekkel vezérelt, fejlett fiókvédelmi program, amely szakemberek folyamatos támogatásával védi a támadóktól és biztonsági fenyegetésekről.</string>
+  <string name="security_center_sentinel_button_enable">Positron Sentinel bekapcsolása</string>
+  <string name="security_center_sentinel_button_disable">Positron Sentinel kikapcsolása</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">Positron Sentinel védelem bekapcsolása visszavonva</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">Hiba történt a Positron Sentinel bekapcsolása során. Kérjük próbálja meg újra.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">Positron Sentinel védelem kikapcsolása visszavonva</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">Hiba történt a Positron Sentinel kikapcsolása során. Kérjük próbálja meg újra.</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">Gyenge jelszavak</string>
   <string name="security_center_weak_pass_top_bar_subtitle">A gyenge jelszavakat könnyeben ki lehet találni. Hozzon létre erős jelszavakat, a fiókjai biztonsága érdekében.</string>

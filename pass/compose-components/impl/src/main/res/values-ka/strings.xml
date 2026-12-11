@@ -290,14 +290,14 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">SimpleLogin-ის სინქრონიზაციის ჩართვა</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="one">აღმოვაჩინეთ, რომ გაქვთ %d ფსევდონიმი, რომელიც არსებობს SimpleLogin-ში, მაგრამ არა Proton Pass-ში. გნებავთ მათი შემოტანა?</item>
-    <item quantity="other">აღმოვაჩინეთ, რომ გაქვთ %d ფსევდონიმი, რომელიც არსებობს SimpleLogin-ში, მაგრამ არა Proton Pass-ში. გნებავთ მათი შემოტანა?</item>
+    <item quantity="one">აღმოვაჩინეთ, რომ გაქვთ %d ფსევდონიმი, რომელიც არსებობს SimpleLogin-ში, მაგრამ არა Positron-ში. გნებავთ მათი შემოტანა?</item>
+    <item quantity="other">აღმოვაჩინეთ, რომ გაქვთ %d ფსევდონიმი, რომელიც არსებობს SimpleLogin-ში, მაგრამ არა Positron-ში. გნებავთ მათი შემოტანა?</item>
   </plurals>
   <string name="simple_login_widget_action">ფსევდონიმების სინქი</string>
   <!-- Verification codes -->
   <string name="verification_code_not_received">კოდი არ მიგიღიათ?</string>
   <string name="verification_code_suggestion_spam" comment="placeholder will be replaced by an email subject">მოძებნეთ თქვენი სპამის საქაღალდეში ელფოსტა სახელით \"%s\"</string>
-  <string name="verification_code_suggestion_subject_new_email_address">დაადასტურეთ თქვენი ელფოსტის მისამართი Proton Pass-სთვის</string>
+  <string name="verification_code_suggestion_subject_new_email_address">დაადასტურეთ თქვენი ელფოსტის მისამართი Positron-სთვის</string>
   <string name="verification_code_suggestion_subject_new_mailbox">გთხოვთ, დაადასტუროთ საფოსტო ყუთი</string>
   <string name="verification_code_suggestion_resend" comment="The text that follows is: -request a new code.-">თუ ასეთ ელფოსტას ვერ პოულობთ, შეგიძლიათ %s.</string>
   <string name="verification_code_suggestion_resend_link" comment="The text that precedes is: -If you can’t find such email, you can -">ახალი კოდის გამოთხოვა</string>

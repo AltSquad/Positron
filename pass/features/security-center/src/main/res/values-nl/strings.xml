@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">Geen inbreuken gedetecteerd</string>
   <string name="security_center_home_row_data_breaches_title">Dark Web waarschuwing</string>
   <string name="security_center_home_row_data_breaches_subtitle">Inbreuken gedetecteerd</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">Geavanceerd account beveiligingsprogramma</string>
   <string name="security_center_home_row_insecure_passwords_title">Zwakke wachtwoorden</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">Uw wachtwoorden wijzigen</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">Kon inbreuken niet laden</string>
   <string name="security_center_home_section_password_health">Wachtwoord gezondheid</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">Proton Sentinel is een geavanceerd accountbeschermingsprogramma aangedreven door geavanceerde AI-systemen en specialisten die over de hele tijd werken om u te beschermen tegen slechte spelers en veiligheidsbedreigingen.</string>
-  <string name="security_center_sentinel_button_enable">Schakel Proton Sentinel in</string>
-  <string name="security_center_sentinel_button_disable">Schakel Proton Sentinel uit</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">Proton Sentinel bescherming activatie is geannuleerd</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">Er is een fout opgetreden bij het inschakelen van Proton Sentinel bescherming. Probeer het opnieuw.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">Proton Sentinel bescherming deactivatie is geannuleerd</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">Er is een fout opgetreden bij het uitschakelen van Proton Sentinel bescherming. Probeer het opnieuw.</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">Positron Sentinel is een geavanceerd accountbeschermingsprogramma aangedreven door geavanceerde AI-systemen en specialisten die over de hele tijd werken om u te beschermen tegen slechte spelers en veiligheidsbedreigingen.</string>
+  <string name="security_center_sentinel_button_enable">Schakel Positron Sentinel in</string>
+  <string name="security_center_sentinel_button_disable">Schakel Positron Sentinel uit</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">Positron Sentinel bescherming activatie is geannuleerd</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">Er is een fout opgetreden bij het inschakelen van Positron Sentinel bescherming. Probeer het opnieuw.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">Positron Sentinel bescherming deactivatie is geannuleerd</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">Er is een fout opgetreden bij het uitschakelen van Positron Sentinel bescherming. Probeer het opnieuw.</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">Zwakke wachtwoorden</string>
   <string name="security_center_weak_pass_top_bar_subtitle">Zwakke wachtwoorden zijn makkelijker te raden. Genereer sterke wachtwoorden om uw accounts veilig te houden.</string>
@@ -131,7 +131,7 @@
   <string name="security_center_report_detail_details">Details</string>
   <string name="security_center_report_detail_password">Wachtwoord</string>
   <string name="security_center_report_detail_recommended_actions">Aanbevolen acties</string>
-  <string name="security_center_report_detail_note" comment="The placeholder argument contains the name of the service where the breach occurred.">De gelekte informatie is gelekte van %s. Uw Proton Account informatie blijft beveiligd en versleuteld.</string>
+  <string name="security_center_report_detail_note" comment="The placeholder argument contains the name of the service where the breach occurred.">De gelekte informatie is gelekte van %s. Uw Positron Account informatie blijft beveiligd en versleuteld.</string>
   <string name="security_center_report_detail_learn_more">Meer informatie</string>
   <string name="security_center_report_detail_snackbar_error">Kon inbreuk details niet laden</string>
   <string name="security_center_report_detail_excluded_from_monitoring">Uitgesloten van monitoring</string>

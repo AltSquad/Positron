@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">გაჟონვები აღმოჩენილი არაა</string>
   <string name="security_center_home_row_data_breaches_title">Dark Web-ის განგაში</string>
   <string name="security_center_home_row_data_breaches_subtitle">აღმოჩენილია გაჟონვები</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">დამატებითი ანგარიშის დაცვის პროგრამა</string>
   <string name="security_center_home_row_insecure_passwords_title">სუსტი პაროლები</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">შეცვალეთ თქვენი პაროლები</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">გაჟონვების ჩატვირთვა შეუძლებელია</string>
   <string name="security_center_home_section_password_health">პაროლის სიძლიერე</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">Proton Sentinel დამატებითი ანგარიშის დაცვის პროგრამაა, რომელიც რთულ AI სისტემებს ეყრდნობა და გვყავს სპეციალისტები, რომლებიც მუხლჩაუხრელად მუშაობენ, რათა თქვენი უსაფრთხოება არასასურველი პირებისგან დაიცვან.</string>
-  <string name="security_center_sentinel_button_enable">Proton Sentinel-ის ჩართვა</string>
-  <string name="security_center_sentinel_button_disable">Proton Sentinel-ის გათიშვა</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">Proton Sentinel-ით დაცვის აქტივაცია გაუქმდა</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">შეცდომა Proton Sentinel-ის დაცვის ჩართვისას. თავიდან სცადეთ.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">Proton Sentinel-ით დაცვის დეაქტივაცია გაუქმდა</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">შეცდომა Proton Sentinel-ის დაცვის გამორთვისას. თავიდან სცადეთ.</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">Positron Sentinel დამატებითი ანგარიშის დაცვის პროგრამაა, რომელიც რთულ AI სისტემებს ეყრდნობა და გვყავს სპეციალისტები, რომლებიც მუხლჩაუხრელად მუშაობენ, რათა თქვენი უსაფრთხოება არასასურველი პირებისგან დაიცვან.</string>
+  <string name="security_center_sentinel_button_enable">Positron Sentinel-ის ჩართვა</string>
+  <string name="security_center_sentinel_button_disable">Positron Sentinel-ის გათიშვა</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">Positron Sentinel-ით დაცვის აქტივაცია გაუქმდა</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">შეცდომა Positron Sentinel-ის დაცვის ჩართვისას. თავიდან სცადეთ.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">Positron Sentinel-ით დაცვის დეაქტივაცია გაუქმდა</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">შეცდომა Positron Sentinel-ის დაცვის გამორთვისას. თავიდან სცადეთ.</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">სუსტი პაროლები</string>
   <string name="security_center_weak_pass_top_bar_subtitle">სუსტი პაროლების მიხვედრა ადვილია. შექმენით ძლიერი პაროლები, რომ თქვენი ანგარიში უსაფრთხოდ იყოს.</string>

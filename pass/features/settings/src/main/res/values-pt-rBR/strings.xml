@@ -3,7 +3,7 @@
   <string name="title_settings">Configurações</string>
   <string name="settings_autofill_section_title">Preenchimento automático</string>
   <string name="settings_autofill_preference_title">Preenchimento automático</string>
-  <string name="settings_autofill_preference_description">Para inícios de sessão rápidos e fáceis, deixe o Proton Pass preencher seus nomes de usuário e senhas.</string>
+  <string name="settings_autofill_preference_description">Para inícios de sessão rápidos e fáceis, deixe o Positron preencher seus nomes de usuário e senhas.</string>
   <string name="settings_authentication_section_title">Autenticação</string>
   <string name="settings_authentication_preference_title">Bloqueio com impressão digital</string>
   <string name="settings_authentication_preference_description_enabled">Abra o aplicativo de forma rápida e segura com sua impressão digital.</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Pop-up (sobre o campo de entrada)</string>
   <string name="settings_autofill_display_subtitle">O modo em linha requer um teclado compatível (por ex., o Gboard). Caso não seja compatível, o modo pop-up será utilizado automaticamente.</string>
   <string name="settings_autosave_prompt_title">Aviso de salvamento automático</string>
-  <string name="settings_autosave_prompt_subtitle">O Proton Pass solicitará que você salve ou atualize seus dados de início de sessão</string>
+  <string name="settings_autosave_prompt_subtitle">O Positron solicitará que você salve ou atualize seus dados de início de sessão</string>
   <string name="settings_offline_attachments_section_title">Anexos off-line</string>
   <string name="settings_offline_attachments_download_all">Make attachments available off-line</string>
   <string name="settings_offline_attachments_cellular">Baixar também usando dados móveis</string>

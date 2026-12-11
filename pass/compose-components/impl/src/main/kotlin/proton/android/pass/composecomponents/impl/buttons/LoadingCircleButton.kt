@@ -33,16 +33,17 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.CircularProgressIndicator
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import me.proton.core.compose.theme.ProtonTheme
 import proton.android.pass.commonui.api.applyIf
 
 @Composable
@@ -55,7 +56,7 @@ fun LoadingCircleButton(
     buttonEnabled: Boolean = true,
     showClickEffect: Boolean = true,
     buttonHeight: Dp = 20.dp,
-    loadingColor: Color = ProtonTheme.colors.iconInverted,
+    loadingColor: Color = MaterialTheme.colorScheme.onPrimary,
     border: BorderStroke? = null,
     onClick: () -> Unit
 ) {
@@ -83,21 +84,21 @@ fun LoadingCircleButton(
         horizontalArrangement = Arrangement.Center
     ) {
         AnimatedContent(
-            modifier = Modifier.padding(16.dp, 10.dp),
+            modifier = Modifier.padding(vertical = 10.dp, horizontal = 16.dp),
             targetState = isLoading,
             label = "LoadingCircleButton"
-        ) {
-            if (it) {
+        ) { loading ->
+            if (loading) {
                 CircularProgressIndicator(
                     modifier = Modifier.size(buttonHeight),
-                    strokeWidth = 2.dp,
-                    color = loadingColor
+                    color = loadingColor,
+                    strokeWidth = 2.5.dp,
+                    strokeCap = StrokeCap.Round
                 )
             } else {
                 Row(
-                    modifier = Modifier.height(buttonHeight),
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     leadingIcon?.invoke()
                     text()

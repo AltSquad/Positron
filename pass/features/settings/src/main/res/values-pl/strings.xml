@@ -3,7 +3,7 @@
   <string name="title_settings">Ustawienia</string>
   <string name="settings_autofill_section_title">Autouzupełnianie</string>
   <string name="settings_autofill_preference_title">Autouzupełnianie</string>
-  <string name="settings_autofill_preference_description">W celu szybkiego i łatwego logowania zezwól aplikacji Proton Pass na uzupełnianie nazw użytkowników i haseł.</string>
+  <string name="settings_autofill_preference_description">W celu szybkiego i łatwego logowania zezwól aplikacji Positron na uzupełnianie nazw użytkowników i haseł.</string>
   <string name="settings_authentication_section_title">Uwierzytelnianie</string>
   <string name="settings_authentication_preference_title">Blokada odciskiem palca</string>
   <string name="settings_authentication_preference_description_enabled">Szybkie i bezpieczne otwieranie aplikacji za pomocą odcisku palca.</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Popup (over input field)</string>
   <string name="settings_autofill_display_subtitle">Inline mode requires a compatible keyboard (e.g. Gboard). If unsupported, popup mode will be used automatically.</string>
   <string name="settings_autosave_prompt_title">Proponuj automatyczne zapisywanie</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass will prompt you to save or update logins</string>
+  <string name="settings_autosave_prompt_subtitle">Positron will prompt you to save or update logins</string>
   <string name="settings_offline_attachments_section_title">Offline attachments</string>
   <string name="settings_offline_attachments_download_all">Make attachments available offline</string>
   <string name="settings_offline_attachments_cellular">Download also on cellular data</string>

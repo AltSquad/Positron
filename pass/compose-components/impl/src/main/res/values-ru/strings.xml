@@ -312,16 +312,16 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">Включить синхронизацию SimpleLogin</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="one">Мы обнаружили, что у вас есть %d псевдоним, который присутствуют в SimpleLogin, но отсутствуют в Proton Pass. Не хотите ли вы импортировать его?</item>
-    <item quantity="few">Мы обнаружили, что у вас есть %d псевдонима, которые присутствуют в SimpleLogin, но отсутствуют в Proton Pass. Вы хотите их импортировать?</item>
-    <item quantity="many">Мы обнаружили, что у вас есть %d псевдонимов, которые присутствуют в SimpleLogin, но отсутствуют в Proton Pass. Вы хотите их импортировать?</item>
-    <item quantity="other">Мы обнаружили, что у вас есть %d псевдонима, которые присутствуют в SimpleLogin, но отсутствуют в Proton Pass. Вы хотите их импортировать?</item>
+    <item quantity="one">Мы обнаружили, что у вас есть %d псевдоним, который присутствуют в SimpleLogin, но отсутствуют в Positron. Не хотите ли вы импортировать его?</item>
+    <item quantity="few">Мы обнаружили, что у вас есть %d псевдонима, которые присутствуют в SimpleLogin, но отсутствуют в Positron. Вы хотите их импортировать?</item>
+    <item quantity="many">Мы обнаружили, что у вас есть %d псевдонимов, которые присутствуют в SimpleLogin, но отсутствуют в Positron. Вы хотите их импортировать?</item>
+    <item quantity="other">Мы обнаружили, что у вас есть %d псевдонима, которые присутствуют в SimpleLogin, но отсутствуют в Positron. Вы хотите их импортировать?</item>
   </plurals>
   <string name="simple_login_widget_action">Синхронизировать псевдонимы</string>
   <!-- Verification codes -->
   <string name="verification_code_not_received">Не получили код?</string>
   <string name="verification_code_suggestion_spam" comment="placeholder will be replaced by an email subject">Пожалуйста, проверьте папку Спам на наличие электронного письма под названием “%s“</string>
-  <string name="verification_code_suggestion_subject_new_email_address">Подтвердите свой адрес электронной почты для Proton Pass</string>
+  <string name="verification_code_suggestion_subject_new_email_address">Подтвердите свой адрес электронной почты для Positron</string>
   <string name="verification_code_suggestion_subject_new_mailbox">Подтвердите свой почтовый ящик</string>
   <string name="verification_code_suggestion_resend" comment="The text that follows is: -request a new code.-">Если вы не можете найти такое письмо, вы можете %s.</string>
   <string name="verification_code_suggestion_resend_link" comment="The text that precedes is: -If you can’t find such email, you can -">запросить новый код</string>

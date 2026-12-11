@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="autofill_authenticate_prompt">Lấy từ Proton Pass</string>
+  <string name="autofill_authenticate_prompt">Lấy từ Positron</string>
   <string name="error_loading_items">Không thể tải các mục</string>
-  <string name="inline_suggestions_open_app">Mở Proton Pass</string>
+  <string name="inline_suggestions_open_app">Mở Positron</string>
   <string name="autofill_associate_web_app_name_dialog_title">Sử dụng thông tin đăng nhập từ \"%s\" cho ứng dụng hoặc trang web.</string>
   <string name="autofill_dialog_associate_and_autofill">Luôn dùng</string>
   <string name="autofill_dialog_just_autofill">Dùng một lần</string>
@@ -21,14 +21,14 @@
   <string name="autofill_troubleshooting_subtitle">Kiểm tra xem thiết bị của bạn đã được thiết lập đúng để sử dụng tính năng tự động điền chưa.</string>
   <string name="autofill_troubleshooting_verdict_all_good">Đã thiết lập tính năng tự động điền</string>
   <string name="autofill_troubleshooting_verdict_attention">Một vài việc cần bạn chú ý</string>
-  <string name="autofill_troubleshooting_service_ok">Proton Pass hiện là dịch vụ tự động điền của bạn</string>
+  <string name="autofill_troubleshooting_service_ok">Positron hiện là dịch vụ tự động điền của bạn</string>
   <string name="autofill_troubleshooting_service_current_other">Hiện đang dùng %1$s.</string>
-  <string name="autofill_troubleshooting_service_not_default_title">Proton Pass hiện không là dịch vụ tự động điền của bạn</string>
+  <string name="autofill_troubleshooting_service_not_default_title">Positron hiện không là dịch vụ tự động điền của bạn</string>
   <string name="autofill_troubleshooting_service_not_default_body">Đặt làm mặc định để sử dụng tính năng tự động điền trong tất cả các ứng dụng của bạn.</string>
   <string name="autofill_troubleshooting_service_enable_action">Bật tự động điền</string>
   <string name="autofill_troubleshooting_service_unsupported_title">Thiết bị này không hỗ trợ tự động điền</string>
   <string name="autofill_troubleshooting_browsers_inactive_header">Phát hiện trình duyệt không hoạt động</string>
-  <string name="autofill_troubleshooting_browsers_inactive_body">Bật tính năng tự động điền để Proton Pass có thể tự động điền thông tin đăng nhập của bạn. Chọn một trình duyệt để mở cài đặt của trình duyệt đó.</string>
+  <string name="autofill_troubleshooting_browsers_inactive_body">Bật tính năng tự động điền để Positron có thể tự động điền thông tin đăng nhập của bạn. Chọn một trình duyệt để mở cài đặt của trình duyệt đó.</string>
   <string name="autofill_troubleshooting_browsers_compatible_header">Trình duyệt tương thích</string>
   <string name="autofill_troubleshooting_browsers_compatible_body">Trình duyệt của bạn đã được kết nối và sẵn sàng sử dụng tự động điền.</string>
   <string name="autofill_troubleshooting_browser_active">Đang hoạt động</string>
@@ -37,12 +37,12 @@
   <string name="autofill_troubleshooting_open_diagnostics">Chẩn đoán chi tiết</string>
   <string name="autofill_diagnostics_title">Chẩn đoán chi tiết</string>
   <string name="autofill_diagnostics_enable">Cho phép chẩn đoán tự động điền</string>
-  <string name="autofill_diagnostics_enable_description">Khi được bật, Proton Pass sẽ ghi lại những gì xảy ra trong quá trình tự động điền để bạn có thể xem lý do tại sao quá trình này không hoàn tất. Khi đã xong, hãy tắt tính năng này đi.</string>
+  <string name="autofill_diagnostics_enable_description">Khi được bật, Positron sẽ ghi lại những gì xảy ra trong quá trình tự động điền để bạn có thể xem lý do tại sao quá trình này không hoàn tất. Khi đã xong, hãy tắt tính năng này đi.</string>
   <string name="autofill_diagnostics_instructions">Hãy tái hiện lỗi tự động điền trong ứng dụng hoặc trình duyệt, sau đó quay lại màn hình này.</string>
   <string name="autofill_diagnostics_last_attempt_title">Lần tự động điền gần nhất</string>
   <string name="autofill_diagnostics_no_attempts">Hiện chưa ghi lại lần tự động điền nào.</string>
-  <string name="autofill_diagnostics_reason_not_default">Proton Pass hiện không là dịch vụ tự động điền nên chưa thể điền thông tin.</string>
-  <string name="autofill_diagnostics_outcome_offered">Proton Pass đưa ra đề xuất trong %1$s.</string>
+  <string name="autofill_diagnostics_reason_not_default">Positron hiện không là dịch vụ tự động điền nên chưa thể điền thông tin.</string>
+  <string name="autofill_diagnostics_outcome_offered">Positron đưa ra đề xuất trong %1$s.</string>
   <string name="autofill_diagnostics_outcome_nothing">Tính năng tự động điền đã bật trong %1$s, nhưng không có thông tin đăng nhập nào phù hợp. Trang này có thể không có ô nhập thông tin nào hoặc bạn không có mục nào cho trang này.</string>
   <string name="autofill_diagnostics_outcome_error">Gặp lỗi tự động điền tại %1$s.</string>
   <string name="autofill_diagnostics_recent_title">Lần thử gần đây</string>

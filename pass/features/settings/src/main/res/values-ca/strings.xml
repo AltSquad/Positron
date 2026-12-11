@@ -3,7 +3,7 @@
   <string name="title_settings">Preferències</string>
   <string name="settings_autofill_section_title">Emplenament automàtic</string>
   <string name="settings_autofill_preference_title">Emplenament automàtic</string>
-  <string name="settings_autofill_preference_description">Per a inicis de sessió ràpids i fàcils, deixeu que Proton Pass empleni els vostres noms d\'usuari i contrasenyes.</string>
+  <string name="settings_autofill_preference_description">Per a inicis de sessió ràpids i fàcils, deixeu que Positron empleni els vostres noms d\'usuari i contrasenyes.</string>
   <string name="settings_authentication_section_title">Autentificació</string>
   <string name="settings_authentication_preference_title">Blocatge d\'empremta digital</string>
   <string name="settings_authentication_preference_description_enabled">Obriu l\'aplicació de forma ràpida i segura amb l\'empremta digital.</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Finestra emergent (sobre el camp d\'entrada)</string>
   <string name="settings_autofill_display_subtitle">El mode en línia requereix un teclat compatible (p. ex., Gboard). Si no s\'admet, s\'utilitzarà automàticament el mode emergent.</string>
   <string name="settings_autosave_prompt_title">Demana el desament automàtic</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass us demanarà que deseu o actualitzeu els inicis de sessió</string>
+  <string name="settings_autosave_prompt_subtitle">Positron us demanarà que deseu o actualitzeu els inicis de sessió</string>
   <string name="settings_offline_attachments_section_title">Fitxers adjunts fora de línia</string>
   <string name="settings_offline_attachments_download_all">Fer que els fitxers adjunts estiguin disponibles fora de línia</string>
   <string name="settings_offline_attachments_cellular">Descarregar també amb dades mòbils</string>

@@ -3,7 +3,7 @@
   <string name="title_settings">Nastavení</string>
   <string name="settings_autofill_section_title">Automatické vyplňování</string>
   <string name="settings_autofill_preference_title">Automatické vyplňování</string>
-  <string name="settings_autofill_preference_description">Pro rychlé a snadné přihlášování nechte Proton Pass vyplňovat vaše uživatelská jména a hesla.</string>
+  <string name="settings_autofill_preference_description">Pro rychlé a snadné přihlášování nechte Positron vyplňovat vaše uživatelská jména a hesla.</string>
   <string name="settings_authentication_section_title">Ověřování</string>
   <string name="settings_authentication_preference_title">Zamknout pomocí otisku prstu</string>
   <string name="settings_authentication_preference_description_enabled">Rychlé a bezpečné otevření aplikace pomocí otisku prstu.</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Vyskakovací okno (nad vstupním polem)</string>
   <string name="settings_autofill_display_subtitle">Režim \"V textu\" vyžaduje kompatibilní klávesnici (např. Gboard). Pokud tento režim není podporován, automaticky bude použit režim \"Vyskakovací okno\".</string>
   <string name="settings_autosave_prompt_title">Potvrdit automatické ukládání</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass vás vyzve k uložení nebo aktualizaci přihlašovacích údajů</string>
+  <string name="settings_autosave_prompt_subtitle">Positron vás vyzve k uložení nebo aktualizaci přihlašovacích údajů</string>
   <string name="settings_offline_attachments_section_title">Offline přílohy</string>
   <string name="settings_offline_attachments_download_all">Zpřístupnit přílohy v režimu offline</string>
   <string name="settings_offline_attachments_cellular">Stáhnout také přes mobilní data</string>

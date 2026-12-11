@@ -20,7 +20,8 @@ package proton.android.pass.composecomponents.impl.topbar
 
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Surface
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -35,9 +36,9 @@ import proton.android.pass.composecomponents.impl.topbar.iconbutton.BackArrowCir
 fun BackArrowTopAppBar(
     modifier: Modifier = Modifier,
     title: String? = null,
-    backgroundColor: Color = PassTheme.colors.backgroundStrong,
-    arrowColor: Color = PassTheme.colors.interactionNormMajor2,
-    backgroundArrowColor: Color = PassTheme.colors.interactionNormMinor1,
+    backgroundColor: Color = MaterialTheme.colorScheme.surface,
+    arrowColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
+    backgroundArrowColor: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
     actions: (@Composable RowScope.() -> Unit)? = null,
     onUpClick: () -> Unit
 ) {

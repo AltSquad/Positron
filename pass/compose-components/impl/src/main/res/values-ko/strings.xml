@@ -279,13 +279,13 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">SimpleLogin 동기화 활성화</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="other">SimpleLogin에 %d개의 별칭이 존재하지만 Proton Pass에는 누락된 별칭이 있음이 발견되었어요. 해당 별명을 불러오시겠어요?</item>
+    <item quantity="other">SimpleLogin에 %d개의 별칭이 존재하지만 Positron에는 누락된 별칭이 있음이 발견되었어요. 해당 별명을 불러오시겠어요?</item>
   </plurals>
   <string name="simple_login_widget_action">별칭 동기화</string>
   <!-- Verification codes -->
   <string name="verification_code_not_received">인증번호를 받지 못하셨나요?</string>
   <string name="verification_code_suggestion_spam" comment="placeholder will be replaced by an email subject">스팸함에 \"%s\" 로 된 이메일이 있는지 확인해주세요</string>
-  <string name="verification_code_suggestion_subject_new_email_address">Proton Pass의 이메일 주소를 확인해주세요</string>
+  <string name="verification_code_suggestion_subject_new_email_address">Positron의 이메일 주소를 확인해주세요</string>
   <string name="verification_code_suggestion_subject_new_mailbox">메일함을 확인해 주세요</string>
   <string name="verification_code_suggestion_resend" comment="The text that follows is: -request a new code.-">이메일을 찾지 못하셨다면, %s 가능합니다.</string>
   <string name="verification_code_suggestion_resend_link" comment="The text that precedes is: -If you can’t find such email, you can -">새 코드 요청</string>

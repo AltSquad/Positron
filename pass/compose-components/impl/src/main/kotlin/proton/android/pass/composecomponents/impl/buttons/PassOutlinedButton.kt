@@ -20,11 +20,14 @@ package proton.android.pass.composecomponents.impl.buttons
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerBasedShape
-import androidx.compose.material.ButtonDefaults
-import androidx.compose.material.LocalTextStyle
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -34,8 +37,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import me.proton.core.compose.component.ProtonButton
-import me.proton.core.compose.theme.ProtonTheme
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
@@ -44,32 +45,31 @@ import proton.android.pass.commonui.api.ThemePreviewProvider
 fun PassOutlinedButton(
     modifier: Modifier = Modifier,
     text: String,
-    color: Color = ProtonTheme.colors.brandNorm,
+    color: Color = MaterialTheme.colorScheme.primary,
     style: TextStyle = LocalTextStyle.current,
-    borderColor: Color = color,
+    borderColor: Color = MaterialTheme.colorScheme.outline,
     enabled: Boolean = true,
     maxLines: Int = Int.MAX_VALUE,
-    backgroundColor: Color = ProtonTheme.colors.backgroundNorm,
-    shape: CornerBasedShape = ProtonTheme.shapes.medium,
+    backgroundColor: Color = Color.Transparent,
+    shape: CornerBasedShape = CircleShape,
     onClick: () -> Unit
 ) {
-    ProtonButton(
+    OutlinedButton(
         onClick = onClick,
         modifier = modifier,
         shape = shape,
-        border = BorderStroke(ButtonDefaults.OutlinedBorderSize, borderColor),
-        colors = ButtonDefaults.buttonColors(
-            backgroundColor = backgroundColor,
+        border = BorderStroke(1.dp, borderColor),
+        colors = ButtonDefaults.outlinedButtonColors(
+            containerColor = backgroundColor,
             contentColor = color
         ),
-        elevation = null,
-        contentPadding = PaddingValues(horizontal = 36.dp, vertical = Spacing.mediumSmall),
+        contentPadding = PaddingValues(horizontal = 24.dp, vertical = Spacing.mediumSmall),
         enabled = enabled
     ) {
         Text(
             text = text,
-            fontWeight = FontWeight.W400,
-            fontSize = 16.sp,
+            fontWeight = FontWeight.Medium,
+            fontSize = 15.sp,
             color = color,
             maxLines = maxLines,
             style = style

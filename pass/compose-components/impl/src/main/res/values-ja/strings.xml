@@ -279,13 +279,13 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">SimpleLogin 同期を有効にする</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="other">SimpleLogin に存在し Proton Pass に存在しないエイリアスが、%d 件検知されました。インポートしますか？</item>
+    <item quantity="other">SimpleLogin に存在し Positron に存在しないエイリアスが、%d 件検知されました。インポートしますか？</item>
   </plurals>
   <string name="simple_login_widget_action">エイリアスを同期する</string>
   <!-- Verification codes -->
   <string name="verification_code_not_received">コードを受け取っていませんか?</string>
   <string name="verification_code_suggestion_spam" comment="placeholder will be replaced by an email subject">スパムフォルダに\"%s\"という件名のメールがないか確認してください</string>
-  <string name="verification_code_suggestion_subject_new_email_address">Proton Passのメールアドレスを確認してください</string>
+  <string name="verification_code_suggestion_subject_new_email_address">Positronのメールアドレスを確認してください</string>
   <string name="verification_code_suggestion_subject_new_mailbox">受信箱を確認してください</string>
   <string name="verification_code_suggestion_resend" comment="The text that follows is: -request a new code.-">メールが見つからない場合、%sできます。</string>
   <string name="verification_code_suggestion_resend_link" comment="The text that precedes is: -If you can’t find such email, you can -">新しいコードを要求</string>

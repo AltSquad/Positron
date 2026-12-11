@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="on_boarding_autofill_content_v2">Lass Proton Pass deine Zugangsdaten für dich ausfüllen. Kein Tippen oder Kopieren und Einfügen erforderlich.</string>
+  <string name="on_boarding_autofill_content_v2">Lass Positron deine Zugangsdaten für dich ausfüllen. Kein Tippen oder Kopieren und Einfügen erforderlich.</string>
   <string name="on_boarding_autofill_title_v2">Genieße die Magie von AutoFill</string>
-  <string name="on_boarding_autofill_button">Mit Proton Pass automatisch ausfüllen</string>
-  <string name="on_boarding_fingerprint_content">Stelle Proton Pass so ein, dass es mit deinem Fingerabdruck entsperrt wird, damit nur du Zugang hast.</string>
+  <string name="on_boarding_autofill_button">Mit Positron automatisch ausfüllen</string>
+  <string name="on_boarding_fingerprint_content">Stelle Positron so ein, dass es mit deinem Fingerabdruck entsperrt wird, damit nur du Zugang hast.</string>
   <string name="on_boarding_fingerprint_title">Schütze deine sensibelsten Daten</string>
   <string name="on_boarding_fingerprint_button">Fingerabdrucksperre aktivieren</string>
-  <string name="on_boarding_last_page_content">Gib deine echte E-Mail-Adresse nicht mehr weiter. Verstecke sie stattdessen mit E-Mail-Aliassen - exklusiv bei Proton Pass.</string>
+  <string name="on_boarding_last_page_content">Gib deine echte E-Mail-Adresse nicht mehr weiter. Verstecke sie stattdessen mit E-Mail-Aliassen - exklusiv bei Positron.</string>
   <string name="on_boarding_last_page_title">Entscheide, was in deinem Posteingang landet.</string>
-  <string name="on_boarding_last_page_button">Beginne Proton Pass zu nutzen</string>
+  <string name="on_boarding_last_page_button">Beginne Positron zu nutzen</string>
   <string name="on_boarding_skip">Nicht jetzt</string>
-  <string name="on_boarding_tutorial_v2">Erfahre, wie du Proton Pass nutzt</string>
+  <string name="on_boarding_tutorial_v2">Erfahre, wie du Positron nutzt</string>
   <string name="on_boarding_pending_invite_content">Aus Sicherheitsgründen muss dein Zugriff bestätigt werden.</string>
   <string name="on_boarding_pending_invite_title">Ausstehender Zugriff auf die geteilten Daten</string>
-  <string name="on_boarding_pending_invite_button">Erfahre mehr über Proton Pass</string>
+  <string name="on_boarding_pending_invite_button">Erfahre mehr über Positron</string>
   <string name="error_biometry_failed_to_start">Biometrische Authentifizierung konnte nicht gestartet werden.</string>
   <string name="error_biometry_failed_to_authenticate">Authentifizierung fehlgeschlagen.</string>
   <string name="settings_fingerprint_lock_enabled">Fingerabdrucksperre aktiviert</string>

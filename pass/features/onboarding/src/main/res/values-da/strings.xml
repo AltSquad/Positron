@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="on_boarding_autofill_content_v2">Proton Pass udfylder loginoplysninger for dig. Ingen indtastning eller kopiering og indsættelse er nødvendig.</string>
+  <string name="on_boarding_autofill_content_v2">Positron udfylder loginoplysninger for dig. Ingen indtastning eller kopiering og indsættelse er nødvendig.</string>
   <string name="on_boarding_autofill_title_v2">Nyd magien ved autofyld</string>
-  <string name="on_boarding_autofill_button">Autofyld med Proton Pass</string>
-  <string name="on_boarding_fingerprint_content">Indstil Proton Pass til at låse op med dit fingeraftryk, så kun du har adgang.</string>
+  <string name="on_boarding_autofill_button">Autofyld med Positron</string>
+  <string name="on_boarding_fingerprint_content">Indstil Positron til at låse op med dit fingeraftryk, så kun du har adgang.</string>
   <string name="on_boarding_fingerprint_title">Beskyt dine mest følsomme data</string>
   <string name="on_boarding_fingerprint_button">Aktivér fingeraftrykslås</string>
-  <string name="on_boarding_last_page_content">Stop med at dele din rigtige e-mailadresse. Skjul den i stedet med e-mail-aliasser - en eksklusiv Proton Pass-løsning.</string>
+  <string name="on_boarding_last_page_content">Stop med at dele din rigtige e-mailadresse. Skjul den i stedet med e-mail-aliasser - en eksklusiv Positron-løsning.</string>
   <string name="on_boarding_last_page_title">Få kontrol over, hvad der lander i din indbakke</string>
-  <string name="on_boarding_last_page_button">Begynd at bruge Proton Pass</string>
+  <string name="on_boarding_last_page_button">Begynd at bruge Positron</string>
   <string name="on_boarding_skip">Ikke nu</string>
-  <string name="on_boarding_tutorial_v2">Lær, hvordan du bruger Proton Pass</string>
+  <string name="on_boarding_tutorial_v2">Lær, hvordan du bruger Positron</string>
   <string name="on_boarding_pending_invite_content">Af sikkerhedsmæssige årsager skal din adgang bekræftes.</string>
   <string name="on_boarding_pending_invite_title">Afventer adgang til de delte data</string>
-  <string name="on_boarding_pending_invite_button">Lær mere om Proton Pass</string>
+  <string name="on_boarding_pending_invite_button">Lær mere om Positron</string>
   <string name="error_biometry_failed_to_start">Kunne ikke starte den biometriske godkendelse</string>
   <string name="error_biometry_failed_to_authenticate">Kunne ikke godkende</string>
   <string name="settings_fingerprint_lock_enabled">Fingeraftrykslås aktiveret</string>

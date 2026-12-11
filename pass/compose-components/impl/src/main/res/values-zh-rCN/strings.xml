@@ -279,13 +279,13 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">启用 SimpleLogin 同步</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="other">我们检测到您有 %d 个别名，这些别名在 SimpleLogin 中存在，但在 Proton Pass 中缺失。您想导入它们吗？</item>
+    <item quantity="other">我们检测到您有 %d 个别名，这些别名在 SimpleLogin 中存在，但在 Positron 中缺失。您想导入它们吗？</item>
   </plurals>
   <string name="simple_login_widget_action">同步别名</string>
   <!-- Verification codes -->
   <string name="verification_code_not_received">还没有收到验证码？</string>
   <string name="verification_code_suggestion_spam" comment="placeholder will be replaced by an email subject">请在您的垃圾邮件中检查一封名为 “%s” 的电子邮件</string>
-  <string name="verification_code_suggestion_subject_new_email_address">请确认您的 Proton Pass 邮箱地址</string>
+  <string name="verification_code_suggestion_subject_new_email_address">请确认您的 Positron 邮箱地址</string>
   <string name="verification_code_suggestion_subject_new_mailbox">请确认您的邮箱</string>
   <string name="verification_code_suggestion_resend" comment="The text that follows is: -request a new code.-">如果您找不到此类邮件，您可以 %s。</string>
   <string name="verification_code_suggestion_resend_link" comment="The text that precedes is: -If you can’t find such email, you can -">重新发送验证码</string>

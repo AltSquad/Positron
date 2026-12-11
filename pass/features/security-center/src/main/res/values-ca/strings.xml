@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">No s\'han detectat infraccions</string>
   <string name="security_center_home_row_data_breaches_title">Alerta del web fosc</string>
   <string name="security_center_home_row_data_breaches_subtitle">S\'han detectat infraccions</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">Programa avançat de protecció de comptes</string>
   <string name="security_center_home_row_insecure_passwords_title">Contrasenyes febles</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">Canvieu les vostres contrasenyes</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">No s\'han pogut carregar les infraccions</string>
   <string name="security_center_home_section_password_health">Salut de les contrasenyes</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">Proton Sentinel és un programa avançat de protecció de comptes basat en sistemes d\'IA sofisticats i especialistes que treballen les vint-i-quatre hores del dia per a protegir-vos d\'agents malintencionats i amenaces de seguretat.</string>
-  <string name="security_center_sentinel_button_enable">Activa el Proton Sentinel</string>
-  <string name="security_center_sentinel_button_disable">Desactiva el Proton Sentinel</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">S\'ha cancel·lat l\'activació de la protecció de Proton Sentinel</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">S\'ha produït un error en activar la protecció de Proton Sentinel. Torneu-ho a intentar.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">S\'ha cancel·lat la desactivació de la protecció de Proton Sentinel</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">S\'ha produït un error en desactivar la protecció de Proton Sentinel. Torneu-ho a provar.</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">Positron Sentinel és un programa avançat de protecció de comptes basat en sistemes d\'IA sofisticats i especialistes que treballen les vint-i-quatre hores del dia per a protegir-vos d\'agents malintencionats i amenaces de seguretat.</string>
+  <string name="security_center_sentinel_button_enable">Activa el Positron Sentinel</string>
+  <string name="security_center_sentinel_button_disable">Desactiva el Positron Sentinel</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">S\'ha cancel·lat l\'activació de la protecció de Positron Sentinel</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">S\'ha produït un error en activar la protecció de Positron Sentinel. Torneu-ho a intentar.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">S\'ha cancel·lat la desactivació de la protecció de Positron Sentinel</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">S\'ha produït un error en desactivar la protecció de Positron Sentinel. Torneu-ho a provar.</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">Contrasenyes febles</string>
   <string name="security_center_weak_pass_top_bar_subtitle">Les contrasenyes febles són més fàcils d\'endevinar. Genereu contrasenyes robustes per mantenir segurs els vostres comptes.</string>

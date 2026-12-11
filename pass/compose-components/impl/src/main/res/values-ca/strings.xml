@@ -290,14 +290,14 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">Activa la sincronització amb SimpleLogin</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="one">Hem detectat que teniu %d àlies en SimpleLogin que no apareix en Proton Pass. Voleu importar-lo?</item>
-    <item quantity="other">Hem detectat que teniu %d àlies en SimpleLogin que no apareixen en Proton Pass. Voleu importar-los?</item>
+    <item quantity="one">Hem detectat que teniu %d àlies en SimpleLogin que no apareix en Positron. Voleu importar-lo?</item>
+    <item quantity="other">Hem detectat que teniu %d àlies en SimpleLogin que no apareixen en Positron. Voleu importar-los?</item>
   </plurals>
   <string name="simple_login_widget_action">Sincronitza els àlies</string>
   <!-- Verification codes -->
   <string name="verification_code_not_received">No heu rebut el codi?</string>
   <string name="verification_code_suggestion_spam" comment="placeholder will be replaced by an email subject">Comproveu al correu brossa si hi ha un correu electrònic anomenat «%s».</string>
-  <string name="verification_code_suggestion_subject_new_email_address">Confirmeu la vostra adreça de correu electrònic per a Proton Pass.</string>
+  <string name="verification_code_suggestion_subject_new_email_address">Confirmeu la vostra adreça de correu electrònic per a Positron.</string>
   <string name="verification_code_suggestion_subject_new_mailbox">Confirmeu la vostra bústia de correu</string>
   <string name="verification_code_suggestion_resend" comment="The text that follows is: -request a new code.-">Si no trobeu aquest correu electrònic, podeu %s.</string>
   <string name="verification_code_suggestion_resend_link" comment="The text that precedes is: -If you can’t find such email, you can -">sol·licita un codi nou</string>

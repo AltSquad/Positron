@@ -312,16 +312,16 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">Уключыць сінхранізацыю SimpleLogin</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="one">Мы выявілі, што ў вас ёсць %d псеўданім, які прысутнічае ў SimpleLogin, але адсутнічае ў Proton Pass. Магчыма, што вы хочаце імпартаваць яго?</item>
-    <item quantity="few">Мы выявілі, што ў вас ёсць %d псеўданімы, якія прысутнічаюць у SimpleLogin, але адсутнічаюць у Proton Pass. Магчыма, што вы хочаце імпартаваць іх?</item>
-    <item quantity="many">Мы выявілі, што ў вас ёсць %d псеўданімаў, якія прысутнічаюць у SimpleLogin, але адсутнічаюць у Proton Pass. Магчыма, што вы хочаце імпартаваць іх?</item>
-    <item quantity="other">Мы выявілі, што ў вас ёсць %d псеўданімаў, якія прысутнічаюць у SimpleLogin, але адсутнічаюць у Proton Pass. Магчыма, што вы хочаце імпартаваць іх?</item>
+    <item quantity="one">Мы выявілі, што ў вас ёсць %d псеўданім, які прысутнічае ў SimpleLogin, але адсутнічае ў Positron. Магчыма, што вы хочаце імпартаваць яго?</item>
+    <item quantity="few">Мы выявілі, што ў вас ёсць %d псеўданімы, якія прысутнічаюць у SimpleLogin, але адсутнічаюць у Positron. Магчыма, што вы хочаце імпартаваць іх?</item>
+    <item quantity="many">Мы выявілі, што ў вас ёсць %d псеўданімаў, якія прысутнічаюць у SimpleLogin, але адсутнічаюць у Positron. Магчыма, што вы хочаце імпартаваць іх?</item>
+    <item quantity="other">Мы выявілі, што ў вас ёсць %d псеўданімаў, якія прысутнічаюць у SimpleLogin, але адсутнічаюць у Positron. Магчыма, што вы хочаце імпартаваць іх?</item>
   </plurals>
   <string name="simple_login_widget_action">Сінхранізаваць псеўданімы</string>
   <!-- Verification codes -->
   <string name="verification_code_not_received">Не атрымалі код?</string>
   <string name="verification_code_suggestion_spam" comment="placeholder will be replaced by an email subject">Праверце, ці ёсць у папцы Спам ліст з назвай “%s“</string>
-  <string name="verification_code_suggestion_subject_new_email_address">Пацвердзіце свой адрас электроннай пошты для Proton Pass</string>
+  <string name="verification_code_suggestion_subject_new_email_address">Пацвердзіце свой адрас электроннай пошты для Positron</string>
   <string name="verification_code_suggestion_subject_new_mailbox">Пацвердзіце сваю паштовую скрыню</string>
   <string name="verification_code_suggestion_resend" comment="The text that follows is: -request a new code.-">Калі вы не можаце знайсці ліст з такой назвай, вы можаце %s</string>
   <string name="verification_code_suggestion_resend_link" comment="The text that precedes is: -If you can’t find such email, you can -">запытаць новы код</string>

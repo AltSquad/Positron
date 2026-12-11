@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">無偵測到外洩</string>
   <string name="security_center_home_row_data_breaches_title">暗網警示</string>
   <string name="security_center_home_row_data_breaches_subtitle">已偵測到外洩</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">進階帳號保護程式</string>
   <string name="security_center_home_row_insecure_passwords_title">強度不足的密碼</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">更改您的密碼</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">無法載入外露</string>
   <string name="security_center_home_section_password_health">密碼健檢</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">Proton Sentinel 是一種高級帳號保護程序，由最新的 AI 系統和全天候工作的專家提供協助，以保護您免受不良行為者與安全威脅的侵害。</string>
-  <string name="security_center_sentinel_button_enable">啟用 Proton Sentinel</string>
-  <string name="security_center_sentinel_button_disable">停用 Proton Sentinel</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">Proton Sentinel 保護啟用已取消</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">啟用 Proton Sentinel 保護時發生錯誤。請再試一次。</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">Proton Sentinel 保護停用已取消</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">停用 Proton Sentinel 保護時發生錯誤。請再試一次。</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">Positron Sentinel 是一種高級帳號保護程序，由最新的 AI 系統和全天候工作的專家提供協助，以保護您免受不良行為者與安全威脅的侵害。</string>
+  <string name="security_center_sentinel_button_enable">啟用 Positron Sentinel</string>
+  <string name="security_center_sentinel_button_disable">停用 Positron Sentinel</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">Positron Sentinel 保護啟用已取消</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">啟用 Positron Sentinel 保護時發生錯誤。請再試一次。</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">Positron Sentinel 保護停用已取消</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">停用 Positron Sentinel 保護時發生錯誤。請再試一次。</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">強度不足的密碼</string>
   <string name="security_center_weak_pass_top_bar_subtitle">弱密碼字元更容易猜到。產生強度高的密碼字元，以確保您的帳號安全。</string>

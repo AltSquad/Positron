@@ -53,8 +53,8 @@
   <string name="home_drawer_all_items">Tous les éléments</string>
   <string name="sl_sync_banner_title">Synchronisez vos alias depuis SimpleLogin</string>
   <plurals name="sl_sync_banner_text">
-    <item quantity="one">Vous avez %d alias dans SimpleLogin mais absent de Proton Pass. Souhaitez-vous le synchroniser ?</item>
-    <item quantity="other">Vous avez %d alias dans SimpleLogin mais absents de Proton Pass. Souhaitez-vous les synchroniser ?</item>
+    <item quantity="one">Vous avez %d alias dans SimpleLogin mais absent de Positron. Souhaitez-vous le synchroniser ?</item>
+    <item quantity="other">Vous avez %d alias dans SimpleLogin mais absents de Positron. Souhaitez-vous les synchroniser ?</item>
   </plurals>
   <string name="home_notification_permission_banner_title">Recevez les informations importantes.</string>
   <string name="home_notification_permission_banner_text">Activez les notifications push pour savoir quand d\'autres personnes partagent un coffre-fort avec vous.</string>

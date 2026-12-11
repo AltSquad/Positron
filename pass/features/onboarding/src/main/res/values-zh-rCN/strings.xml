@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="on_boarding_autofill_content_v2">Proton Pass 会为您填写登录信息。无需键入或复制粘贴。</string>
+  <string name="on_boarding_autofill_content_v2">Positron 会为您填写登录信息。无需键入或复制粘贴。</string>
   <string name="on_boarding_autofill_title_v2">享受自动填充的魔力</string>
-  <string name="on_boarding_autofill_button">使用 Proton Pass 自动填充</string>
-  <string name="on_boarding_fingerprint_content">将 Proton Pass 设置为使用指纹解锁，这样只有您才能访问。</string>
+  <string name="on_boarding_autofill_button">使用 Positron 自动填充</string>
+  <string name="on_boarding_fingerprint_content">将 Positron 设置为使用指纹解锁，这样只有您才能访问。</string>
   <string name="on_boarding_fingerprint_title">保护您最敏感的数据</string>
   <string name="on_boarding_fingerprint_button">启用指纹锁</string>
-  <string name="on_boarding_last_page_content">不要再分享您的真实邮箱地址。相反，用邮箱别名来隐藏它——Proton Pass 独家秘诀。</string>
+  <string name="on_boarding_last_page_content">不要再分享您的真实邮箱地址。相反，用邮箱别名来隐藏它——Positron 独家秘诀。</string>
   <string name="on_boarding_last_page_title">控制收件箱中的内容</string>
-  <string name="on_boarding_last_page_button">开始使用 Proton Pass</string>
+  <string name="on_boarding_last_page_button">开始使用 Positron</string>
   <string name="on_boarding_skip">以后再说</string>
-  <string name="on_boarding_tutorial_v2">了解如何使用 Proton Pass</string>
+  <string name="on_boarding_tutorial_v2">了解如何使用 Positron</string>
   <string name="on_boarding_pending_invite_content">出于安全原因，需要确认您的访问权限.</string>
   <string name="on_boarding_pending_invite_title">等待访问共享数据</string>
-  <string name="on_boarding_pending_invite_button">了解更多关于 Proton Pass 的信息</string>
+  <string name="on_boarding_pending_invite_button">了解更多关于 Positron 的信息</string>
   <string name="error_biometry_failed_to_start">无法启动生物识别身份验证</string>
   <string name="error_biometry_failed_to_authenticate">身份验证失败</string>
   <string name="settings_fingerprint_lock_enabled">指纹锁已启用</string>

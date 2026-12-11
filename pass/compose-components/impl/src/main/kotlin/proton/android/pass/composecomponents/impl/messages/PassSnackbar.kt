@@ -24,7 +24,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
 import androidx.compose.material.MaterialTheme
-import androidx.compose.material.Snackbar
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon as M3Icon
+import androidx.compose.material3.IconButton as M3IconButton
+import androidx.compose.material3.MaterialTheme as M3Theme
+import androidx.compose.material3.Snackbar as M3Snackbar
+import androidx.compose.material3.Text as M3Text
+import androidx.compose.material3.TextButton as M3TextButton
 import androidx.compose.material.SnackbarData
 import androidx.compose.material.SnackbarDuration
 import androidx.compose.material.SnackbarHostState
@@ -55,57 +61,59 @@ fun PassSnackbar(
     type: ProtonSnackbarType,
     message: String,
     actionLabel: String? = null,
-    actionColor: Color = MaterialTheme.colors.surface,
+    actionColor: Color = M3Theme.colorScheme.inversePrimary,
     performAction: () -> Unit = {},
     dismiss: () -> Unit = {}
 ) {
-    Snackbar(
+    val scheme = M3Theme.colorScheme
+    val containerColor = when (type) {
+        ProtonSnackbarType.SUCCESS -> scheme.primaryContainer
+        ProtonSnackbarType.WARNING -> scheme.tertiaryContainer
+        ProtonSnackbarType.ERROR -> scheme.errorContainer
+        ProtonSnackbarType.NORM -> scheme.inverseSurface
+    }
+    val contentColor = when (type) {
+        ProtonSnackbarType.SUCCESS -> scheme.onPrimaryContainer
+        ProtonSnackbarType.WARNING -> scheme.onTertiaryContainer
+        ProtonSnackbarType.ERROR -> scheme.onErrorContainer
+        ProtonSnackbarType.NORM -> scheme.inverseOnSurface
+    }
+    M3Snackbar(
         modifier = modifier.padding(Spacing.mediumSmall),
         content = {
             Column(
-                modifier = Modifier.padding(vertical = Spacing.small)
+                modifier = Modifier.padding(vertical = Spacing.extraSmall)
             ) {
-                Text(
-                    modifier = Modifier,
-                    text = message
+                M3Text(
+                    text = message,
+                    style = M3Theme.typography.bodyMedium,
+                    color = contentColor
                 )
                 if (!actionLabel.isNullOrBlank()) {
-                    TextButton(onClick = { performAction() }) {
-                        Text(
+                    M3TextButton(onClick = { performAction() }) {
+                        M3Text(
                             text = actionLabel,
-                            color = actionColor
+                            color = actionColor,
+                            style = M3Theme.typography.labelLarge
                         )
                     }
                 }
             }
         },
-        action = {
-            Row {
-                IconButton(
-                    onClick = { dismiss() },
-                    content = {
-                        Icon(
-                            painter = painterResource(me.proton.core.presentation.R.drawable.ic_proton_cross_small),
-                            contentDescription = null,
-                            tint = ProtonTheme.colors.textInverted
-                        )
-                    }
+        dismissAction = {
+            M3IconButton(onClick = { dismiss() }) {
+                M3Icon(
+                    painter = painterResource(me.proton.core.presentation.R.drawable.ic_proton_cross_small),
+                    contentDescription = null,
+                    tint = contentColor
                 )
             }
         },
-        actionOnNewLine = false,
-        shape = ProtonTheme.shapes.medium,
-        backgroundColor = when (type) {
-            ProtonSnackbarType.SUCCESS -> ProtonTheme.colors.notificationSuccess
-            ProtonSnackbarType.WARNING -> ProtonTheme.colors.notificationWarning
-            ProtonSnackbarType.ERROR -> ProtonTheme.colors.notificationError
-            ProtonSnackbarType.NORM -> ProtonTheme.colors.notificationNorm
-        },
-        contentColor = ProtonTheme.colors.textInverted,
-        elevation = 6.dp
+        shape = RoundedCornerShape(16.dp),
+        containerColor = containerColor,
+        contentColor = contentColor
     )
 }
-
 
 @Composable
 fun PassSnackbarHost(modifier: Modifier = Modifier, snackbarHostState: PassSnackbarHostState) {

@@ -53,9 +53,9 @@
   <string name="home_drawer_all_items">Toate articolele</string>
   <string name="sl_sync_banner_title">Sincronizați-vă aliasurile din SimpleLogin</string>
   <plurals name="sl_sync_banner_text">
-    <item quantity="one">Aveți %d alias care există în SimpleLogin, dar lipsește în Proton Pass. Doriți să-l sincronizați?</item>
-    <item quantity="few">Aveți %d aliasuri care există în SimpleLogin, dar lipsesc în Proton Pass. Doriți să le sincronizați?</item>
-    <item quantity="other">Aveți %d de aliasuri care există în SimpleLogin, dar lipsesc în Proton Pass. Doriți să le sincronizați?</item>
+    <item quantity="one">Aveți %d alias care există în SimpleLogin, dar lipsește în Positron. Doriți să-l sincronizați?</item>
+    <item quantity="few">Aveți %d aliasuri care există în SimpleLogin, dar lipsesc în Positron. Doriți să le sincronizați?</item>
+    <item quantity="other">Aveți %d de aliasuri care există în SimpleLogin, dar lipsesc în Positron. Doriți să le sincronizați?</item>
   </plurals>
   <string name="home_notification_permission_banner_title">Obțineți actualizări importante</string>
   <string name="home_notification_permission_banner_text">Activați notificările instante pentru a vă informa când alții vă partajează un seif.</string>

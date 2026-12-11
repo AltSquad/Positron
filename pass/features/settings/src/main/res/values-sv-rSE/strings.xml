@@ -3,7 +3,7 @@
   <string name="title_settings">Inställningar</string>
   <string name="settings_autofill_section_title">Fyll automatiskt</string>
   <string name="settings_autofill_preference_title">Fyll automatiskt</string>
-  <string name="settings_autofill_preference_description">För snabba och enkla inloggningar, låt Proton Pass fylla i dina användarnamn och lösenord.</string>
+  <string name="settings_autofill_preference_description">För snabba och enkla inloggningar, låt Positron fylla i dina användarnamn och lösenord.</string>
   <string name="settings_authentication_section_title">Autentisering</string>
   <string name="settings_authentication_preference_title">Fingeravtryckslås</string>
   <string name="settings_authentication_preference_description_enabled">Öppna appen snabbt och säkert med ditt fingeravtryck.</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Popup (ovan inmatningsfält)</string>
   <string name="settings_autofill_display_subtitle">Inline mode requires a compatible keyboard (e.g. Gboard). If unsupported, popup mode will be used automatically.</string>
   <string name="settings_autosave_prompt_title">Uppmana för spara automatiskt</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass kommer uppmana dig att spara eller uppdatera inloggningar</string>
+  <string name="settings_autosave_prompt_subtitle">Positron kommer uppmana dig att spara eller uppdatera inloggningar</string>
   <string name="settings_offline_attachments_section_title">Offline attachments</string>
   <string name="settings_offline_attachments_download_all">Gör bilagor tillgängliga offline</string>
   <string name="settings_offline_attachments_cellular">Download also on cellular data</string>

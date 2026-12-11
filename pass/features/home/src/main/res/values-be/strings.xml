@@ -53,10 +53,10 @@
   <string name="home_drawer_all_items">Усе элементы</string>
   <string name="sl_sync_banner_title">Сінхранізуйце свае псеўданімы з SimpleLogin</string>
   <plurals name="sl_sync_banner_text">
-    <item quantity="one">У вас ёсць %d псеўданім, які прысутнічае ў SimpleLogin, але адсутнічае ў Proton Pass. Хочаце сінхранізаваць яго?</item>
+    <item quantity="one">У вас ёсць %d псеўданім, які прысутнічае ў SimpleLogin, але адсутнічае ў Positron. Хочаце сінхранізаваць яго?</item>
     <item quantity="few">У вас ёсць %d псеўданімы, якія прысутнічаюць у SimpleLogin, але адсутнічаюць у SimpleLogin. Хочаце сінхранізаваць іх?</item>
-    <item quantity="many">У вас ёсць %d псеўданімаў, якія прысутнічаюць у SimpleLogin, але адсутнічаюць у Proton Pass. Хочаце сінхранізаваць іх?</item>
-    <item quantity="other">У вас ёсць %d псеўданімаў, якія прысутнічаюць у SimpleLogin, але адсутнічаюць у Proton Pass. Хочаце сінхранізаваць іх?</item>
+    <item quantity="many">У вас ёсць %d псеўданімаў, якія прысутнічаюць у SimpleLogin, але адсутнічаюць у Positron. Хочаце сінхранізаваць іх?</item>
+    <item quantity="other">У вас ёсць %d псеўданімаў, якія прысутнічаюць у SimpleLogin, але адсутнічаюць у Positron. Хочаце сінхранізаваць іх?</item>
   </plurals>
   <string name="home_notification_permission_banner_title">Атрымлівайце важныя абнаўленні</string>
   <string name="home_notification_permission_banner_text">Уключыце push-апавяшчэнні, каб быць у курсе, калі іншыя абагуляюць сховішча з вамі.</string>

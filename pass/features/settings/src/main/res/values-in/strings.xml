@@ -3,7 +3,7 @@
   <string name="title_settings">Pengaturan</string>
   <string name="settings_autofill_section_title">Isi otomatis</string>
   <string name="settings_autofill_preference_title">Isi otomatis</string>
-  <string name="settings_autofill_preference_description">Untuk proses login yang cepat dan mudah, biarkan Proton Pass mengisi nama pengguna dan kata sandi Anda.</string>
+  <string name="settings_autofill_preference_description">Untuk proses login yang cepat dan mudah, biarkan Positron mengisi nama pengguna dan kata sandi Anda.</string>
   <string name="settings_authentication_section_title">Autentikasi</string>
   <string name="settings_authentication_preference_title">Kunci sidik jari</string>
   <string name="settings_authentication_preference_description_enabled">Buka aplikasi secara cepat dan aman dengan sidik jari Anda.</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Popup (over input field)</string>
   <string name="settings_autofill_display_subtitle">Inline mode requires a compatible keyboard (e.g. Gboard). If unsupported, popup mode will be used automatically.</string>
   <string name="settings_autosave_prompt_title">Ajukan permintaan untuk setiap penyimpanan otomatis</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass will prompt you to save or update logins</string>
+  <string name="settings_autosave_prompt_subtitle">Positron will prompt you to save or update logins</string>
   <string name="settings_offline_attachments_section_title">Offline attachments</string>
   <string name="settings_offline_attachments_download_all">Make attachments available offline</string>
   <string name="settings_offline_attachments_cellular">Download also on cellular data</string>

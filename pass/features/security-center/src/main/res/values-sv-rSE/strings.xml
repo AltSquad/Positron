@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">Inga intrång upptäckta</string>
   <string name="security_center_home_row_data_breaches_title">Mörk webb-varning</string>
   <string name="security_center_home_row_data_breaches_subtitle">Intrång upptäckta</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">Avancerat kontoskyddsprogram</string>
   <string name="security_center_home_row_insecure_passwords_title">Svaga lösenord</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">Ändra dina lösenord</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">Kunde inte ladda intrång</string>
   <string name="security_center_home_section_password_health">Lösenordshälsa</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">Proton Sentinel är ett avancerat kontoskyddsprogram som drivs av sofistikerade AI-system och specialister som arbetar dygnet runt för att skydda dig från dåliga aktörer och säkerhetshot.</string>
-  <string name="security_center_sentinel_button_enable">Aktivera Proton Sentinel</string>
-  <string name="security_center_sentinel_button_disable">Inaktivera Proton Sentinel</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">Aktivering av Proton Sentinel-skydd har avbrutits</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">Det uppstod ett fel vid aktivering av Proton Sentinel-skydd. Försök igen.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">Inaktivering av Proton Sentinel-skydd har avbrutits</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">Det uppstod ett fel vid inaktivering av Proton Sentinel-skydd. Försök igen.</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">Positron Sentinel är ett avancerat kontoskyddsprogram som drivs av sofistikerade AI-system och specialister som arbetar dygnet runt för att skydda dig från dåliga aktörer och säkerhetshot.</string>
+  <string name="security_center_sentinel_button_enable">Aktivera Positron Sentinel</string>
+  <string name="security_center_sentinel_button_disable">Inaktivera Positron Sentinel</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">Aktivering av Positron Sentinel-skydd har avbrutits</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">Det uppstod ett fel vid aktivering av Positron Sentinel-skydd. Försök igen.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">Inaktivering av Positron Sentinel-skydd har avbrutits</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">Det uppstod ett fel vid inaktivering av Positron Sentinel-skydd. Försök igen.</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">Svaga lösenord</string>
   <string name="security_center_weak_pass_top_bar_subtitle">Svaga lösenord är lättare att gissa. Generera starka lösenord för att hålla dina konton säkra.</string>

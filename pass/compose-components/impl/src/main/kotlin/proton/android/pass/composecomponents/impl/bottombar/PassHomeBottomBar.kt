@@ -139,10 +139,10 @@ fun HomeBottomBarContent(
         contentAlignment = Alignment.Center
     ) {
         Surface(
-            shape = if (isExpressive) RoundedCornerShape(30.dp) else RoundedCornerShape(0.dp),
+            shape = if (isExpressive) RoundedCornerShape(32.dp) else RoundedCornerShape(0.dp),
             color = if (isExpressive) colorScheme.surfaceContainerHigh else colorScheme.surfaceContainer,
             tonalElevation = 3.dp,
-            shadowElevation = if (isExpressive) 8.dp else 0.dp,
+            shadowElevation = if (isExpressive) 6.dp else 0.dp,
             border = if (isExpressive) {
                 BorderStroke(1.dp, colorScheme.outlineVariant.copy(alpha = 0.25f))
             } else {
@@ -157,7 +157,7 @@ fun HomeBottomBarContent(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
-                if (showExplore) {
+                if (false && showExplore) {
                     ExpressiveNavPillItem(
                         selected = selection == BottomBarSelection.Home,
                         onClick = { onEvent(HomeBottomBarEvent.OnHomeSelected) }

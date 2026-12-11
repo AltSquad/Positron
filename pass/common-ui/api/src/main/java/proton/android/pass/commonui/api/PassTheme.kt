@@ -45,60 +45,68 @@ import me.proton.core.compose.theme.ProtonTypography
 import me.proton.core.compose.theme.isNightMode
 
 private val PositronFallbackDarkScheme = darkColorScheme(
-    primary = Color(0xFFD0BCFF),
-    onPrimary = Color(0xFF381E72),
-    primaryContainer = Color(0xFF4F378B),
-    onPrimaryContainer = Color(0xFFEADDFF),
-    secondary = Color(0xFFCCC2DC),
-    onSecondary = Color(0xFF332D41),
-    secondaryContainer = Color(0xFF4A4458),
-    onSecondaryContainer = Color(0xFFE8DEF8),
-    tertiary = Color(0xFFEFB8C8),
-    onTertiary = Color(0xFF492532),
-    background = Color(0xFF141218),
-    onBackground = Color(0xFFE6E0E9),
-    surface = Color(0xFF141218),
-    onSurface = Color(0xFFE6E0E9),
-    surfaceVariant = Color(0xFF49454F),
-    onSurfaceVariant = Color(0xFFCAC4D0),
-    surfaceContainerLowest = Color(0xFF0F0D13),
-    surfaceContainerLow = Color(0xFF1D1B20),
-    surfaceContainer = Color(0xFF211F26),
-    surfaceContainerHigh = Color(0xFF2B2930),
-    surfaceContainerHighest = Color(0xFF36343B),
-    outline = Color(0xFF938F99),
-    outlineVariant = Color(0xFF49454F)
+    primary = Color(0xFFB4C5FF),
+    onPrimary = Color(0xFF172B5D),
+    primaryContainer = Color(0xFF2E4378),
+    onPrimaryContainer = Color(0xFFDBE1FF),
+    secondary = Color(0xFFC1C6DD),
+    onSecondary = Color(0xFF2A3042),
+    secondaryContainer = Color(0xFF414659),
+    onSecondaryContainer = Color(0xFFDDE2F9),
+    tertiary = Color(0xFFE1BADA),
+    onTertiary = Color(0xFF422740),
+    tertiaryContainer = Color(0xFF5A3D57),
+    onTertiaryContainer = Color(0xFFFFD7F6),
+    background = Color(0xFF121318),
+    onBackground = Color(0xFFE3E2E9),
+    surface = Color(0xFF121318),
+    onSurface = Color(0xFFE3E2E9),
+    surfaceVariant = Color(0xFF45464F),
+    onSurfaceVariant = Color(0xFFC5C6D0),
+    surfaceContainerLowest = Color(0xFF0D0E13),
+    surfaceContainerLow = Color(0xFF1A1B21),
+    surfaceContainer = Color(0xFF1E1F25),
+    surfaceContainerHigh = Color(0xFF292A30),
+    surfaceContainerHighest = Color(0xFF34343B),
+    inverseSurface = Color(0xFFE3E2E9),
+    inverseOnSurface = Color(0xFF2F3036),
+    outline = Color(0xFF8F909A),
+    outlineVariant = Color(0xFF45464F)
 )
 
 private val PositronFallbackLightScheme = lightColorScheme(
-    primary = Color(0xFF6750A4),
+    primary = Color(0xFF465B92),
     onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFEADDFF),
-    onPrimaryContainer = Color(0xFF21005D),
-    secondary = Color(0xFF625B71),
+    primaryContainer = Color(0xFFDBE1FF),
+    onPrimaryContainer = Color(0xFF00174B),
+    secondary = Color(0xFF585E71),
     onSecondary = Color(0xFFFFFFFF),
-    secondaryContainer = Color(0xFFE8DEF8),
-    onSecondaryContainer = Color(0xFF1D192B),
-    tertiary = Color(0xFF7D5260),
+    secondaryContainer = Color(0xFFDDE2F9),
+    onSecondaryContainer = Color(0xFF151B2C),
+    tertiary = Color(0xFF735470),
     onTertiary = Color(0xFFFFFFFF),
-    background = Color(0xFFFEF7FF),
-    onBackground = Color(0xFF1D1B20),
-    surface = Color(0xFFFEF7FF),
-    onSurface = Color(0xFF1D1B20),
-    surfaceVariant = Color(0xFFE7E0EC),
-    onSurfaceVariant = Color(0xFF49454F),
+    tertiaryContainer = Color(0xFFFFD7F6),
+    onTertiaryContainer = Color(0xFF2B122A),
+    background = Color(0xFFFAF8FF),
+    onBackground = Color(0xFF1A1B21),
+    surface = Color(0xFFFAF8FF),
+    onSurface = Color(0xFF1A1B21),
+    surfaceVariant = Color(0xFFE2E2EC),
+    onSurfaceVariant = Color(0xFF45464F),
     surfaceContainerLowest = Color(0xFFFFFFFF),
-    surfaceContainerLow = Color(0xFFF7F2FA),
-    surfaceContainer = Color(0xFFF3EDF7),
-    surfaceContainerHigh = Color(0xFFECE6F0),
-    surfaceContainerHighest = Color(0xFFE6E0E9),
-    outline = Color(0xFF79747E),
-    outlineVariant = Color(0xFFCAC4D0)
+    surfaceContainerLow = Color(0xFFF4F3FA),
+    surfaceContainer = Color(0xFFEEEDF4),
+    surfaceContainerHigh = Color(0xFFE8E7EF),
+    surfaceContainerHighest = Color(0xFFE3E2E9),
+    inverseSurface = Color(0xFF2F3036),
+    inverseOnSurface = Color(0xFFF1F0F7),
+    outline = Color(0xFF757780),
+    outlineVariant = Color(0xFFC5C6D0)
 )
 
 private val PositronExpressiveShapes = Shapes(
     extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(12.dp),
+    small = RoundedCornerShape(14.dp),
     medium = RoundedCornerShape(20.dp),
     large = RoundedCornerShape(28.dp),
     extraLarge = RoundedCornerShape(32.dp)
@@ -120,7 +128,7 @@ private fun PassColors.applyMaterial3Expressive(scheme: ColorScheme, isDark: Boo
 
     inputBackgroundNorm = scheme.surfaceContainerLow,
     inputBackgroundStrong = scheme.surfaceContainerHigh,
-    inputBorderNorm = scheme.outlineVariant,
+    inputBorderNorm = scheme.outlineVariant.copy(alpha = 0.45f),
     inputBorderStrong = scheme.outline,
     inputBorderFocused = scheme.primary,
 
@@ -136,10 +144,10 @@ private fun PassColors.applyMaterial3Expressive(scheme: ColorScheme, isDark: Boo
     itemDetailBackground = scheme.surface,
 
     backgroundBrush = Brush.verticalGradient(
-        colors = listOf(scheme.surfaceContainerLow, scheme.surface)
+        colors = listOf(scheme.surface, scheme.surface)
     ),
     backgroundWelcomeBrush = Brush.verticalGradient(
-        colors = listOf(scheme.primaryContainer.copy(alpha = 0.35f), scheme.surface)
+        colors = listOf(scheme.surfaceContainerLow, scheme.surface)
     )
 )
 
@@ -189,17 +197,30 @@ fun PassTheme(
             ProtonTheme(
                 isDark = isDark,
                 colors = protonColors.copy(
-                    brandNorm = resolvedPassColors.interactionNorm,
-                    backgroundNorm = resolvedPassColors.backgroundNorm,
-                    interactionNorm = resolvedPassColors.interactionNorm
+                    brandNorm = colorScheme.primary,
+                    backgroundNorm = colorScheme.surface,
+                    backgroundSecondary = colorScheme.surfaceContainerLow,
+                    interactionNorm = colorScheme.primary,
+                    interactionDisabled = colorScheme.onSurface.copy(alpha = 0.12f),
+                    textNorm = colorScheme.onSurface,
+                    textWeak = colorScheme.onSurfaceVariant,
+                    textHint = colorScheme.outline,
+                    textDisabled = colorScheme.onSurface.copy(alpha = 0.38f),
+                    textInverted = colorScheme.onPrimary,
+                    iconNorm = colorScheme.onSurface,
+                    iconWeak = colorScheme.onSurfaceVariant,
+                    iconInverted = colorScheme.onPrimary,
+                    separatorNorm = colorScheme.outlineVariant.copy(alpha = 0.4f),
+                    notificationNorm = colorScheme.inverseSurface,
+                    notificationError = colorScheme.error
                 ),
                 typography = ProtonTypography.Default.copy(
                     hero = passTypography.heroUnspecified
                 ),
                 shapes = ProtonShapes().copy(
-                    small = RoundedCornerShape(Radius.mediumSmall),
-                    medium = RoundedCornerShape(Radius.medium + 4.dp),
-                    large = RoundedCornerShape(Radius.large),
+                    small = RoundedCornerShape(14.dp),
+                    medium = RoundedCornerShape(20.dp),
+                    large = RoundedCornerShape(28.dp),
                     bottomSheet = passShapes.bottomsheetShape
                 ),
                 content = content

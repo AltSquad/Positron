@@ -96,7 +96,7 @@
   <string name="alias_mailbox_dialog_title">Переслать на</string>
   <string name="sl_note_info_title">Что такое заметка SimpleLogin?</string>
   <string name="sl_note_info_message_part1" comment="this is the first part of a text compose by this and the following part2 and part3">В Pass заметка элемента зашифрована ключом шифрования элемента, и просмотреть ее могут только пользователи, имеющие доступ к элементу.</string>
-  <string name="sl_note_info_message_part2">Даже Proton или SimpleLogin не могут ее увидеть.</string>
+  <string name="sl_note_info_message_part2">Даже Positron или SimpleLogin не могут ее увидеть.</string>
   <string name="sl_note_info_message_part3">Заметки SimpleLogin хранятся в одном месте с адресом псевдонима, и хотя они защищены шифрованием в состоянии покоя, они не зашифрованы E2E, то есть любой, кто имеет доступ к базе данных SimpleLogin, может их прочитать.</string>
   <string name="sl_note_info_content_description">Показать диалог информации о заметке SL</string>
   <!-- Create note -->

@@ -8,11 +8,11 @@
     <string name="profile_option_autofill_troubleshooting">Autofill troubleshooting</string>
     <string name="profile_option_feedback">Feedback</string>
     <string name="profile_option_import_export">Import/export</string>
-    <string name="profile_option_tutorial">How to use Proton Pass</string>
+    <string name="profile_option_tutorial">How to use Positron</string>
     <string name="profile_option_rating">Rate app</string>
     <string name="profile_spread_the_word">Spread the word</string>
     <string name="profile_option_tell_a_friend">Tell a friend</string>
-    <string name="profile_spread_the_word_share_message">I\'m using Proton Pass to keep my passwords secure. Try it: https://proton.me/pass/download</string>
+    <string name="profile_spread_the_word_share_message">I\'m using Positron to keep my passwords secure. Try it: https://github.com/AltSquad/Positron</string>
     <string name="profile_option_autofill">Autofill</string>
     <string name="profile_option_autofill_subtitle">Automatically fill in your usernames and passwords.</string>
     <string name="profile_option_secure_links">Secure links</string>
@@ -25,7 +25,7 @@
     <string name="profile_fingerprint_lock_disabled">Fingerprint lock disabled</string>
     <string name="profile_app_lock_disabled">App lock disabled</string>
     <string name="profile_app_version_copied_to_clipboard">App version copied</string>
-    <string name="feedback_option_reddit">Check out Proton on Reddit</string>
+    <string name="feedback_option_reddit">Positron on GitHub</string>
     <string name="feedback_option_mail">Send us a message</string>
     <string name="feedback_option_vote_new_features">Vote for new features</string>
     <string name="app_lock_immediately">Immediately</string>

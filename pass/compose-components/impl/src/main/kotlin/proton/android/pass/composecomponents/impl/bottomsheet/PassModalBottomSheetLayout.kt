@@ -19,17 +19,26 @@
 package proton.android.pass.composecomponents.impl.bottomsheet
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.ExperimentalMaterialApi
-import androidx.compose.material.ModalBottomSheetDefaults
 import androidx.compose.material.ModalBottomSheetLayout
 import androidx.compose.material.ModalBottomSheetState
 import androidx.compose.material.ModalBottomSheetValue
-import androidx.compose.material.contentColorFor
 import androidx.compose.material.rememberModalBottomSheetState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.dp
 import com.google.accompanist.navigation.material.ExperimentalMaterialNavigationApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -39,6 +48,24 @@ import proton.android.pass.navigation.api.PassBottomSheetNavigator
 import kotlin.coroutines.cancellation.CancellationException
 
 private const val TAG = "PassBottomSheetBackHandler"
+
+@Composable
+private fun Material3SheetDragHandle() {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 12.dp, bottom = 4.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .width(36.dp)
+                .height(4.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+        )
+    }
+}
 
 @ExperimentalMaterialApi
 @Composable
@@ -54,11 +81,15 @@ fun PassModalBottomSheetLayout(
     ModalBottomSheetLayout(
         modifier = modifier,
         sheetState = sheetState,
-        sheetContent = sheetContent,
+        sheetContent = {
+            Material3SheetDragHandle()
+            sheetContent()
+        },
         sheetShape = PassTheme.shapes.bottomsheetShape,
-        sheetBackgroundColor = PassTheme.colors.bottomSheetBackground,
-        sheetContentColor = PassTheme.colors.bottomSheetBackground,
-        scrimColor = PassTheme.colors.backdrop,
+        sheetElevation = 0.dp,
+        sheetBackgroundColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        sheetContentColor = MaterialTheme.colorScheme.onSurface,
+        scrimColor = MaterialTheme.colorScheme.scrim.copy(alpha = 0.36f),
         content = content
     )
 }
@@ -72,13 +103,16 @@ fun PassModalBottomSheetLayout(
 ) = with(bottomSheetNavigator) {
     ModalBottomSheetLayout(
         sheetState = sheetState,
-        sheetContent = sheetContent,
+        sheetContent = {
+            Material3SheetDragHandle()
+            sheetContent()
+        },
         modifier = modifier,
         sheetShape = PassTheme.shapes.bottomsheetShape,
-        sheetElevation = ModalBottomSheetDefaults.Elevation,
-        sheetBackgroundColor = PassTheme.colors.backgroundWeak,
-        sheetContentColor = contentColorFor(PassTheme.colors.backgroundWeak),
-        scrimColor = PassTheme.colors.backdrop,
+        sheetElevation = 0.dp,
+        sheetBackgroundColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        sheetContentColor = MaterialTheme.colorScheme.onSurface,
+        scrimColor = MaterialTheme.colorScheme.scrim.copy(alpha = 0.36f),
         content = content
     )
 }

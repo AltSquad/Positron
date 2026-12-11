@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="autofill_authenticate_prompt">Získať z Proton Pass</string>
+  <string name="autofill_authenticate_prompt">Získať z Positron</string>
   <string name="error_loading_items">Položky sa nepodarilo načítať</string>
-  <string name="inline_suggestions_open_app">Otvoriť Proton Pass</string>
+  <string name="inline_suggestions_open_app">Otvoriť Positron</string>
   <string name="autofill_associate_web_app_name_dialog_title">Použite prihlasovacie údaje z \"%s\" v tejto aplikácii alebo na webovej stránke.</string>
   <string name="autofill_dialog_associate_and_autofill">Použiť vždy</string>
   <string name="autofill_dialog_just_autofill">Použiť raz</string>
@@ -21,14 +21,14 @@
   <string name="autofill_troubleshooting_subtitle">Skontrolujte, či je vaše zariadenie správne nastavené na automatické vypĺňanie.</string>
   <string name="autofill_troubleshooting_verdict_all_good">Automatické vypĺňanie je nastavené v plnom rozsahu</string>
   <string name="autofill_troubleshooting_verdict_attention">Je tu niekoľko vecí, ktorým by ste mali venovať pozornosť</string>
-  <string name="autofill_troubleshooting_service_ok">Proton Pass je vaša služba automatického vypĺňania</string>
+  <string name="autofill_troubleshooting_service_ok">Positron je vaša služba automatického vypĺňania</string>
   <string name="autofill_troubleshooting_service_current_other">Momentálne je nastavené na %1$s.</string>
-  <string name="autofill_troubleshooting_service_not_default_title">Proton Pass nie je vaša služba automatického vypĺňania</string>
+  <string name="autofill_troubleshooting_service_not_default_title">Positron nie je vaša služba automatického vypĺňania</string>
   <string name="autofill_troubleshooting_service_not_default_body">Nastavte ho ako predvolené, aby sa údaje automaticky vypĺňali vo všetkých vašich aplikáciách.</string>
   <string name="autofill_troubleshooting_service_enable_action">Povoliť automatické vypĺňanie</string>
   <string name="autofill_troubleshooting_service_unsupported_title">Toto zariadenie nepodporuje automatické vypĺňanie</string>
   <string name="autofill_troubleshooting_browsers_inactive_header">Boli zistené neaktívne prehliadače</string>
-  <string name="autofill_troubleshooting_browsers_inactive_body">Zapnite automatické vypĺňanie, aby aplikácia Proton Pass mohla vyplniť vaše prihlasovacie údaje. Ťuknite na prehliadač, aby ste otvorili jeho nastavenia.</string>
+  <string name="autofill_troubleshooting_browsers_inactive_body">Zapnite automatické vypĺňanie, aby aplikácia Positron mohla vyplniť vaše prihlasovacie údaje. Ťuknite na prehliadač, aby ste otvorili jeho nastavenia.</string>
   <string name="autofill_troubleshooting_browsers_compatible_header">Prehliadače sú kompatibilné</string>
   <string name="autofill_troubleshooting_browsers_compatible_body">Vaše prehliadače sú pripojené a pripravené na automatické vypĺňanie.</string>
   <string name="autofill_troubleshooting_browser_active">Aktívne</string>
@@ -37,12 +37,12 @@
   <string name="autofill_troubleshooting_open_diagnostics">Pokročilá diagnostika</string>
   <string name="autofill_diagnostics_title">Pokročilá diagnostika</string>
   <string name="autofill_diagnostics_enable">Povoliť diagnostiku automatického vypĺňania</string>
-  <string name="autofill_diagnostics_enable_description">Keď je tento režim zapnutý, Proton Pass zaznamenáva, čo sa deje počas automatického vypĺňania, aby ste mohli zistiť, prečo sa údaje nevypĺňali. Po dokončení ho vypnite.</string>
+  <string name="autofill_diagnostics_enable_description">Keď je tento režim zapnutý, Positron zaznamenáva, čo sa deje počas automatického vypĺňania, aby ste mohli zistiť, prečo sa údaje nevypĺňali. Po dokončení ho vypnite.</string>
   <string name="autofill_diagnostics_instructions">V aplikácii alebo prehliadači napodobnite problém s automatickým vypĺňaním a potom sa vráťte na túto obrazovku.</string>
   <string name="autofill_diagnostics_last_attempt_title">Posledný pokus o automatické vyplnenie</string>
   <string name="autofill_diagnostics_no_attempts">Zatiaľ nebol zaznamenaný žiadny pokus o automatické vyplnenie.</string>
-  <string name="autofill_diagnostics_reason_not_default">Proton Pass nie je vaša služba automatického vypĺňania, takže zatiaľ nemôže vypĺňať údaje nikde.</string>
-  <string name="autofill_diagnostics_outcome_offered">Proton Pass ponúkol návrhy v %1$s.</string>
+  <string name="autofill_diagnostics_reason_not_default">Positron nie je vaša služba automatického vypĺňania, takže zatiaľ nemôže vypĺňať údaje nikde.</string>
+  <string name="autofill_diagnostics_outcome_offered">Positron ponúkol návrhy v %1$s.</string>
   <string name="autofill_diagnostics_outcome_nothing">V %1$s sa spustila funkcia automatického vypĺňania, ale nebolo ponúknuté žiadne zodpovedajúce prihlásenie. Je možné, že stránka neobsahuje žiadne rozpoznateľné prihlasovacie polia, alebo nemáte pre túto stránku žiadnu položku.</string>
   <string name="autofill_diagnostics_outcome_error">Pri automatickom vypĺňaní došlo k chybe v %1$s.</string>
   <string name="autofill_diagnostics_recent_title">Nedávne pokusy</string>

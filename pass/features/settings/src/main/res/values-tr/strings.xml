@@ -3,7 +3,7 @@
   <string name="title_settings">Ayarlar</string>
   <string name="settings_autofill_section_title">Otomatik doldurma</string>
   <string name="settings_autofill_preference_title">Otomatik doldurma</string>
-  <string name="settings_autofill_preference_description">Hızlı ve kolay oturum açmak için kullanıcı adı ve parolanın Proton Pass tarafından doldurulmasına izin verin.</string>
+  <string name="settings_autofill_preference_description">Hızlı ve kolay oturum açmak için kullanıcı adı ve parolanın Positron tarafından doldurulmasına izin verin.</string>
   <string name="settings_authentication_section_title">Kimlik doğrulaması</string>
   <string name="settings_authentication_preference_title">Parmak izi kilidi</string>
   <string name="settings_authentication_preference_description_enabled">Uygulamayı parmak izinizle hızlı ve güvenli bir şekilde açın.</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Açılır pencere (giriş alanının üzerinde)</string>
   <string name="settings_autofill_display_subtitle">Satır içi kip için uyumlu bir klavye (Gboard gibi) gereklidir. Bu kip desteklenmiyorsa otomatik olarak açılır pencere kipi kullanılır.</string>
   <string name="settings_autosave_prompt_title">Otomatik kaydetme uyarısı</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass oturum açma bilgilerini kaydetmeniz ya da güncellemeniz için sizi uyaracak</string>
+  <string name="settings_autosave_prompt_subtitle">Positron oturum açma bilgilerini kaydetmeniz ya da güncellemeniz için sizi uyaracak</string>
   <string name="settings_offline_attachments_section_title">Çevrim dışı ek dosyalar</string>
   <string name="settings_offline_attachments_download_all">Ek dosyalar çevrim dışı olarak kullanılabilsin</string>
   <string name="settings_offline_attachments_cellular">Mobil veri üzerinden de indirilsin</string>

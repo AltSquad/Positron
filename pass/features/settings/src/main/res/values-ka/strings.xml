@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">მხტუნარა (შეყვანის ველის ზემოდან)</string>
   <string name="settings_autofill_display_subtitle">ხაზშივე რეჟიმს თავსებადი კლავიატურა (მაგ: Gboard) სჭირდება. თუ მხარდაჭერილი არაა, ავტომატურად გამოყენებული იქნება მხტუნარას რეჟიმი.</string>
   <string name="settings_autosave_prompt_title">კითხვა ავტომატური შენახვისას</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass გკითხავთ, გნებავთ, თუ არა შესვლის ჩანაწერების შენახვა, ან განახლება</string>
+  <string name="settings_autosave_prompt_subtitle">Positron გკითხავთ, გნებავთ, თუ არა შესვლის ჩანაწერების შენახვა, ან განახლება</string>
   <string name="settings_offline_attachments_section_title">ხაზგარეშე მიმაგრებული ფაილები</string>
   <string name="settings_offline_attachments_download_all">მიმაგრებული ფაილების ხაზგარეშე ხელმისაწვდომობა</string>
   <string name="settings_offline_attachments_cellular">გადმოწერა ასევე მობილური ინტერნეტით</string>

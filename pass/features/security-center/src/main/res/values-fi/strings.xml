@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">Tietomurtoja ei havaittu</string>
   <string name="security_center_home_row_data_breaches_title">Pimeän verkon hälytys</string>
   <string name="security_center_home_row_data_breaches_subtitle">Tietomurtoja havaittiin</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">Edistynyt tilin suojausohjelma</string>
   <string name="security_center_home_row_insecure_passwords_title">Heikot salasanat</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">Vaihda salasanasi</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">Tietomurtoja ei voitu ladata</string>
   <string name="security_center_home_section_password_health">Salasanaterveys</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">Proton Sentinel on edistynyt moderneja tekoälyjärjestelmiä ja asiantuntijoita hyödyntävä tilin suojausohjelma, joka suojaa sinua vaarallisilta tahoilta ja tietoturvauhkilta ympäri vuorokauden.</string>
-  <string name="security_center_sentinel_button_enable">Ota Proton Sentinel käyttöön</string>
-  <string name="security_center_sentinel_button_disable">Poista Proton Sentinel käytöstä</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">Proton Sentinel -suojauksen aktivointi peruttiin</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">Virhe otettaessa Proton Sentinel -suojausta käyttöön. Yritä uudelleen.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">Proton Sentinel -suojauksen aktivointi peruttiin</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">Virhe poistettaessa Proton Sentinel -suojausta käytöstä. Yritä uudelleen.</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">Positron Sentinel on edistynyt moderneja tekoälyjärjestelmiä ja asiantuntijoita hyödyntävä tilin suojausohjelma, joka suojaa sinua vaarallisilta tahoilta ja tietoturvauhkilta ympäri vuorokauden.</string>
+  <string name="security_center_sentinel_button_enable">Ota Positron Sentinel käyttöön</string>
+  <string name="security_center_sentinel_button_disable">Poista Positron Sentinel käytöstä</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">Positron Sentinel -suojauksen aktivointi peruttiin</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">Virhe otettaessa Positron Sentinel -suojausta käyttöön. Yritä uudelleen.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">Positron Sentinel -suojauksen aktivointi peruttiin</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">Virhe poistettaessa Positron Sentinel -suojausta käytöstä. Yritä uudelleen.</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">Heikot salasanat</string>
   <string name="security_center_weak_pass_top_bar_subtitle">Heikot salasanat ovat helpommin arvattavissa. Suojaa tilisi luomalla niille vahvat salasanat.</string>

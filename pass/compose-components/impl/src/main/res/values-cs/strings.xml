@@ -312,16 +312,16 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">Zapnout synchronizaci se SimpleLogin</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="one">Zjistili jsme, že máte %d alias, který je přítomen v SimpleLogin, ale chybí v Proton Pass. Chcete jej importovat?</item>
-    <item quantity="few">Zjistili jsme, že máte %d aliasy, které jsou přítomné v SimpleLogin, ale chybí v Proton Pass. Chcete je importovat?</item>
-    <item quantity="many">Zjistili jsme, že máte %d aliasů, které jsou přítomné v SimpleLogin, ale chybí v Proton Pass. Chcete je importovat?</item>
-    <item quantity="other">Zjistili jsme, že máte %d aliasů, které jsou přítomné v SimpleLogin, ale chybí v Proton Pass. Chcete je importovat?</item>
+    <item quantity="one">Zjistili jsme, že máte %d alias, který je přítomen v SimpleLogin, ale chybí v Positron. Chcete jej importovat?</item>
+    <item quantity="few">Zjistili jsme, že máte %d aliasy, které jsou přítomné v SimpleLogin, ale chybí v Positron. Chcete je importovat?</item>
+    <item quantity="many">Zjistili jsme, že máte %d aliasů, které jsou přítomné v SimpleLogin, ale chybí v Positron. Chcete je importovat?</item>
+    <item quantity="other">Zjistili jsme, že máte %d aliasů, které jsou přítomné v SimpleLogin, ale chybí v Positron. Chcete je importovat?</item>
   </plurals>
   <string name="simple_login_widget_action">Synchronizovat aliasy</string>
   <!-- Verification codes -->
   <string name="verification_code_not_received">Neobdrželi jste kód?</string>
   <string name="verification_code_suggestion_spam" comment="placeholder will be replaced by an email subject">Zkontrolujte, zda se ve spamu nenachází e-mail s názvem \"%s\"</string>
-  <string name="verification_code_suggestion_subject_new_email_address">Potvrďte prosím svou e-mailovou adresu pro Proton Pass</string>
+  <string name="verification_code_suggestion_subject_new_email_address">Potvrďte prosím svou e-mailovou adresu pro Positron</string>
   <string name="verification_code_suggestion_subject_new_mailbox">Potvrďte prosím svou e-mailovou schránku</string>
   <string name="verification_code_suggestion_resend" comment="The text that follows is: -request a new code.-">Pokud takový e-mail nelze najít, tak můžete %s.</string>
   <string name="verification_code_suggestion_resend_link" comment="The text that precedes is: -If you can’t find such email, you can -">požádat o nový kód</string>

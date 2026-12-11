@@ -279,13 +279,13 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">Aktifkan sinkronisasi SimpleLogin</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="other">Kami mendeteksi bahwa Anda memiliki %d alias yang terdapat SimpleLogin namun tidak ada pada Proton Pass. Apakah Anda ingin mengimpor alias ini?</item>
+    <item quantity="other">Kami mendeteksi bahwa Anda memiliki %d alias yang terdapat SimpleLogin namun tidak ada pada Positron. Apakah Anda ingin mengimpor alias ini?</item>
   </plurals>
   <string name="simple_login_widget_action">Sinkronkan alias</string>
   <!-- Verification codes -->
   <string name="verification_code_not_received">Belum menerima kode verifikasi?</string>
   <string name="verification_code_suggestion_spam" comment="placeholder will be replaced by an email subject">Silakan periksa dalam Spam untuk email bernama “%s”</string>
-  <string name="verification_code_suggestion_subject_new_email_address">Silakan konfirmasi alamat email Anda untuk Proton Pass</string>
+  <string name="verification_code_suggestion_subject_new_email_address">Silakan konfirmasi alamat email Anda untuk Positron</string>
   <string name="verification_code_suggestion_subject_new_mailbox">Silakan konfirmasi kotak surat Anda</string>
   <string name="verification_code_suggestion_resend" comment="The text that follows is: -request a new code.-">Apabila Anda tidak dapat menemukan email tersebut, Anda dapat %s.</string>
   <string name="verification_code_suggestion_resend_link" comment="The text that precedes is: -If you can’t find such email, you can -">minta kode baru</string>

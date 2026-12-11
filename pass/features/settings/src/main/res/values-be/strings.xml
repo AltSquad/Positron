@@ -3,7 +3,7 @@
   <string name="title_settings">Налады</string>
   <string name="settings_autofill_section_title">Аўтазапаўненне</string>
   <string name="settings_autofill_preference_title">Аўтазапаўненне</string>
-  <string name="settings_autofill_preference_description">Для хуткага і лёгкага ўваходу, дазвольце Proton Pass запаўняць імёны карыстальнікаў і паролі.</string>
+  <string name="settings_autofill_preference_description">Для хуткага і лёгкага ўваходу, дазвольце Positron запаўняць імёны карыстальнікаў і паролі.</string>
   <string name="settings_authentication_section_title">Аўтэнтыфікацыя</string>
   <string name="settings_authentication_preference_title">Блакіроўка адбіткам пальца</string>
   <string name="settings_authentication_preference_description_enabled">Хутка і бяспечна адкрывайце праграму з дапамогай адбітка пальца.</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Усплывальны (над полем уводу)</string>
   <string name="settings_autofill_display_subtitle">Убудаваны рэжым патрабуе сумяшчальнай клавіятуры (напрыклад, Gboard). Аўтаматычна будзе выкарыстаны ўсплывальны рэжым, калі нельга задзейнічаць убудаваны.</string>
   <string name="settings_autosave_prompt_title">Запыт на аўтазахаванне</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass прапануе вам захаваць або абнавіць запісы ўваходу</string>
+  <string name="settings_autosave_prompt_subtitle">Positron прапануе вам захаваць або абнавіць запісы ўваходу</string>
   <string name="settings_offline_attachments_section_title">Пазасеткавыя далучэнні</string>
   <string name="settings_offline_attachments_download_all">Зрабіць далучэнні даступнымі па-за сеткай</string>
   <string name="settings_offline_attachments_cellular">Таксама спампоўваць праз мабільныя даныя</string>

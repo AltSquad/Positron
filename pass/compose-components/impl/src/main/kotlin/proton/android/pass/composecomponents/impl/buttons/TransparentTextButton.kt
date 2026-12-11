@@ -22,10 +22,12 @@ import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.Button
-import androidx.compose.material.ButtonDefaults
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,9 +36,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.captionStrongNorm
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
@@ -50,13 +49,13 @@ fun TransparentTextButton(
     @DrawableRes prefixIcon: Int? = null,
     @DrawableRes suffixIcon: Int? = null,
     color: Color = defaultTint(),
-    style: TextStyle = ProtonTheme.typography.captionStrongNorm.copy(fontSize = 14.sp),
+    style: TextStyle = MaterialTheme.typography.labelLarge,
     onClick: () -> Unit
 ) {
-    Button(
+    TextButton(
         modifier = modifier,
-        elevation = null,
-        colors = ButtonDefaults.buttonColors(Color.Transparent),
+        shape = CircleShape,
+        colors = ButtonDefaults.textButtonColors(contentColor = color),
         onClick = onClick
     ) {
         Row(
@@ -92,10 +91,8 @@ fun TransparentTextButtonPreview(@PreviewParameter(ThemePreviewProvider::class) 
     PassTheme(isDark = isDark) {
         Surface {
             TransparentTextButton(
-                text = "A button",
-                prefixIcon = me.proton.core.presentation.compose.R.drawable.ic_proton_plus,
-                suffixIcon = me.proton.core.presentation.compose.R.drawable.ic_proton_chevron_tiny_down,
-                color = PassTheme.colors.interactionNormMajor2,
+                text = "A text",
+                suffixIcon = me.proton.core.presentation.R.drawable.ic_proton_chevron_right,
                 onClick = {}
             )
         }

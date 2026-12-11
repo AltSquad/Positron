@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024-2026 Proton AG
+ * Copyright (c) 2023-2026 Proton AG
  * This file is part of Proton AG and Proton Pass.
  *
  * Proton Pass is free software: you can redistribute it and/or modify
@@ -25,15 +25,17 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.Button
-import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.ButtonElevation
-import androidx.compose.material.IconButton
+import androidx.compose.material3.Button as Material3Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import proton.android.pass.composecomponents.impl.icon.Icon
 
 object Button {
@@ -43,22 +45,29 @@ object Button {
         color: Color,
         borderStroke: BorderStroke? = null,
         contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
-        elevation: ButtonElevation = ButtonDefaults.elevation(),
+        @Suppress("UNUSED_PARAMETER") elevation: ButtonElevation? = null,
         enabled: Boolean = true,
         onClick: () -> Unit,
         content: @Composable RowScope.() -> Unit
     ) {
-        Button(
+        Material3Button(
             modifier = modifier,
             contentPadding = contentPadding,
             enabled = enabled,
             colors = ButtonDefaults.buttonColors(
-                backgroundColor = color,
-                disabledBackgroundColor = color.copy(alpha = 0.3f)
+                containerColor = color,
+                contentColor = contentColorFor(color),
+                disabledContainerColor = color.copy(alpha = 0.3f),
+                disabledContentColor = contentColorFor(color).copy(alpha = 0.38f)
             ),
             shape = CircleShape,
             border = borderStroke,
-            elevation = elevation,
+            elevation = ButtonDefaults.buttonElevation(
+                defaultElevation = 0.dp,
+                pressedElevation = 0.dp,
+                focusedElevation = 0.dp,
+                hoveredElevation = 0.dp
+            ),
             onClick = onClick
         ) {
             content()

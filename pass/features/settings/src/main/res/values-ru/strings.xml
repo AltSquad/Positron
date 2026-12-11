@@ -3,7 +3,7 @@
   <string name="title_settings">Настройки</string>
   <string name="settings_autofill_section_title">Автозаполнение</string>
   <string name="settings_autofill_preference_title">Автозаполнение</string>
-  <string name="settings_autofill_preference_description">Для быстрого и лёгкого входа разрешите Proton Pass заполнять ваши имена пользователей и пароли.</string>
+  <string name="settings_autofill_preference_description">Для быстрого и лёгкого входа разрешите Positron заполнять ваши имена пользователей и пароли.</string>
   <string name="settings_authentication_section_title">Аутентификация</string>
   <string name="settings_authentication_preference_title">Блокировка отпечатком пальца</string>
   <string name="settings_authentication_preference_description_enabled">Быстрое и защищенное открытие приложения с помощью отпечатка пальца.</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Popup (over input field)</string>
   <string name="settings_autofill_display_subtitle">Inline mode requires a compatible keyboard (e.g. Gboard). If unsupported, popup mode will be used automatically.</string>
   <string name="settings_autosave_prompt_title">Предлагать автосохранение</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass will prompt you to save or update logins</string>
+  <string name="settings_autosave_prompt_subtitle">Positron will prompt you to save or update logins</string>
   <string name="settings_offline_attachments_section_title">Offline attachments</string>
   <string name="settings_offline_attachments_download_all">Make attachments available offline</string>
   <string name="settings_offline_attachments_cellular">Download also on cellular data</string>

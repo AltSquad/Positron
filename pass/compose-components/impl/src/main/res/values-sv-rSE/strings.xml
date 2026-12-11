@@ -290,14 +290,14 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">Aktivera SimpleLogin-synkronisering</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="one">Vi upptäckte att du har %d alias som finns i SimpleLogin men saknas i Proton Pass. Vill du importera det?</item>
-    <item quantity="other">Vi upptäckte att du har %d alias som finns i SimpleLogin men saknas i Proton Pass. Vill du importera dem?</item>
+    <item quantity="one">Vi upptäckte att du har %d alias som finns i SimpleLogin men saknas i Positron. Vill du importera det?</item>
+    <item quantity="other">Vi upptäckte att du har %d alias som finns i SimpleLogin men saknas i Positron. Vill du importera dem?</item>
   </plurals>
   <string name="simple_login_widget_action">Synkronisera alias</string>
   <!-- Verification codes -->
   <string name="verification_code_not_received">Har du inte fått koden?</string>
   <string name="verification_code_suggestion_spam" comment="placeholder will be replaced by an email subject">Kolla i din skräppost efter ett e-postmeddelande som heter ”%s”</string>
-  <string name="verification_code_suggestion_subject_new_email_address">Bekräfta din e-postadress för Proton Pass</string>
+  <string name="verification_code_suggestion_subject_new_email_address">Bekräfta din e-postadress för Positron</string>
   <string name="verification_code_suggestion_subject_new_mailbox">Bekräfta din brevlåda</string>
   <string name="verification_code_suggestion_resend" comment="The text that follows is: -request a new code.-">Om du inte kan hitta sådan e-post kan du %s.</string>
   <string name="verification_code_suggestion_resend_link" comment="The text that precedes is: -If you can’t find such email, you can -">begära en ny kod</string>

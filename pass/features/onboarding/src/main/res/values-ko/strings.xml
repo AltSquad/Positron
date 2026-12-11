@@ -2,18 +2,18 @@
 <resources>
   <string name="on_boarding_autofill_content_v2">Proton 패스가 로그인 세부사항을 대신 작성합니다. 직접 입력하거나 복사 붙여넣기 할 필요 없습니다.</string>
   <string name="on_boarding_autofill_title_v2">자동 완성의 마법 경험하기</string>
-  <string name="on_boarding_autofill_button">Proton Pass로 자동 완성</string>
-  <string name="on_boarding_fingerprint_content">오직 당신만 접근할 수 있도록 Proton Pass에 지문 인식 잠금 해제를 설정하세요.</string>
+  <string name="on_boarding_autofill_button">Positron로 자동 완성</string>
+  <string name="on_boarding_fingerprint_content">오직 당신만 접근할 수 있도록 Positron에 지문 인식 잠금 해제를 설정하세요.</string>
   <string name="on_boarding_fingerprint_title">가장 민감한 데이터를 보호하세요.</string>
   <string name="on_boarding_fingerprint_button">지문 잠금 활성화</string>
-  <string name="on_boarding_last_page_content">실제 이메일 주소 공유를 멈추세요. Proton Pass 특전으로 이메일 변경을 통해 숨겨보세요.</string>
+  <string name="on_boarding_last_page_content">실제 이메일 주소 공유를 멈추세요. Positron 특전으로 이메일 변경을 통해 숨겨보세요.</string>
   <string name="on_boarding_last_page_title">받은 편지함에 도착하는 메일을 관리하세요.</string>
-  <string name="on_boarding_last_page_button">Proton Pass 사용 시작</string>
+  <string name="on_boarding_last_page_button">Positron 사용 시작</string>
   <string name="on_boarding_skip">다음에</string>
   <string name="on_boarding_tutorial_v2">Prootn Pass 사용법 알아보기</string>
   <string name="on_boarding_pending_invite_content">보안 상의 이유로, 접근이 수락되어야 합니다.</string>
   <string name="on_boarding_pending_invite_title">공유 데이터에 대한 접근 대기 중</string>
-  <string name="on_boarding_pending_invite_button">Proton Pass에 대해 더 알아보기</string>
+  <string name="on_boarding_pending_invite_button">Positron에 대해 더 알아보기</string>
   <string name="error_biometry_failed_to_start">생체 인증을 시작할 수 없습니다</string>
   <string name="error_biometry_failed_to_authenticate">인증하는데 실패하였습니다</string>
   <string name="settings_fingerprint_lock_enabled">지문 잠금 활성화됨</string>

@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">Nu există breșe</string>
   <string name="security_center_home_row_data_breaches_title">Alertă din internetul ascuns</string>
   <string name="security_center_home_row_data_breaches_subtitle">Breșe detectate</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">Program avansat de protecție a contului</string>
   <string name="security_center_home_row_insecure_passwords_title">Parole slabe</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">Schimbați-vă parolele</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">Nu s-au putut încărca datele divulgate.</string>
   <string name="security_center_home_section_password_health">Stare parolă</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">Proton Sentinel este un program avansat de protecție a conturilor, alimentat de sisteme de IA sofisticate și specialiști care lucrează non-stop pentru a vă proteja de atacatori și amenințările de securitate.</string>
-  <string name="security_center_sentinel_button_enable">Activare Proton Sentinel</string>
-  <string name="security_center_sentinel_button_disable">Dezactivare Proton Sentinel</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">Activarea protecției Proton Sentinel a fost anulată.</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">A apărut o eroare la activarea protecției Proton Sentinel. Mai reîncercați.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">Dezactivarea protecției Proton Sentinel a fost anulată.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">A apărut o eroare la dezactivarea protecției Proton Sentinel. Mai reîncercați.</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">Positron Sentinel este un program avansat de protecție a conturilor, alimentat de sisteme de IA sofisticate și specialiști care lucrează non-stop pentru a vă proteja de atacatori și amenințările de securitate.</string>
+  <string name="security_center_sentinel_button_enable">Activare Positron Sentinel</string>
+  <string name="security_center_sentinel_button_disable">Dezactivare Positron Sentinel</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">Activarea protecției Positron Sentinel a fost anulată.</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">A apărut o eroare la activarea protecției Positron Sentinel. Mai reîncercați.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">Dezactivarea protecției Positron Sentinel a fost anulată.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">A apărut o eroare la dezactivarea protecției Positron Sentinel. Mai reîncercați.</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">Parole slabe</string>
   <string name="security_center_weak_pass_top_bar_subtitle">Parolele slabe sunt ușor de ghicit. Generați parole puternice pentru a vă păstra conturile în siguranță.</string>

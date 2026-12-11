@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
     <!-- Home screen -->
@@ -26,7 +26,7 @@
     <string name="security_center_home_row_no_data_breaches_subtitle">No breaches detected</string>
     <string name="security_center_home_row_data_breaches_title">Dark Web Alert</string>
     <string name="security_center_home_row_data_breaches_subtitle">Breaches detected</string>
-    <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+    <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
     <string name="security_center_home_row_sentinel_subtitle">Advanced account protection program</string>
     <string name="security_center_home_row_insecure_passwords_title">Weak passwords</string>
     <string name="security_center_home_row_insecure_passwords_subtitle">Change your passwords</string>
@@ -41,14 +41,14 @@
     <string name="security_center_get_breaches_error">Could not load breaches</string>
     <string name="security_center_home_section_password_health">Password Health</string>
     <!-- Sentinel bottom sheet -->
-    <string name="security_center_sentinel_title">Proton Sentinel</string>
-    <string name="security_center_sentinel_subtitle">Proton Sentinel is an advanced account protection program powered by sophisticated AI systems and specialists working around the clock to protect you from bad actors and security threats.</string>
-    <string name="security_center_sentinel_button_enable">Enable Proton Sentinel</string>
-    <string name="security_center_sentinel_button_disable">Disable Proton Sentinel</string>
-    <string name="security_center_sentinel_snackbar_message_enable_canceled">Proton Sentinel protection activation has been canceled</string>
-    <string name="security_center_sentinel_snackbar_message_enable_error">There was an error enabling Proton Sentinel protection. Please try again.</string>
-    <string name="security_center_sentinel_snackbar_message_disable_canceled">Proton Sentinel protection deactivation has been canceled</string>
-    <string name="security_center_sentinel_snackbar_message_disable_error">There was an error disabling Proton Sentinel protection. Please try again.</string>
+    <string name="security_center_sentinel_title">Positron Sentinel</string>
+    <string name="security_center_sentinel_subtitle">Positron Sentinel is an advanced account protection program powered by sophisticated AI systems and specialists working around the clock to protect you from bad actors and security threats.</string>
+    <string name="security_center_sentinel_button_enable">Enable Positron Sentinel</string>
+    <string name="security_center_sentinel_button_disable">Disable Positron Sentinel</string>
+    <string name="security_center_sentinel_snackbar_message_enable_canceled">Positron Sentinel protection activation has been canceled</string>
+    <string name="security_center_sentinel_snackbar_message_enable_error">There was an error enabling Positron Sentinel protection. Please try again.</string>
+    <string name="security_center_sentinel_snackbar_message_disable_canceled">Positron Sentinel protection deactivation has been canceled</string>
+    <string name="security_center_sentinel_snackbar_message_disable_error">There was an error disabling Positron Sentinel protection. Please try again.</string>
     <!-- Weak passwords screen -->
     <string name="security_center_weak_pass_top_bar_title">Weak passwords</string>
     <string name="security_center_weak_pass_top_bar_subtitle">Weak passwords are easier to guess. Generate strong passwords to keep your accounts safe.</string>
@@ -87,13 +87,13 @@
         <item quantity="other">Found in %s breaches</item>
     </plurals>
     <string name="security_center_dark_web_monitor_found_in_breaches">No breaches detected</string>
-    <string name="security_center_dark_web_monitor_proton_addresses">Proton addresses</string>
+    <string name="security_center_dark_web_monitor_proton_addresses">Account addresses</string>
     <string name="security_center_dark_web_monitor_hide_my_email_aliases">Hide-my-email aliases</string>
-    <string name="security_center_dark_web_monitor_proton_addresses_error">Error retrieving Proton addresses</string>
+    <string name="security_center_dark_web_monitor_proton_addresses_error">Error retrieving Account addresses</string>
     <string name="security_center_dark_web_monitor_alias_addresses_error">Error retrieving Hide-my-email aliases</string>
     <string name="security_center_dark_web_monitor_monitoring_disabled">Not monitored</string>
     <string name="security_center_dark_web_monitor_see_all">See all</string>
-    <string name="security_center_dark_web_monitor_no_proton_addresses">No Proton addresses</string>
+    <string name="security_center_dark_web_monitor_no_proton_addresses">No Account addresses</string>
     <string name="security_center_dark_web_monitor_no_aliases">No aliases</string>
     <string name="security_center_custom_email_bottomsheet_snackbar_message_resend_code_error">There was an error sending the verification code. Please try again later.</string>
     <string name="security_center_custom_email_bottomsheet_snackbar_message_remove_email_error">There was an error removing the email. Please try again later.</string>
@@ -130,19 +130,19 @@
     <string name="security_center_report_detail_details">Details</string>
     <string name="security_center_report_detail_password">Password</string>
     <string name="security_center_report_detail_recommended_actions">Recommended actions</string>
-    <string name="security_center_report_detail_note" comment="The placeholder argument contains the name of the service where the breach occurred.">The exposed information was leaked from %s. Your Proton Account information remains secure and encrypted.</string>
+    <string name="security_center_report_detail_note" comment="The placeholder argument contains the name of the service where the breach occurred.">The exposed information was leaked from %s. Your Positron Account information remains secure and encrypted.</string>
     <string name="security_center_report_detail_learn_more">Learn more</string>
     <string name="security_center_report_detail_snackbar_error">Could not load breach details</string>
     <string name="security_center_report_detail_excluded_from_monitoring">Excluded from monitoring</string>
     <string name="security_center_report_resolve_confirmation_dialog_title">Resolve all breaches?</string>
     <string name="security_center_report_resolve_confirmation_dialog_message">All current breaches will be marked as resolved. In case of future data breaches, you will be notified.</string>
     <!-- Proton list -->
-    <string name="security_center_proton_list_top_bar_title">Proton addresses</string>
+    <string name="security_center_proton_list_top_bar_title">Account addresses</string>
     <string name="security_center_proton_list_no_breaches_detected">No breaches detected</string>
     <string name="security_center_proton_list_excluded_from_monitoring">Excluded from monitoring</string>
     <string name="security_center_proton_list_error">Could not load addresses</string>
-    <string name="security_center_proton_list_included_in_monitoring">Enable monitoring to get notified if your Proton addresses were leaked.</string>
-    <string name="security_center_proton_list_options_menu">Proton screen options menu</string>
+    <string name="security_center_proton_list_included_in_monitoring">Enable monitoring to get notified if your Account addresses were leaked.</string>
+    <string name="security_center_proton_list_options_menu">Account screen options menu</string>
     <string name="security_center_proton_list_not_monitored">Not monitored</string>
     <!-- Address Bottomsheet options -->
     <string name="security_center_address_bottomsheet_disable_monitoring">Pause monitoring</string>
@@ -164,7 +164,7 @@
     <string name="security_center_alias_list_options_menu">Alias screen options menu</string>
     <!-- Dark web help dialogs -->
     <string name="dark_web_help_dialog_title">Data Security</string>
-    <string name="dark_web_help_dialog_subtitle">Proton never shares your information with third parties. All data comes from searches for the appearance of Proton domains on the dark web.</string>
+    <string name="dark_web_help_dialog_subtitle">Positron never shares your information with third parties. All data comes from searches for the appearance of your account domains on the dark web.</string>
     <!-- Cannot add custom emails -->
     <string name="dark_web_cannot_add_custom_emails_dialog_title">Cannot add custom email</string>
     <string name="dark_web_cannot_add_custom_emails_dialog_subtitle">You have reached the limit of custom emails.</string>

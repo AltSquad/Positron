@@ -53,8 +53,8 @@
   <string name="home_drawer_all_items">Alle items</string>
   <string name="sl_sync_banner_title">Synchroniseer uw aliassen van SimpleLogin</string>
   <plurals name="sl_sync_banner_text">
-    <item quantity="one">U heeft %d alias die aanwezig is in SimpleLogin, maar ontbreekt in Proton pass. Wilt u deze synchroniseren?</item>
-    <item quantity="other">U heeft %d aliassen die aanwezig zijn in SimpleLogin, maar ontbreekt in Proton pass. Wilt u ze synchroniseren?</item>
+    <item quantity="one">U heeft %d alias die aanwezig is in SimpleLogin, maar ontbreekt in Positron. Wilt u deze synchroniseren?</item>
+    <item quantity="other">U heeft %d aliassen die aanwezig zijn in SimpleLogin, maar ontbreekt in Positron. Wilt u ze synchroniseren?</item>
   </plurals>
   <string name="home_notification_permission_banner_title">Krijg belangrijke updates</string>
   <string name="home_notification_permission_banner_text">Schakel push notificaties in om geïnformeerd te worden wanneer iemand een kluis met u deelt.</string>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="autofill_authenticate_prompt">Obtener de Proton Pass</string>
+  <string name="autofill_authenticate_prompt">Obtener de Positron</string>
   <string name="error_loading_items">No se han podido cargar los elementos.</string>
-  <string name="inline_suggestions_open_app">Abrir Proton Pass</string>
+  <string name="inline_suggestions_open_app">Abrir Positron</string>
   <string name="autofill_associate_web_app_name_dialog_title">Utilizar los datos de inicio de sesión de \"%s\" en esta aplicación o este sitio web.</string>
   <string name="autofill_dialog_associate_and_autofill">Utilizar siempre</string>
   <string name="autofill_dialog_just_autofill">Utilizar una vez</string>
@@ -21,14 +21,14 @@
   <string name="autofill_troubleshooting_subtitle">Comprueba que tu dispositivo esté configurado correctamente para el autorrelleno.</string>
   <string name="autofill_troubleshooting_verdict_all_good">El autorrelleno está totalmente configurado</string>
   <string name="autofill_troubleshooting_verdict_attention">Faltan algunos detalles por ajustar</string>
-  <string name="autofill_troubleshooting_service_ok">Proton Pass es tu servicio de autorrelleno</string>
+  <string name="autofill_troubleshooting_service_ok">Positron es tu servicio de autorrelleno</string>
   <string name="autofill_troubleshooting_service_current_other">Configurado actualmente como %1$s.</string>
-  <string name="autofill_troubleshooting_service_not_default_title">Proton Pass no es tu servicio de autorrelleno</string>
+  <string name="autofill_troubleshooting_service_not_default_title">Positron no es tu servicio de autorrelleno</string>
   <string name="autofill_troubleshooting_service_not_default_body">Configúralo como predeterminado para rellenar automáticamente en tus aplicaciones.</string>
   <string name="autofill_troubleshooting_service_enable_action">Activar el autorrelleno</string>
   <string name="autofill_troubleshooting_service_unsupported_title">Este dispositivo no admite el autorrelleno</string>
   <string name="autofill_troubleshooting_browsers_inactive_header">Se han detectado navegadores inactivos</string>
-  <string name="autofill_troubleshooting_browsers_inactive_body">Activa el autorrelleno para que Proton Pass pueda rellenar tus credenciales. Toca un navegador para abrir sus ajustes.</string>
+  <string name="autofill_troubleshooting_browsers_inactive_body">Activa el autorrelleno para que Positron pueda rellenar tus credenciales. Toca un navegador para abrir sus ajustes.</string>
   <string name="autofill_troubleshooting_browsers_compatible_header">Los navegadores son compatibles</string>
   <string name="autofill_troubleshooting_browsers_compatible_body">Tus navegadores están conectados y listos para autorrellenar.</string>
   <string name="autofill_troubleshooting_browser_active">Activo</string>
@@ -37,12 +37,12 @@
   <string name="autofill_troubleshooting_open_diagnostics">Diagnóstico avanzado</string>
   <string name="autofill_diagnostics_title">Diagnóstico avanzado</string>
   <string name="autofill_diagnostics_enable">Activar diagnóstico de autorrelleno</string>
-  <string name="autofill_diagnostics_enable_description">Cuando esté activado, Proton Pass registra lo que ocurre durante el autorrelleno para que puedas ver por qué no se ha rellenado. Desactívalo cuando termines.</string>
+  <string name="autofill_diagnostics_enable_description">Cuando esté activado, Positron registra lo que ocurre durante el autorrelleno para que puedas ver por qué no se ha rellenado. Desactívalo cuando termines.</string>
   <string name="autofill_diagnostics_instructions">Reproduce el problema de autorrelleno en la aplicación o en el navegador y vuelve a esta pantalla.</string>
   <string name="autofill_diagnostics_last_attempt_title">Último intento de autorrelleno</string>
   <string name="autofill_diagnostics_no_attempts">Todavía no se ha registrado ningún intento de autorrelleno.</string>
-  <string name="autofill_diagnostics_reason_not_default">Proton Pass no es tu servicio de autorrelleno, por lo que aún no puede introducir tus datos en ninguna parte.</string>
-  <string name="autofill_diagnostics_outcome_offered">Proton Pass ha ofrecido sugerencias en %1$s.</string>
+  <string name="autofill_diagnostics_reason_not_default">Positron no es tu servicio de autorrelleno, por lo que aún no puede introducir tus datos en ninguna parte.</string>
+  <string name="autofill_diagnostics_outcome_offered">Positron ha ofrecido sugerencias en %1$s.</string>
   <string name="autofill_diagnostics_outcome_nothing">Se ha activado el autorrelleno en %1$s, pero no se ha ofrecido ningún inicio de sesión coincidente. Es posible que la página no tenga campos de inicio de sesión detectables o que no tengas ningún elemento para este sitio.</string>
   <string name="autofill_diagnostics_outcome_error">Se ha producido un error en el autorrelleno de %1$s.</string>
   <string name="autofill_diagnostics_recent_title">Intentos recientes</string>

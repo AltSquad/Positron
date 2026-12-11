@@ -3,7 +3,7 @@
   <string name="title_settings">Nastavitve</string>
   <string name="settings_autofill_section_title">Samodejno izpolnjevanje</string>
   <string name="settings_autofill_preference_title">Samodejno izpolnjevanje</string>
-  <string name="settings_autofill_preference_description">Za hitre in enostavne prijave naj Proton Pass vnese vaša uporabniška imena in gesla.</string>
+  <string name="settings_autofill_preference_description">Za hitre in enostavne prijave naj Positron vnese vaša uporabniška imena in gesla.</string>
   <string name="settings_authentication_section_title">Preverjanje pristnosti</string>
   <string name="settings_authentication_preference_title">Zaklepanje s prstnim odtisom</string>
   <string name="settings_authentication_preference_description_enabled">Hitro in varno odprite aplikacijo s prstnim odtisom.</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Pojavno okno (nad poljem za vnos)</string>
   <string name="settings_autofill_display_subtitle">Za vstavljeni način je potrebna združljiva tipkovnica (npr. Gboard). Če ni podprta, se bo samodejno uporabil pojavni način.</string>
   <string name="settings_autosave_prompt_title">Poziv za samodejno shranjevanje</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass vas bo pozval, da shranite ali posodobite prijave</string>
+  <string name="settings_autosave_prompt_subtitle">Positron vas bo pozval, da shranite ali posodobite prijave</string>
   <string name="settings_offline_attachments_section_title">Offline attachments</string>
   <string name="settings_offline_attachments_download_all">Make attachments available offline</string>
   <string name="settings_offline_attachments_cellular">Download also on cellular data</string>

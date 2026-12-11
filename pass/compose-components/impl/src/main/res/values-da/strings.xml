@@ -290,14 +290,14 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">Aktivér synkronisering af SimpleLogin</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="one">Vi registrerede, at du har %d alias som findes i SimpleLogin, men som mangler i Proton Pass. Vil du gerne importere det?</item>
-    <item quantity="other">Vi registrerede, at du har %d aliasser som findes i SimpleLogin, men som mangler i Proton Pass. Vil du gerne importere dem?</item>
+    <item quantity="one">Vi registrerede, at du har %d alias som findes i SimpleLogin, men som mangler i Positron. Vil du gerne importere det?</item>
+    <item quantity="other">Vi registrerede, at du har %d aliasser som findes i SimpleLogin, men som mangler i Positron. Vil du gerne importere dem?</item>
   </plurals>
   <string name="simple_login_widget_action">Synkronisér aliasser</string>
   <!-- Verification codes -->
   <string name="verification_code_not_received">Har du ikke modtaget koden?</string>
   <string name="verification_code_suggestion_spam" comment="placeholder will be replaced by an email subject">Se efter en e-mail med navnet %s i din spam-mappe.</string>
-  <string name="verification_code_suggestion_subject_new_email_address">Bekræft venligst din e-mailadresse for Proton Pass</string>
+  <string name="verification_code_suggestion_subject_new_email_address">Bekræft venligst din e-mailadresse for Positron</string>
   <string name="verification_code_suggestion_subject_new_mailbox">Bekræft venligst din postkasse</string>
   <string name="verification_code_suggestion_resend" comment="The text that follows is: -request a new code.-">Finder du ikke en sådan e-mail, kan du %s.</string>
   <string name="verification_code_suggestion_resend_link" comment="The text that precedes is: -If you can’t find such email, you can -">anmode om en ny kode</string>

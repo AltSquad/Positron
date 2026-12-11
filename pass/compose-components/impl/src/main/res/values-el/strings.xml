@@ -290,14 +290,14 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">Ενεργοποιήστε το συγχρονισμό SimpleLogin</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="one">Εντοπίσαμε ότι έχετε %d ψευδώνυμο που υπάρχει στο SimpleLogin αλλά λείπει στο Proton Pass. Θέλετε να το εισαγάγετε;</item>
-    <item quantity="other">Εντοπίσαμε ότι έχετε %d ψευδώνυμα που υπάρχουν στο SimpleLogin αλλά λείπουν στο Proton Pass. Θέλετε να τα εισαγάγετε;</item>
+    <item quantity="one">Εντοπίσαμε ότι έχετε %d ψευδώνυμο που υπάρχει στο SimpleLogin αλλά λείπει στο Positron. Θέλετε να το εισαγάγετε;</item>
+    <item quantity="other">Εντοπίσαμε ότι έχετε %d ψευδώνυμα που υπάρχουν στο SimpleLogin αλλά λείπουν στο Positron. Θέλετε να τα εισαγάγετε;</item>
   </plurals>
   <string name="simple_login_widget_action">Συγχρονισμός ψευδωνύμων</string>
   <!-- Verification codes -->
   <string name="verification_code_not_received">Δεν έχετε λάβει τον κωδικό;</string>
   <string name="verification_code_suggestion_spam" comment="placeholder will be replaced by an email subject">Παρακαλούμε ελέγξτε στα Ανεπιθύμητα σας για ένα μήνυμα που ονομάζεται \"%s\"</string>
-  <string name="verification_code_suggestion_subject_new_email_address">Παρακαλούμε επιβεβαιώστε τη διεύθυνση email σας για το Proton Pass</string>
+  <string name="verification_code_suggestion_subject_new_email_address">Παρακαλούμε επιβεβαιώστε τη διεύθυνση email σας για το Positron</string>
   <string name="verification_code_suggestion_subject_new_mailbox">Παρακαλούμε επιβεβαιώστε το γραμματοκιβώτιό σας</string>
   <string name="verification_code_suggestion_resend" comment="The text that follows is: -request a new code.-">Εάν δεν μπορείτε να βρείτε τέτοια μηνύματα ηλεκτρονικού ταχυδρομείου, μπορείτε να %s.</string>
   <string name="verification_code_suggestion_resend_link" comment="The text that precedes is: -If you can’t find such email, you can -">ζητήστε ένα νέο κωδικό</string>

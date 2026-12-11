@@ -180,7 +180,7 @@ object ProfileScreenTestTag {
 }
 
 @VisibleForTesting
-const val PASS_IMPORT = "https://proton.me/support/pass-import"
+const val PASS_IMPORT = "https://github.com/AltSquad/Positron#readme"
 
 @VisibleForTesting
 const val PASS_TUTORIAL = "https://www.youtube.com/watch?v=Nm4DCAjePOM"

@@ -53,8 +53,8 @@
   <string name="home_drawer_all_items">Todos los elementos</string>
   <string name="sl_sync_banner_title">Sincronice sus alias desde SimpleLogin</string>
   <plurals name="sl_sync_banner_text">
-    <item quantity="one">Tiene %d alias en SimpleLogin pero no aparece en Proton Pass. ¿Desea sincronizarlo?</item>
-    <item quantity="other">Tiene %d alias en SimpleLogin pero no aparecen en Proton Pass. ¿Desea sincronizarlos?</item>
+    <item quantity="one">Tiene %d alias en SimpleLogin pero no aparece en Positron. ¿Desea sincronizarlo?</item>
+    <item quantity="other">Tiene %d alias en SimpleLogin pero no aparecen en Positron. ¿Desea sincronizarlos?</item>
   </plurals>
   <string name="home_notification_permission_banner_title">Obtenga actualizaciones importantes</string>
   <string name="home_notification_permission_banner_text">Active las notificaciones push para informarse cuando otros compartan una bóveda con usted.</string>

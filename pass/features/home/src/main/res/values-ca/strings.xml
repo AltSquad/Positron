@@ -53,8 +53,8 @@
   <string name="home_drawer_all_items">Tots els elements</string>
   <string name="sl_sync_banner_title">Sincronitzeu els vostres àlies de SimpleLogin</string>
   <plurals name="sl_sync_banner_text">
-    <item quantity="one">Teniu %d àlies en SimpleLogin que no apareix en Proton Pass. Voleu sincronitzar-lo?</item>
-    <item quantity="other">Teniu %d àlies en SimpleLogin que no apareixen en Proton Pass. Voleu sincronitzar-los?</item>
+    <item quantity="one">Teniu %d àlies en SimpleLogin que no apareix en Positron. Voleu sincronitzar-lo?</item>
+    <item quantity="other">Teniu %d àlies en SimpleLogin que no apareixen en Positron. Voleu sincronitzar-los?</item>
   </plurals>
   <string name="home_notification_permission_banner_title">Obteniu actualitzacions importants</string>
   <string name="home_notification_permission_banner_text">Habiliteu les notificacions automàtiques per a rebre una notificació quan altres persones comparteixin una caixa forta.</string>

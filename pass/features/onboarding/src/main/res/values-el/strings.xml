@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="on_boarding_autofill_content_v2">Αφήστε το Proton Pass να συμπληρώσει τα στοιχεία σύνδεσης για εσάς. Δεν απαιτείται πληκτρολόγηση ή αντιγραφή-επικόλληση.</string>
+  <string name="on_boarding_autofill_content_v2">Αφήστε το Positron να συμπληρώσει τα στοιχεία σύνδεσης για εσάς. Δεν απαιτείται πληκτρολόγηση ή αντιγραφή-επικόλληση.</string>
   <string name="on_boarding_autofill_title_v2">Απολαύστε τη μαγεία της Αυτόματης Συμπλήρωσης</string>
-  <string name="on_boarding_autofill_button">Αυτόματη συμπλήρωση με Proton Pass</string>
-  <string name="on_boarding_fingerprint_content">Ρυθμίστε το Proton Pass ώστε να ξεκλειδώνει με το δακτυλικό σας αποτύπωμα, ώστε μόνο εσείς να έχετε πρόσβαση.</string>
+  <string name="on_boarding_autofill_button">Αυτόματη συμπλήρωση με Positron</string>
+  <string name="on_boarding_fingerprint_content">Ρυθμίστε το Positron ώστε να ξεκλειδώνει με το δακτυλικό σας αποτύπωμα, ώστε μόνο εσείς να έχετε πρόσβαση.</string>
   <string name="on_boarding_fingerprint_title">Προστατέψτε τα πιο ευαίσθητα δεδομένα σας</string>
   <string name="on_boarding_fingerprint_button">Ενεργοποίηση κλειδώματος δακτυλικών αποτυπωμάτων</string>
-  <string name="on_boarding_last_page_content">Σταματήστε να μοιράζεστε την πραγματική σας διεύθυνση ηλεκτρονικού ταχυδρομείου. Αντ \'αυτού, αποκρύψτε το με ψευδώνυμα email - ένα αποκλειστικό Proton Pass.</string>
+  <string name="on_boarding_last_page_content">Σταματήστε να μοιράζεστε την πραγματική σας διεύθυνση ηλεκτρονικού ταχυδρομείου. Αντ \'αυτού, αποκρύψτε το με ψευδώνυμα email - ένα αποκλειστικό Positron.</string>
   <string name="on_boarding_last_page_title">Ελέγξτε τι προσγειώνεται στα εισερχόμενά σας</string>
-  <string name="on_boarding_last_page_button">Ξεκινήστε να χρησιμοποιείτε το Proton Pass</string>
+  <string name="on_boarding_last_page_button">Ξεκινήστε να χρησιμοποιείτε το Positron</string>
   <string name="on_boarding_skip">Όχι τώρα</string>
-  <string name="on_boarding_tutorial_v2">Μάθετε πώς να χρησιμοποιείτε το Proton Pass</string>
+  <string name="on_boarding_tutorial_v2">Μάθετε πώς να χρησιμοποιείτε το Positron</string>
   <string name="on_boarding_pending_invite_content">Για λόγους ασφαλείας, η πρόσβασή σας πρέπει να επιβεβαιωθεί.</string>
   <string name="on_boarding_pending_invite_title">Εκκρεμής πρόσβαση στα κοινόχρηστα δεδομένα</string>
-  <string name="on_boarding_pending_invite_button">Μάθετε περισσότερα για το Proton Pass</string>
+  <string name="on_boarding_pending_invite_button">Μάθετε περισσότερα για το Positron</string>
   <string name="error_biometry_failed_to_start">Δεν ήταν δυνατή η εκκίνηση του βιομετρικού ελέγχου ταυτότητας</string>
   <string name="error_biometry_failed_to_authenticate">Αποτυχία επαλήθευσης</string>
   <string name="settings_fingerprint_lock_enabled">Ενεργοποιημένο κλείδωμα δακτυλικών αποτυπωμάτων</string>

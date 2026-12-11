@@ -3,7 +3,7 @@
   <string name="title_settings">Innstillinger</string>
   <string name="settings_autofill_section_title">Autofyll</string>
   <string name="settings_autofill_preference_title">Autofyll</string>
-  <string name="settings_autofill_preference_description">For raske, enkle pålogginger, la Proton Pass fylle ut brukernavn og passord.</string>
+  <string name="settings_autofill_preference_description">For raske, enkle pålogginger, la Positron fylle ut brukernavn og passord.</string>
   <string name="settings_authentication_section_title">Autentisering</string>
   <string name="settings_authentication_preference_title">Fingeravtrykkslås</string>
   <string name="settings_authentication_preference_description_enabled">Åpne appen raskt og trygt med ditt fingeravtrykk.</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Sprettopp (over inndatafelt)</string>
   <string name="settings_autofill_display_subtitle">Innebygd modus krever et kompatibelt tastatur (f.eks. Gboard). Hvis det ikke støttes, brukes sprettopp-modus automatisk.</string>
   <string name="settings_autosave_prompt_title">Spør om automatisk lagring</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass vil be deg om å lagre eller oppdatere pålogginger</string>
+  <string name="settings_autosave_prompt_subtitle">Positron vil be deg om å lagre eller oppdatere pålogginger</string>
   <string name="settings_offline_attachments_section_title">Frakoblede vedlegg</string>
   <string name="settings_offline_attachments_download_all">Gjør vedlegg tilgjengelige uten nett</string>
   <string name="settings_offline_attachments_cellular">Last også ned med mobildata</string>

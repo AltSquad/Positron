@@ -290,8 +290,8 @@
   <!-- Simple Login -->
   <string name="simple_login_widget_title">Abilita la sincronizzazione con SimpleLogin</string>
   <plurals name="simple_login_widget_pending_aliases_message">
-    <item quantity="one">Abbiamo rilevato che hai %d alias presente in SimpleLogin ma mancante in Proton Pass. Vuoi importare questo alias?</item>
-    <item quantity="other">Abbiamo rilevato che hai %d alias presenti in SimpleLogin ma mancanti in Proton Pass. Vuoi importare questi alias?</item>
+    <item quantity="one">Abbiamo rilevato che hai %d alias presente in SimpleLogin ma mancante in Positron. Vuoi importare questo alias?</item>
+    <item quantity="other">Abbiamo rilevato che hai %d alias presenti in SimpleLogin ma mancanti in Positron. Vuoi importare questi alias?</item>
   </plurals>
   <string name="simple_login_widget_action">Sincronizza gli alias</string>
   <!-- Verification codes -->

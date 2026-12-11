@@ -5,7 +5,7 @@
 
     <string name="settings_autofill_section_title">Autofill</string>
     <string name="settings_autofill_preference_title">Autofill</string>
-    <string name="settings_autofill_preference_description">For fast, easy logins, let Proton Pass fill in your usernames and passwords.</string>
+    <string name="settings_autofill_preference_description">For fast, easy logins, let Positron fill in your usernames and passwords.</string>
 
     <string name="settings_authentication_section_title">Authentication</string>
     <string name="settings_authentication_preference_title">Fingerprint lock</string>
@@ -67,7 +67,7 @@
     <string name="settings_autofill_display_popup">Popup (over input field)</string>
     <string name="settings_autofill_display_subtitle">Inline mode requires a compatible keyboard (e.g. Gboard). If unsupported, popup mode will be used automatically.</string>
     <string name="settings_autosave_prompt_title">Prompt for auto-save</string>
-    <string name="settings_autosave_prompt_subtitle">Proton Pass will prompt you to save or update logins</string>
+    <string name="settings_autosave_prompt_subtitle">Positron will prompt you to save or update logins</string>
 
     <string name="settings_offline_attachments_section_title">Offline attachments</string>
     <string name="settings_offline_attachments_download_all">Make attachments available offline</string>

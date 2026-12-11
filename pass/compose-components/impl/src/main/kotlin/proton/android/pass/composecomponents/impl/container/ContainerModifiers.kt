@@ -16,7 +16,7 @@ fun Modifier.roundedContainerNorm() = composed {
     val scheme = MaterialTheme.colorScheme
     roundedContainer(
         backgroundColor = scheme.surfaceContainerLow,
-        borderColor = scheme.outlineVariant.copy(alpha = 0.25f)
+        borderColor = Color.Transparent
     )
 }
 
@@ -25,17 +25,24 @@ fun Modifier.roundedContainerStrong() = composed {
     val scheme = MaterialTheme.colorScheme
     roundedContainer(
         backgroundColor = scheme.surfaceContainer,
-        borderColor = scheme.outlineVariant.copy(alpha = 0.35f)
+        borderColor = Color.Transparent
     )
 }
 
 @Stable
 fun Modifier.roundedContainer(backgroundColor: Color, borderColor: Color) = composed {
-    clip(PassTheme.shapes.containerInputShape)
+    val shape = PassTheme.shapes.containerInputShape
+    clip(shape)
         .background(backgroundColor)
-        .border(
-            width = 0.75.dp,
-            color = borderColor,
-            shape = PassTheme.shapes.containerInputShape
+        .then(
+            if (borderColor != Color.Transparent) {
+                Modifier.border(
+                    width = 1.dp,
+                    color = borderColor,
+                    shape = shape
+                )
+            } else {
+                Modifier
+            }
         )
 }

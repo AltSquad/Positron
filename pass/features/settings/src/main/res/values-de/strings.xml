@@ -3,7 +3,7 @@
   <string name="title_settings">Einstellungen</string>
   <string name="settings_autofill_section_title">AutoFill</string>
   <string name="settings_autofill_preference_title">AutoFill</string>
-  <string name="settings_autofill_preference_description">Um dich schnell und einfach anzumelden, überlasse Proton Pass das Ausfüllen deiner Benutzernamen und Passwörter.</string>
+  <string name="settings_autofill_preference_description">Um dich schnell und einfach anzumelden, überlasse Positron das Ausfüllen deiner Benutzernamen und Passwörter.</string>
   <string name="settings_authentication_section_title">Authentifizierung</string>
   <string name="settings_authentication_preference_title">Fingerabdrucksperre</string>
   <string name="settings_authentication_preference_description_enabled">Öffne die App schnell und sicher mit deinem Fingerabdruck.</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Popup-Fenster (über dem Eingabefeld)</string>
   <string name="settings_autofill_display_subtitle">Für den Modus „Eingebettet“ ist eine kompatible Tastatur erforderlich (z. B. Gboard). Falls dieser nicht unterstützt wird, wird automatisch der Popup-Modus verwendet.</string>
   <string name="settings_autosave_prompt_title">Automatisches Speichern anfordern</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass wird dich auffordern, deine Anmeldedaten zu speichern oder zu aktualisieren</string>
+  <string name="settings_autosave_prompt_subtitle">Positron wird dich auffordern, deine Anmeldedaten zu speichern oder zu aktualisieren</string>
   <string name="settings_offline_attachments_section_title">Offline-Anhänge</string>
   <string name="settings_offline_attachments_download_all">Anhänge offline verfügbar machen</string>
   <string name="settings_offline_attachments_cellular">Auch über Mobilfunkdaten herunterladen</string>

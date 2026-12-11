@@ -3,11 +3,11 @@
   <string name="title_settings">Impostazioni</string>
   <string name="settings_autofill_section_title">Compilazione automatica</string>
   <string name="settings_autofill_preference_title">Compilazione automatica</string>
-  <string name="settings_autofill_preference_description">Per accedere in maniera più semplice e veloce, consenti a Proton Pass di compilare i nomi utente e le password.</string>
+  <string name="settings_autofill_preference_description">Per accedere in maniera più semplice e veloce, consenti a Positron di compilare i nomi utente e le password.</string>
   <string name="settings_authentication_section_title">Autenticazione</string>
   <string name="settings_authentication_preference_title">Blocco con impronta</string>
   <string name="settings_authentication_preference_description_enabled">Apri l\'app in modo rapido e sicuro con la tua impronta digitale.</string>
-  <string name="settings_authentication_preference_description_no_fingerprint">Registra un\'impronta sul dispositivo per utilizzarla come metodo di blocco per Proton Pass.</string>
+  <string name="settings_authentication_preference_description_no_fingerprint">Registra un\'impronta sul dispositivo per utilizzarla come metodo di blocco per Positron.</string>
   <string name="settings_appearance_preference_title">Tema</string>
   <string name="settings_appearance_preference_subtitle_match_system" comment="Subtitle for the appearance preference when the theme is set to match the system theme">Predefinito di sistema</string>
   <string name="settings_appearance_preference_subtitle_light">Chiaro</string>
@@ -56,7 +56,7 @@
   <string name="settings_autofill_display_popup">Popup (sopra il campo di input)</string>
   <string name="settings_autofill_display_subtitle">La modalità in linea richiede una tastiera compatibile (ad esempio Gboard). In caso di tastiera non supportata, verrà utilizzata automaticamente la modalità popup.</string>
   <string name="settings_autosave_prompt_title">Richiedi il salvataggio automatico</string>
-  <string name="settings_autosave_prompt_subtitle">Proton Pass ti chiederà di salvare o aggiornare le credenziali di accesso.</string>
+  <string name="settings_autosave_prompt_subtitle">Positron ti chiederà di salvare o aggiornare le credenziali di accesso.</string>
   <string name="settings_offline_attachments_section_title">Allegati offline</string>
   <string name="settings_offline_attachments_download_all">Rendi gli allegati disponibili offline</string>
   <string name="settings_offline_attachments_cellular">Scaricabile anche tramite connessione dati cellulare</string>

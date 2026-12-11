@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">Порушень не виявлено</string>
   <string name="security_center_home_row_data_breaches_title">Попередження про темну мережу</string>
   <string name="security_center_home_row_data_breaches_subtitle">Виявлено порушення</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">Розширена програма захисту облікового запису</string>
   <string name="security_center_home_row_insecure_passwords_title">Слабкі паролі</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">Змінити ваші паролі</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">Не вдалося завантажити порушення</string>
   <string name="security_center_home_section_password_health">Якість пароля</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">Proton Sentinel - це передова програма захисту облікових записів, що працює на основі складних систем штучного інтелекту та спеціалістів, які цілодобово захищають вас від зловмисників та загроз безпеці.</string>
-  <string name="security_center_sentinel_button_enable">Увімкнути Proton Sentinel</string>
-  <string name="security_center_sentinel_button_disable">Вимкнути Proton Sentinel</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">Активацію захисту Proton Sentinel скасовано</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">Виникла помилка під час увімкнення захисту Proton Sentinel. Будь ласка, спробуйте ще раз.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">Деактивацію захисту Proton Sentinel скасовано</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">Виникла помилка при вимкненні захисту Proton Sentinel. Будь ласка, спробуйте ще раз.</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">Positron Sentinel - це передова програма захисту облікових записів, що працює на основі складних систем штучного інтелекту та спеціалістів, які цілодобово захищають вас від зловмисників та загроз безпеці.</string>
+  <string name="security_center_sentinel_button_enable">Увімкнути Positron Sentinel</string>
+  <string name="security_center_sentinel_button_disable">Вимкнути Positron Sentinel</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">Активацію захисту Positron Sentinel скасовано</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">Виникла помилка під час увімкнення захисту Positron Sentinel. Будь ласка, спробуйте ще раз.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">Деактивацію захисту Positron Sentinel скасовано</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">Виникла помилка при вимкненні захисту Positron Sentinel. Будь ласка, спробуйте ще раз.</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">Слабкі паролі</string>
   <string name="security_center_weak_pass_top_bar_subtitle">Слабкі паролі легше вгадати. Створюйте надійні паролі, щоб захистити свої облікові записи.</string>

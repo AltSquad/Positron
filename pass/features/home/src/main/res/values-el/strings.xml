@@ -53,8 +53,8 @@
   <string name="home_drawer_all_items">Ολα τα αντικείμενα</string>
   <string name="sl_sync_banner_title">Συγχρονίστε τα ψευδώνυμά σας από το SimpleLogin</string>
   <plurals name="sl_sync_banner_text">
-    <item quantity="one">Έχετε %d ψευδώνυμο που υπάρχει στο SimpleLogin αλλά λείπει στο Proton Pass. Θέλετε να το συγχρονίσετε;</item>
-    <item quantity="other">Έχετε %d ψευδώνυμα που υπάρχουν στο SimpleLogin αλλά λείπουν στο Proton Pass. Θέλετε να τα συγχρονίσετε;</item>
+    <item quantity="one">Έχετε %d ψευδώνυμο που υπάρχει στο SimpleLogin αλλά λείπει στο Positron. Θέλετε να το συγχρονίσετε;</item>
+    <item quantity="other">Έχετε %d ψευδώνυμα που υπάρχουν στο SimpleLogin αλλά λείπουν στο Positron. Θέλετε να τα συγχρονίσετε;</item>
   </plurals>
   <string name="home_notification_permission_banner_title">Λάβετε σημαντικές ενημερώσεις</string>
   <string name="home_notification_permission_banner_text">Ενεργοποιήστε τις ειδοποιήσεις push για να ενημερώνεστε όταν άλλα άτομα μοιράζονται μαζί σας μια κρύπτη.</string>

@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ~ Copyright (c) 2024 Proton AG
-  ~ This file is part of Proton AG and Proton Pass.
+  ~ This file is part of Proton AG and Positron.
   ~
-  ~ Proton Pass is free software: you can redistribute it and/or modify
+  ~ Positron is free software: you can redistribute it and/or modify
   ~ it under the terms of the GNU General Public License as published by
   ~ the Free Software Foundation, either version 3 of the License, or
   ~ (at your option) any later version.
   ~
-  ~ Proton Pass is distributed in the hope that it will be useful,
+  ~ Positron is distributed in the hope that it will be useful,
   ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
   ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
   ~ GNU General Public License for more details.
   ~
   ~ You should have received a copy of the GNU General Public License
-  ~ along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+  ~ along with Positron.  If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
   <!-- Home screen -->
@@ -26,7 +26,7 @@
   <string name="security_center_home_row_no_data_breaches_subtitle">Tidak ada kebocoran yang terdeteksi</string>
   <string name="security_center_home_row_data_breaches_title">Peringatan Dark Web</string>
   <string name="security_center_home_row_data_breaches_subtitle">Kebocoran terdeteksi</string>
-  <string name="security_center_home_row_sentinel_title">Proton Sentinel</string>
+  <string name="security_center_home_row_sentinel_title">Positron Sentinel</string>
   <string name="security_center_home_row_sentinel_subtitle">Program perlindungan akun tingkat lanjut</string>
   <string name="security_center_home_row_insecure_passwords_title">Kata sandi yang lemah</string>
   <string name="security_center_home_row_insecure_passwords_subtitle">Ubah kata sandi Anda</string>
@@ -41,14 +41,14 @@
   <string name="security_center_get_breaches_error">Kebocoran tidak dapat dimuat</string>
   <string name="security_center_home_section_password_health">Kesehatan Kata Sandi</string>
   <!-- Sentinel bottom sheet -->
-  <string name="security_center_sentinel_title">Proton Sentinel</string>
-  <string name="security_center_sentinel_subtitle">Proton Sentinel merupakan program perlindungan akun tingkat lanjut yang diberdayakan oleh sistem AI canggih serta para ahli yang bekerja tanpa henti untuk melindungi Anda dari pelaku tindak kejahatan dan ancaman keamanan.</string>
-  <string name="security_center_sentinel_button_enable">Aktifkan Proton Sentinel</string>
-  <string name="security_center_sentinel_button_disable">Nonaktifkan Proton Sentinel</string>
-  <string name="security_center_sentinel_snackbar_message_enable_canceled">Aktivasi perlindungan Proton Sentinel telah dibatalkan</string>
-  <string name="security_center_sentinel_snackbar_message_enable_error">Terdapat kesalahan dalam mengaktifkan perlindungan Proton Sentinel. Silakan coba lagi.</string>
-  <string name="security_center_sentinel_snackbar_message_disable_canceled">Penonaktifan perlindungan Proton Sentinel telah dibatalkan</string>
-  <string name="security_center_sentinel_snackbar_message_disable_error">Terdapat kesalahan dalam menonaktifkan perlindungan Proton Sentinel. Silakan coba lagi.</string>
+  <string name="security_center_sentinel_title">Positron Sentinel</string>
+  <string name="security_center_sentinel_subtitle">Positron Sentinel merupakan program perlindungan akun tingkat lanjut yang diberdayakan oleh sistem AI canggih serta para ahli yang bekerja tanpa henti untuk melindungi Anda dari pelaku tindak kejahatan dan ancaman keamanan.</string>
+  <string name="security_center_sentinel_button_enable">Aktifkan Positron Sentinel</string>
+  <string name="security_center_sentinel_button_disable">Nonaktifkan Positron Sentinel</string>
+  <string name="security_center_sentinel_snackbar_message_enable_canceled">Aktivasi perlindungan Positron Sentinel telah dibatalkan</string>
+  <string name="security_center_sentinel_snackbar_message_enable_error">Terdapat kesalahan dalam mengaktifkan perlindungan Positron Sentinel. Silakan coba lagi.</string>
+  <string name="security_center_sentinel_snackbar_message_disable_canceled">Penonaktifan perlindungan Positron Sentinel telah dibatalkan</string>
+  <string name="security_center_sentinel_snackbar_message_disable_error">Terdapat kesalahan dalam menonaktifkan perlindungan Positron Sentinel. Silakan coba lagi.</string>
   <!-- Weak passwords screen -->
   <string name="security_center_weak_pass_top_bar_title">Kata sandi lemah</string>
   <string name="security_center_weak_pass_top_bar_subtitle">Kata sandi yang lemah akan lebih mudah untuk ditebak. Hasilkan kata sandi yang kuat untuk menjaga akun Anda tetap aman.</string>
