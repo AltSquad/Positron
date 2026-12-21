@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.ThemePreviewProvider
 
 @Composable
@@ -35,8 +36,8 @@ fun TrashVaultIcon(
 ) {
     VaultIcon(
         modifier = modifier,
-        backgroundColor = PassTheme.colors.textDisabled,
-        iconColor = PassTheme.colors.textWeak,
+        backgroundColor = PastelIconColors.Trash.container,
+        iconColor = PastelIconColors.Trash.content,
         iconSize = iconSize,
         size = size,
         icon = me.proton.core.presentation.R.drawable.ic_proton_trash,

@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.ThemePreviewProvider
 import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
 import androidx.compose.ui.graphics.Color
@@ -43,7 +44,7 @@ internal fun ProfileAliasesSection(modifier: Modifier = Modifier, onclick: () ->
             leadingIcon = {
                 PastelMenuIcon(
                     iconRes = CoreR.drawable.ic_proton_alias,
-                    tint = Color(0xFF4DB6AC)
+                    colors = PastelIconColors.Alias
                 )
             },
             onClick = onclick

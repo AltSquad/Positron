@@ -38,6 +38,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import me.proton.core.presentation.R as CoreR
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemedBooleanPreviewProvider
 import proton.android.pass.composecomponents.impl.R as CompR
@@ -69,7 +70,7 @@ internal fun ProfileSecureLinksSection(
         ) {
             PastelMenuIcon(
                 iconRes = CoreR.drawable.ic_proton_link,
-                tint = Color(0xFFFFCA28)
+                colors = PastelIconColors.SecureLinks
             )
             Text(
                 text = stringResource(R.string.profile_option_secure_links),

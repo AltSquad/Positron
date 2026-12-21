@@ -27,6 +27,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.ThemePreviewProvider
 import proton.android.pass.composecomponents.impl.container.BoxedIcon
 
@@ -38,14 +39,14 @@ fun MFAIcon(
 ) {
     BoxedIcon(
         modifier = modifier,
-        backgroundColor = PassTheme.colors.passwordInteractionNormMinor1,
+        backgroundColor = PastelIconColors.Mfa.container,
         size = size,
         shape = shape
     ) {
         Icon(
             painter = painterResource(me.proton.core.presentation.R.drawable.ic_proton_lock),
             contentDescription = null,
-            tint = PassTheme.colors.passwordInteractionNormMajor2
+            tint = PastelIconColors.Mfa.content
         )
     }
 }

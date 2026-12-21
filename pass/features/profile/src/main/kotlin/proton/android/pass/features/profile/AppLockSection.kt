@@ -1,29 +1,10 @@
-/*
- * Copyright (c) 2023-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
- *
- * Proton Pass is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * Proton Pass is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
- */
-
 package proton.android.pass.features.profile
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material.Icon
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -31,14 +12,12 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultSmallWeak
 import proton.android.pass.commonui.api.PassTheme
-import proton.android.pass.commonui.api.Spacing
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.ThemePairPreviewProvider
-import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
-import proton.android.pass.composecomponents.impl.form.PassDivider
 import proton.android.pass.composecomponents.impl.setting.ColorSettingOption
+import proton.android.pass.composecomponents.impl.setting.ExpressiveSectionTitle
+import proton.android.pass.composecomponents.impl.setting.ExpressiveSettingGroup
 import proton.android.pass.composecomponents.impl.setting.SettingOption
 import proton.android.pass.composecomponents.impl.setting.SettingToggle
 import proton.android.pass.preferences.AppLockTimePreference
@@ -51,153 +30,130 @@ internal fun AppLockSection(
     appLockSectionState: AppLockSectionState,
     onEvent: (ProfileUiEvent) -> Unit
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
-        Text(
-            text = stringResource(R.string.profile_security),
-            style = ProtonTheme.typography.defaultSmallWeak
-        )
-        Column(
-            modifier = Modifier.roundedContainerNorm()
-        ) {
-            val unlockMethodLabel = if (appLockSectionState is UserAppLockSectionState.None) {
-                stringResource(R.string.profile_option_lock_with)
-            } else {
-                stringResource(R.string.profile_option_unlock_with)
-            }
+    val unlockMethodLabel = if (appLockSectionState is UserAppLockSectionState.None) {
+        stringResource(R.string.profile_option_lock_with)
+    } else {
+        stringResource(R.string.profile_option_unlock_with)
+    }
+    val unlockMethodValue = when (appLockSectionState) {
+        is UserAppLockSectionState.Biometric, is EnforcedAppLockSectionState.Biometric ->
+            stringResource(id = R.string.app_lock_config_biometric)
+        is UserAppLockSectionState.None ->
+            stringResource(id = R.string.app_lock_config_none)
+        is UserAppLockSectionState.Pin, is EnforcedAppLockSectionState.Pin ->
+            stringResource(id = R.string.app_lock_config_pin_code)
+        is PasswordSection ->
+            stringResource(id = R.string.app_lock_config_password)
+        else -> ""
+    }
 
-            val unlockMethodValue = when (appLockSectionState) {
-                is UserAppLockSectionState.Biometric, is EnforcedAppLockSectionState.Biometric ->
-                    stringResource(id = R.string.app_lock_config_biometric)
-
-                is UserAppLockSectionState.None ->
-                    stringResource(id = R.string.app_lock_config_none)
-
-                is UserAppLockSectionState.Pin, is EnforcedAppLockSectionState.Pin ->
-                    stringResource(id = R.string.app_lock_config_pin_code)
-
-                is PasswordSection ->
-                    stringResource(id = R.string.app_lock_config_password)
-
-                else -> ""
-            }
+    val items = buildList<@Composable () -> Unit> {
+        add {
             SettingOption(
                 text = unlockMethodValue,
                 label = unlockMethodLabel,
                 isLoading = appLockSectionState is AppLockSectionState.Loading,
                 onClick = { onEvent(ProfileUiEvent.OnAppLockTypeClick) }
             )
-
-            AnimatedVisibility(
-                visible = appLockSectionState is PasswordSection
-            ) {
-                Column {
-                    when (appLockSectionState) {
-                        is UserAppLockSectionState.Password -> {
-                            PassDivider()
-                            SettingOption(
-                                label = stringResource(R.string.app_lock_config_app_lock_time),
-                                text = getAppLockTimePreferenceText(appLockSectionState.appLockTimePreference),
-                                onClick = { onEvent(ProfileUiEvent.OnAppLockTimeClick) }
-                            )
-                        }
-
-                        is EnforcedAppLockSectionState.Password -> {
-                            PassDivider()
-                            SettingOption(
-                                label = stringResource(R.string.app_lock_config_app_lock_time),
-                                text = secondsToText(seconds = appLockSectionState.seconds)
-                            )
-                        }
-
-                        else -> Unit
-                    }
-                }
-            }
-
-            AnimatedVisibility(visible = appLockSectionState is BiometricSection) {
-                Column {
-                    PassDivider()
-                    when (appLockSectionState) {
-                        is UserAppLockSectionState.Biometric -> {
-                            SettingOption(
-                                label = stringResource(R.string.app_lock_config_app_lock_time),
-                                text = getAppLockTimePreferenceText(appLockSectionState.appLockTimePreference),
-                                onClick = { onEvent(ProfileUiEvent.OnAppLockTimeClick) }
-                            )
-                            PassDivider()
-                        }
-
-                        is EnforcedAppLockSectionState.Biometric -> {
-                            SettingOption(
-                                label = stringResource(R.string.app_lock_config_app_lock_time),
-                                text = secondsToText(seconds = appLockSectionState.seconds)
-                            )
-                            PassDivider()
-                        }
-
-                        else -> {}
-                    }
-
-                    val biometricSection = appLockSectionState as? BiometricSection
-                    val isToggleLocked = biometricSection?.isSystemLockToggleLocked == true
-                    SettingToggle(
-                        text = stringResource(R.string.app_lock_config_use_system_lock_when_biometric_fails),
-                        isChecked = biometricSection?.biometricSystemLockPreference?.value() ?: false,
-                        isEnabled = !isToggleLocked,
-                        belowContent = if (isToggleLocked) {
-                            {
-                                Text(
-                                    text = stringResource(R.string.app_lock_config_system_lock_locked_explanation),
-                                    style = ProtonTheme.typography.defaultSmallWeak
-                                )
-                            }
-                        } else {
-                            null
-                        },
-                        onClick = { onEvent(ProfileUiEvent.OnToggleBiometricSystemLock(it)) }
+        }
+        when (appLockSectionState) {
+            is UserAppLockSectionState.Password -> {
+                add {
+                    SettingOption(
+                        label = stringResource(R.string.app_lock_config_app_lock_time),
+                        text = getAppLockTimePreferenceText(appLockSectionState.appLockTimePreference),
+                        onClick = { onEvent(ProfileUiEvent.OnAppLockTimeClick) }
                     )
                 }
             }
-            AnimatedVisibility(visible = appLockSectionState is PinSection) {
-                Column {
-                    PassDivider()
-                    when (appLockSectionState) {
-                        is UserAppLockSectionState.Pin -> {
-                            SettingOption(
-                                label = stringResource(R.string.app_lock_config_app_lock_time),
-                                text = getAppLockTimePreferenceText(appLockSectionState.appLockTimePreference),
-                                onClick = { onEvent(ProfileUiEvent.OnAppLockTimeClick) }
-                            )
-                            PassDivider()
-                        }
-
-                        is EnforcedAppLockSectionState.Pin -> {
-                            SettingOption(
-                                label = stringResource(R.string.app_lock_config_app_lock_time),
-                                text = secondsToText(seconds = appLockSectionState.seconds)
-                            )
-                            PassDivider()
-                        }
-
-                        else -> {}
-                    }
-
-                    ColorSettingOption(
-                        text = stringResource(R.string.profile_option_change_pin_code),
-                        textColor = PassTheme.colors.interactionNormMajor2,
-                        iconBgColor = PassTheme.colors.interactionNormMinor1,
-                        icon = {
-                            Icon(
-                                painter = painterResource(CoreR.drawable.ic_proton_grid_3),
-                                contentDescription = "",
-                                tint = PassTheme.colors.interactionNormMajor2
-                            )
-                        },
-                        onClick = { onEvent(ProfileUiEvent.OnChangePinClick) }
+            is EnforcedAppLockSectionState.Password -> {
+                add {
+                    SettingOption(
+                        label = stringResource(R.string.app_lock_config_app_lock_time),
+                        text = secondsToText(seconds = appLockSectionState.seconds)
                     )
                 }
+            }
+            is UserAppLockSectionState.Biometric -> {
+                add {
+                    SettingOption(
+                        label = stringResource(R.string.app_lock_config_app_lock_time),
+                        text = getAppLockTimePreferenceText(appLockSectionState.appLockTimePreference),
+                        onClick = { onEvent(ProfileUiEvent.OnAppLockTimeClick) }
+                    )
+                }
+            }
+            is EnforcedAppLockSectionState.Biometric -> {
+                add {
+                    SettingOption(
+                        label = stringResource(R.string.app_lock_config_app_lock_time),
+                        text = secondsToText(seconds = appLockSectionState.seconds)
+                    )
+                }
+            }
+            is UserAppLockSectionState.Pin -> {
+                add {
+                    SettingOption(
+                        label = stringResource(R.string.app_lock_config_app_lock_time),
+                        text = getAppLockTimePreferenceText(appLockSectionState.appLockTimePreference),
+                        onClick = { onEvent(ProfileUiEvent.OnAppLockTimeClick) }
+                    )
+                }
+            }
+            is EnforcedAppLockSectionState.Pin -> {
+                add {
+                    SettingOption(
+                        label = stringResource(R.string.app_lock_config_app_lock_time),
+                        text = secondsToText(seconds = appLockSectionState.seconds)
+                    )
+                }
+            }
+            else -> Unit
+        }
+        if (appLockSectionState is BiometricSection) {
+            val isToggleLocked = appLockSectionState.isSystemLockToggleLocked
+            add {
+                SettingToggle(
+                    text = stringResource(R.string.app_lock_config_use_system_lock_when_biometric_fails),
+                    isChecked = appLockSectionState.biometricSystemLockPreference.value(),
+                    isEnabled = !isToggleLocked,
+                    belowContent = if (isToggleLocked) {
+                        {
+                            Text(
+                                text = stringResource(R.string.app_lock_config_system_lock_locked_explanation),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                    onClick = { onEvent(ProfileUiEvent.OnToggleBiometricSystemLock(it)) }
+                )
             }
         }
+        if (appLockSectionState is PinSection) {
+            add {
+                ColorSettingOption(
+                    text = stringResource(R.string.profile_option_change_pin_code),
+                    textColor = MaterialTheme.colorScheme.onSurface,
+                    iconBgColor = PastelIconColors.Security.container,
+                    icon = {
+                        Icon(
+                            painter = painterResource(CoreR.drawable.ic_proton_grid_3),
+                            contentDescription = "",
+                            tint = PastelIconColors.Security.content
+                        )
+                    },
+                    onClick = { onEvent(ProfileUiEvent.OnChangePinClick) }
+                )
+            }
+        }
+    }
+
+    Column(modifier = modifier) {
+        ExpressiveSectionTitle(text = stringResource(R.string.profile_security))
+        ExpressiveSettingGroup(items = items)
     }
 }
 
@@ -225,7 +181,6 @@ private fun getAppLockTimePreferenceText(appLockTimePreference: AppLockTimePrefe
     AppLockTimePreference.InOneHour -> stringResource(R.string.app_lock_one_hour)
     AppLockTimePreference.InFourHours -> stringResource(R.string.app_lock_four_hours)
 }
-
 
 internal class ThemeAndAppLockSectionPreviewProvider :
     ThemePairPreviewProvider<AppLockSectionState>(AppLockSectionStatePreviewProvider())

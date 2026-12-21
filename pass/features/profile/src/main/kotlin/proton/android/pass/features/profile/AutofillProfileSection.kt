@@ -28,6 +28,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import me.proton.core.presentation.R as CoreR
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.ThemePreviewProvider
 import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
 import proton.android.pass.composecomponents.impl.setting.PastelMenuIcon
@@ -48,7 +49,7 @@ fun AutofillProfileSection(
             leadingIcon = {
                 PastelMenuIcon(
                     iconRes = CoreR.drawable.ic_proton_bolt,
-                    tint = Color(0xFF4CAF87)
+                    colors = PastelIconColors.Autofill
                 )
             },
             onClick = { onClick(isChecked) }

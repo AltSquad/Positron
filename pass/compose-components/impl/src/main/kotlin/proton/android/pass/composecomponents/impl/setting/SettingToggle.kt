@@ -1,16 +1,20 @@
 package proton.android.pass.composecomponents.impl.setting
 
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import proton.android.pass.commonui.api.Spacing
 
@@ -24,9 +28,17 @@ fun SettingToggle(
     leadingIcon: (@Composable () -> Unit)? = null,
     onClick: (Boolean) -> Unit
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
     Column(
         modifier = modifier
-            .clickable(enabled = isEnabled) { onClick(!isChecked) }
+            .toggleable(
+                value = isChecked,
+                enabled = isEnabled,
+                role = Role.Switch,
+                interactionSource = interactionSource,
+                indication = ripple(),
+                onValueChange = onClick
+            )
             .fillMaxWidth()
             .padding(
                 horizontal = Spacing.medium,
@@ -53,7 +65,8 @@ fun SettingToggle(
             MoltenSwitch(
                 checked = isChecked,
                 enabled = isEnabled,
-                onCheckedChange = null
+                onCheckedChange = null,
+                interactionSource = interactionSource
             )
         }
 

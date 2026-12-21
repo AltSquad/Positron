@@ -31,6 +31,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePairPreviewProvider
 import proton.android.pass.composecomponents.impl.R
@@ -45,12 +46,12 @@ fun AliasIcon(
     size: Int = 40,
     shape: Shape = PassTheme.shapes.squircleMediumShape,
     backgroundColor: Color = when {
-        enabled && activeAlias -> PassTheme.colors.aliasInteractionNormMinor1
+        enabled && activeAlias -> PastelIconColors.Alias.container
         !activeAlias -> PassTheme.colors.backgroundNorm
         else -> PassTheme.colors.aliasInteractionNormMinor2
     },
     foregroundColor: Color = when {
-        enabled && activeAlias -> PassTheme.colors.aliasInteractionNormMajor2
+        enabled && activeAlias -> PastelIconColors.Alias.content
         enabled && !activeAlias -> PassTheme.colors.aliasInteractionNormMajor2
         !enabled && !activeAlias -> PassTheme.colors.aliasInteractionNormMinor1
         else -> PassTheme.colors.aliasInteractionNormMinor1
