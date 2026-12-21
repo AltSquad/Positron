@@ -39,10 +39,10 @@ object Gradients {
             Color(0xFFD2AAA8),
             Color(0xFFC9A2AB),
             Color(0xFFBB95B1),
-            Color(0xFF9A75A3),
-            Color(0xFF724C91),
-            Color(0xFF312255),
-            Color(0xFF1B1340)
+            Color(0xFF45181B),
+            Color(0xFF331113),
+            Color(0xFF23090A),
+            Color(0xFF160607)
         )
     )
     val VerticalApricot = Brush.verticalGradient(

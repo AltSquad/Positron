@@ -18,7 +18,9 @@
 
 package proton.android.pass.composecomponents.impl.topbar
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -48,7 +50,7 @@ fun PassExtendedTopBar(
     backButton: PassTopBarBackButtonType = PassTopBarBackButtonType.BackArrow
 ) {
     Column(
-        modifier = modifier,
+        modifier = modifier.background(MaterialTheme.colorScheme.surface),
         verticalArrangement = Arrangement.spacedBy(space = Spacing.medium)
     ) {
         onUpClick?.let { topBarOnUpClick ->

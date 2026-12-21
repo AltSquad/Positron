@@ -29,6 +29,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemedBooleanPreviewProvider
 import proton.android.pass.composecomponents.impl.container.BoxedIcon
@@ -40,14 +41,14 @@ fun CreditCardIcon(
     size: Int = 40,
     shape: Shape = PassTheme.shapes.squircleMediumShape,
     backgroundColor: Color = if (enabled) {
-        PassTheme.colors.cardInteractionNormMinor1
+        PastelIconColors.CreditCard.container
     } else {
         PassTheme.colors.cardInteractionNormMinor2
     },
     foregroundColor: Color = if (enabled) {
-        PassTheme.colors.cardInteractionNormMajor2
+        PastelIconColors.CreditCard.content
     } else {
-        PassTheme.colors.cardInteractionNormMinor1
+        PastelIconColors.CreditCard.container
     }
 ) {
     BoxedIcon(

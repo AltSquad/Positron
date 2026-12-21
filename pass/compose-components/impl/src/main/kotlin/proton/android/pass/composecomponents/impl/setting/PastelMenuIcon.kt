@@ -13,14 +13,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import proton.android.pass.commonui.api.LocalAppearanceConfig
+import proton.android.pass.commonui.api.PastelIconPair
 
 @Composable
 fun PastelMenuIcon(
     @DrawableRes iconRes: Int,
-    tint: Color,
+    colors: PastelIconPair,
     modifier: Modifier = Modifier,
     contentDescription: String? = null
 ) {
@@ -31,13 +33,13 @@ fun PastelMenuIcon(
                 .padding(end = 14.dp)
                 .size(38.dp)
                 .clip(CircleShape)
-                .background(tint.copy(alpha = 0.16f)),
+                .background(colors.container),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 painter = painterResource(iconRes),
                 contentDescription = contentDescription,
-                tint = tint,
+                tint = colors.content,
                 modifier = Modifier.size(20.dp)
             )
         }
@@ -54,4 +56,21 @@ fun PastelMenuIcon(
             )
         }
     }
+}
+
+@Composable
+fun PastelMenuIcon(
+    @DrawableRes iconRes: Int,
+    tint: Color,
+    modifier: Modifier = Modifier,
+    contentDescription: String? = null
+) {
+    val container = tint.copy(alpha = 0.22f).compositeOver(Color(0xFFFFFFFF))
+    val content = tint.copy(alpha = 0.85f).compositeOver(Color(0xFF1A1C1E))
+    PastelMenuIcon(
+        iconRes = iconRes,
+        colors = PastelIconPair(container = container, content = content),
+        modifier = modifier,
+        contentDescription = contentDescription
+    )
 }

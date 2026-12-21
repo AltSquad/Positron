@@ -50,6 +50,7 @@ import me.proton.core.presentation.R as CoreR
 import proton.android.pass.autofill.api.AutofillStatus
 import proton.android.pass.autofill.api.AutofillSupportedStatus
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
 import proton.android.pass.composecomponents.impl.setting.PastelMenuIcon
@@ -174,7 +175,7 @@ internal fun ProfileContent(
                             leadingIcon = {
                                 PastelMenuIcon(
                                     iconRes = CoreR.drawable.ic_proton_magic_proton_wand,
-                                    tint = colorScheme.primary
+                                    colors = PastelIconColors.Appearance
                                 )
                             },
                             onClick = { showAppearanceSheet = true }

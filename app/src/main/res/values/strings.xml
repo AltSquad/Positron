@@ -14,4 +14,7 @@
     <string name="no_session_found">No session found</string>
     <string name="auth_with_extra_password_failed">Auth with extra password failed</string>
     <string name="auth_only_1_proton_account_failed">Only 1 free Positron account is allowed.</string>
+    <string name="auth_account_details">Enter your account details.</string>
+    <string name="welcome_subtitle_pass_alt">Your passwords and passkeys, protected on your device.</string>
+    <string name="welcome_subtitle_pass">Your passwords and passkeys, protected on your device.</string>
 </resources>

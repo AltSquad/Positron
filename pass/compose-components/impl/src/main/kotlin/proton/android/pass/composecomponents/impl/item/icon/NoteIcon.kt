@@ -29,6 +29,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemedBooleanPreviewProvider
 import proton.android.pass.composecomponents.impl.container.BoxedIcon
@@ -40,14 +41,14 @@ fun NoteIcon(
     size: Int = 40,
     shape: Shape = PassTheme.shapes.squircleMediumShape,
     backgroundColor: Color = if (enabled) {
-        PassTheme.colors.noteInteractionNormMinor1
+        PastelIconColors.Note.container
     } else {
         PassTheme.colors.noteInteractionNormMinor2
     },
     foregroundColor: Color = if (enabled) {
-        PassTheme.colors.noteInteractionNormMajor2
+        PastelIconColors.Note.content
     } else {
-        PassTheme.colors.noteInteractionNormMinor1
+        PastelIconColors.Note.container
     }
 ) {
     BoxedIcon(

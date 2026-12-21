@@ -26,6 +26,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.ThemePreviewProvider
 import proton.android.pass.composecomponents.impl.container.BoxedIcon
 
@@ -33,13 +34,13 @@ import proton.android.pass.composecomponents.impl.container.BoxedIcon
 fun PasswordIcon(modifier: Modifier = Modifier, size: Int = 40) {
     BoxedIcon(
         modifier = modifier,
-        backgroundColor = PassTheme.colors.passwordInteractionNormMinor1,
+        backgroundColor = PastelIconColors.Password.container,
         size = size
     ) {
         Icon(
             painter = painterResource(me.proton.core.presentation.R.drawable.ic_proton_key),
             contentDescription = null,
-            tint = PassTheme.colors.passwordInteractionNormMajor2
+            tint = PastelIconColors.Password.content
         )
     }
 }

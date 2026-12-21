@@ -33,7 +33,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import me.proton.core.compose.theme.ProtonTheme
-import proton.android.pass.commonui.api.PassPalette
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePairPreviewProvider
@@ -101,8 +101,8 @@ internal fun HomeEmptyList(
                 HomeEmptyButton(
                     modifier = Modifier.fillMaxWidth(),
                     text = stringResource(R.string.home_empty_vault_create_login),
-                    backgroundColor = PassTheme.colors.loginInteractionNormMinor1,
-                    textColor = PassTheme.colors.loginInteractionNormMajor2,
+                    backgroundColor = PastelIconColors.Login.container,
+                    textColor = PastelIconColors.Login.content,
                     icon = CoreR.drawable.ic_proton_user,
                     onClick = onCreateLoginClick
                 )
@@ -112,8 +112,8 @@ internal fun HomeEmptyList(
                 HomeEmptyButton(
                     modifier = Modifier.fillMaxWidth(),
                     text = stringResource(R.string.home_empty_vault_create_alias),
-                    backgroundColor = PassTheme.colors.aliasInteractionNormMinor1,
-                    textColor = PassTheme.colors.aliasInteractionNormMajor2,
+                    backgroundColor = PastelIconColors.Alias.container,
+                    textColor = PastelIconColors.Alias.content,
                     icon = CoreR.drawable.ic_proton_alias,
                     onClick = onCreateAliasClick
                 )
@@ -123,8 +123,8 @@ internal fun HomeEmptyList(
                 HomeEmptyButton(
                     modifier = Modifier.fillMaxWidth(),
                     text = stringResource(R.string.home_empty_vault_create_note),
-                    backgroundColor = PassTheme.colors.noteInteractionNormMinor1,
-                    textColor = PassTheme.colors.noteInteractionNormMajor2,
+                    backgroundColor = PastelIconColors.Note.container,
+                    textColor = PastelIconColors.Note.content,
                     icon = CoreR.drawable.ic_proton_notepad_checklist,
                     onClick = onCreateNoteClick
                 )
@@ -134,8 +134,8 @@ internal fun HomeEmptyList(
                 HomeEmptyButton(
                     modifier = Modifier.fillMaxWidth(),
                     text = stringResource(R.string.home_empty_vault_create_credit_card),
-                    backgroundColor = PassTheme.colors.cardInteractionNormMinor1,
-                    textColor = PassTheme.colors.cardInteractionNormMajor2,
+                    backgroundColor = PastelIconColors.CreditCard.container,
+                    textColor = PastelIconColors.CreditCard.content,
                     icon = CoreR.drawable.ic_proton_credit_card,
                     onClick = onCreateCreditCardClick
                 )
@@ -145,8 +145,8 @@ internal fun HomeEmptyList(
                 HomeEmptyButton(
                     modifier = Modifier.fillMaxWidth(),
                     text = stringResource(R.string.home_empty_vault_create_identity),
-                    backgroundColor = PassTheme.colors.interactionNormMinor1,
-                    textColor = PassTheme.colors.interactionNormMajor2,
+                    backgroundColor = PastelIconColors.Identity.container,
+                    textColor = PastelIconColors.Identity.content,
                     icon = CoreR.drawable.ic_proton_card_identity,
                     onClick = onCreateIdentityClick
                 )
@@ -155,8 +155,8 @@ internal fun HomeEmptyList(
                 HomeEmptyButton(
                     modifier = Modifier.fillMaxWidth(),
                     text = stringResource(R.string.home_empty_vault_create_custom_item),
-                    backgroundColor = PassPalette.SlateGray,
-                    textColor = ProtonTheme.colors.textNorm,
+                    backgroundColor = PastelIconColors.CustomItem.container,
+                    textColor = PastelIconColors.CustomItem.content,
                     icon = CoreR.drawable.ic_proton_wrench,
                     onClick = onCreateCustomItemClick
                 )

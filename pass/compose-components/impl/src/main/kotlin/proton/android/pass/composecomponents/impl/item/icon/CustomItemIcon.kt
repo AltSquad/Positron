@@ -32,6 +32,7 @@ import me.proton.core.compose.theme.ProtonTheme
 import me.proton.core.presentation.R
 import proton.android.pass.commonui.api.PassPalette
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemedBooleanPreviewProvider
 import proton.android.pass.composecomponents.impl.container.BoxedIcon
@@ -43,12 +44,12 @@ fun CustomItemIcon(
     size: Int = 40,
     shape: Shape = PassTheme.shapes.squircleMediumShape,
     backgroundColor: Color = if (enabled) {
-        PassPalette.SlateGray
+        PastelIconColors.CustomItem.container
     } else {
         PassPalette.MistGray
     },
     foregroundColor: Color = if (enabled) {
-        ProtonTheme.colors.textNorm
+        PastelIconColors.CustomItem.content
     } else {
         ProtonTheme.colors.textDisabled
     }

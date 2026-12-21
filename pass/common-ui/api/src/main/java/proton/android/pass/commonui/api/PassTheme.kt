@@ -142,6 +142,7 @@ private fun PassColors.applyMaterial3Expressive(scheme: ColorScheme, isDark: Boo
     bottomBarBackground = scheme.surfaceContainerHigh,
     bottomSheetBackground = scheme.surfaceContainerLow,
     itemDetailBackground = scheme.surface,
+    vaultColor1 = scheme.primary,
 
     backgroundBrush = Brush.verticalGradient(
         colors = listOf(scheme.surface, scheme.surface)
@@ -198,6 +199,16 @@ fun PassTheme(
                 isDark = isDark,
                 colors = protonColors.copy(
                     brandNorm = colorScheme.primary,
+                    brandLighten20 = colorScheme.primary,
+                    brandLighten40 = colorScheme.primaryContainer,
+                    brandDarken20 = colorScheme.primary,
+                    brandDarken40 = colorScheme.primaryContainer,
+                    textAccent = colorScheme.primary,
+                    iconAccent = colorScheme.primary,
+                    interactionStrong = colorScheme.primary,
+                    interactionStrongPressed = colorScheme.primary,
+                    interactionWeakNorm = colorScheme.surfaceContainerHigh,
+                    interactionWeakPressed = colorScheme.surfaceContainerHighest,
                     backgroundNorm = colorScheme.surface,
                     backgroundSecondary = colorScheme.surfaceContainerLow,
                     interactionNorm = colorScheme.primary,

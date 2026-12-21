@@ -29,6 +29,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemedBooleanPreviewProvider
 import proton.android.pass.composecomponents.impl.container.BoxedIcon
@@ -41,14 +42,14 @@ fun IdentityIcon(
     size: Int = 40,
     shape: Shape = PassTheme.shapes.squircleMediumShape,
     backgroundColor: Color = if (enabled) {
-        PassTheme.colors.interactionNormMinor1
+        PastelIconColors.Identity.container
     } else {
         PassTheme.colors.interactionNormMinor2
     },
     foregroundColor: Color = if (enabled) {
-        PassTheme.colors.interactionNormMajor2
+        PastelIconColors.Identity.content
     } else {
-        PassTheme.colors.interactionNormMinor1
+        PastelIconColors.Identity.container
     }
 ) {
     BoxedIcon(

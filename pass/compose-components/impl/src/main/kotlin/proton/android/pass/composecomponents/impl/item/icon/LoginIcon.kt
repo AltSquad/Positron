@@ -47,6 +47,7 @@ import coil.compose.SubcomposeAsyncImage
 import coil.compose.SubcomposeAsyncImageContent
 import coil.request.ImageRequest
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemedBooleanPreviewProvider
 import proton.android.pass.composecomponents.impl.container.BoxedIcon
@@ -60,14 +61,14 @@ fun LoginIcon(
     enabled: Boolean = true,
     shape: Shape = PassTheme.shapes.squircleMediumShape,
     backgroundColor: Color = if (enabled) {
-        PassTheme.colors.loginInteractionNormMinor1
+        PastelIconColors.Login.container
     } else {
         PassTheme.colors.loginInteractionNormMinor2
     },
     foregroundColor: Color = if (enabled) {
-        PassTheme.colors.loginInteractionNormMajor2
+        PastelIconColors.Login.content
     } else {
-        PassTheme.colors.loginInteractionNormMinor1
+        PastelIconColors.Login.container
     }
 ) {
     BoxedIcon(
@@ -95,12 +96,12 @@ fun LoginIcon(
     canLoadExternalImages: Boolean,
     enabled: Boolean = true,
     backgroundColor: Color = if (enabled) {
-        PassTheme.colors.loginInteractionNormMinor1
+        PastelIconColors.Login.container
     } else {
         PassTheme.colors.loginInteractionNormMinor2
     },
     foregroundColor: Color = if (enabled) {
-        PassTheme.colors.loginInteractionNormMajor2
+        PastelIconColors.Login.content
     } else {
         PassTheme.colors.textHint
     }
