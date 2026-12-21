@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Alapértelmezett domain az e-mail álnevekhez</string>
   <string name="simple_login_sync_management_domain_option_blank">Nincs kijelölve</string>
   <string name="simple_login_sync_management_mailboxes_label">Postafiókok</string>
-  <string name="simple_login_sync_management_mailboxes_description">A postafiók ahová az álnévre küldött e-mailek továbbításra kerülnek. Ez a szokásos postafiókja, pl. Gmail, Outlook, Proton Mail stb.</string>
+  <string name="simple_login_sync_management_mailboxes_description">A postafiók ahová az álnévre küldött e-mailek továbbításra kerülnek. Ez a szokásos postafiókja, pl. Gmail, Outlook stb.</string>
   <string name="simple_login_sync_management_mailbox_default">Alapértelmezett</string>
   <string name="simple_login_sync_management_mailbox_unverified">Ellenőrizetlen postafiók</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Nem ellenőrzött postafiók változás</string>

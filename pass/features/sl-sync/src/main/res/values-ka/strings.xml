@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">ნაგულისხმევი დომენი ფსევდონიმებისთვის</string>
   <string name="simple_login_sync_management_domain_option_blank">მონიშნული არაა</string>
   <string name="simple_login_sync_management_mailboxes_label">საფოსტო ყუთები</string>
-  <string name="simple_login_sync_management_mailboxes_description">საფოსტო ყუთი ადგილია, სადაც ფსევდონიმზე მიღებული ელფოსტებსი გადაგზავნა ხდება. ის ჩვეულებრივი საფოსტო ყუთია, როგორიცაა Gmail, Outlook, Proton Mail და ა.შ.</string>
+  <string name="simple_login_sync_management_mailboxes_description">საფოსტო ყუთი ადგილია, სადაც ფსევდონიმზე მიღებული ელფოსტებსი გადაგზავნა ხდება. ის ჩვეულებრივი საფოსტო ყუთია, როგორიცაა Gmail, Outlook და ა.შ.</string>
   <string name="simple_login_sync_management_mailbox_default">ნაგულისხმევი</string>
   <string name="simple_login_sync_management_mailbox_unverified">შეუმოწმებელი საფოსტო ყუთი</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">შეუმოწმებელი საფოსტო ყუთის ცვლილება</string>

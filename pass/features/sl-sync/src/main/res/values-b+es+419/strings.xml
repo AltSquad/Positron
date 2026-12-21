@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Dominio por defecto para los alias</string>
   <string name="simple_login_sync_management_domain_option_blank">Sin seleccionar</string>
   <string name="simple_login_sync_management_mailboxes_label">Buzones de correo</string>
-  <string name="simple_login_sync_management_mailboxes_description">El buzón es el lugar al que se reenvían los correos electrónicos enviados a un alias. Es el buzón habitual, por ejemplo, Gmail, Outlook, Proton Mail, etc.</string>
+  <string name="simple_login_sync_management_mailboxes_description">El buzón es el lugar al que se reenvían los correos electrónicos enviados a un alias. Es el buzón habitual, por ejemplo, Gmail, Outlook, etc.</string>
   <string name="simple_login_sync_management_mailbox_default">Por defecto</string>
   <string name="simple_login_sync_management_mailbox_unverified">El buzón no está verificado.</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">No se verificó el cambio del buzón.</string>

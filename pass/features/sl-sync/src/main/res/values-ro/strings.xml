@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Domeniu implicit pentru aliasuri</string>
   <string name="simple_login_sync_management_domain_option_blank">Neselectat</string>
   <string name="simple_login_sync_management_mailboxes_label">Conturi de e-mail</string>
-  <string name="simple_login_sync_management_mailboxes_description">Contul de e-mail este locul unde sunt redirecționate mesajele trimise către un alias. Este contul de e-mail obișnuit, de ex. Gmail, Outlook, Proton Mail etc.</string>
+  <string name="simple_login_sync_management_mailboxes_description">Contul de e-mail este locul unde sunt redirecționate mesajele trimise către un alias. Este contul de e-mail obișnuit, de ex. Gmail, Outlook etc.</string>
   <string name="simple_login_sync_management_mailbox_default">Implicit</string>
   <string name="simple_login_sync_management_mailbox_unverified">Cont de e-mail neverificat</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Modificarea contului de e-mail nu a fost verificată.</string>

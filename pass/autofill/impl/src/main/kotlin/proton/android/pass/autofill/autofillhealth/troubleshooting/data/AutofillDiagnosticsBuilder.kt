@@ -31,7 +31,7 @@ data class AutofillDiagnosticsInput(
 object AutofillDiagnosticsBuilder {
 
     fun build(input: AutofillDiagnosticsInput): String = buildString {
-        appendLine("Proton Pass — autofill diagnostics")
+        appendLine("Positron — autofill diagnostics")
         appendLine("Default autofill service: ${input.isDefaultAutofillService.yesNo()}")
         appendLine("Android SDK: ${input.androidSdkInt}")
         appendLine("Device: ${input.deviceModel}")

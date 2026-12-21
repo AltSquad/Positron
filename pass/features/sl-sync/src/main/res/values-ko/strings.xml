@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">별칭의 기본 도메인</string>
   <string name="simple_login_sync_management_domain_option_blank">선택되지 않음</string>
   <string name="simple_login_sync_management_mailboxes_label">메일함</string>
-  <string name="simple_login_sync_management_mailboxes_description">메일함은 별칭으로 전송된 이메일이 전달되는 공간입니다. Gmail, Outlook, Proton Mail 등과 같은 일반적인 메일함입니다.</string>
+  <string name="simple_login_sync_management_mailboxes_description">메일함은 별칭으로 전송된 이메일이 전달되는 공간입니다. Gmail, Outlook 등과 같은 일반적인 메일함입니다.</string>
   <string name="simple_login_sync_management_mailbox_default">기본</string>
   <string name="simple_login_sync_management_mailbox_unverified">확인되지 않은 메일함</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">확인되지 않은 메일함 변경</string>

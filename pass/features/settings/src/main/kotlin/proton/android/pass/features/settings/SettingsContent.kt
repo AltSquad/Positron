@@ -1,19 +1,19 @@
 /*
  * Copyright (c) 2023-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.features.settings
@@ -26,11 +26,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Scaffold
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.composecomponents.impl.topbar.BackArrowTopAppBar
 import proton.android.pass.preferences.value
@@ -41,8 +41,10 @@ internal fun SettingsContent(
     state: SettingsUiState,
     onEvent: (SettingsContentEvent) -> Unit
 ) {
+    val surfaceColor = MaterialTheme.colorScheme.surface
     Scaffold(
         modifier = modifier.systemBarsPadding(),
+        containerColor = surfaceColor,
         topBar = {
             BackArrowTopAppBar(
                 title = stringResource(R.string.title_settings),
@@ -53,7 +55,7 @@ internal fun SettingsContent(
         Column(
             modifier = Modifier
                 .fillMaxHeight()
-                .background(PassTheme.colors.backgroundStrong)
+                .background(surfaceColor)
                 .verticalScroll(rememberScrollState())
                 .padding(contentPadding)
                 .padding(all = Spacing.medium),

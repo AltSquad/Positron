@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Domain bawaan untuk alias</string>
   <string name="simple_login_sync_management_domain_option_blank">Tidak dipilih</string>
   <string name="simple_login_sync_management_mailboxes_label">Kotak surat</string>
-  <string name="simple_login_sync_management_mailboxes_description">Kotak surat adalah tempat di mana email yang dikirim ke alias akan diteruskan. Kotak surat ini adalah kotak surat yang biasa Anda gunakan, mis. Gmail, Outlook, Proton Mail, dll.</string>
+  <string name="simple_login_sync_management_mailboxes_description">Kotak surat adalah tempat di mana email yang dikirim ke alias akan diteruskan. Kotak surat ini adalah kotak surat yang biasa Anda gunakan, mis. Gmail, Outlook, dll.</string>
   <string name="simple_login_sync_management_mailbox_default">Bawaan</string>
   <string name="simple_login_sync_management_mailbox_unverified">Kotak masuk tidak terverifikasi</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Perubahan kotak surat yang tidak terverifikasi</string>

@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Dominio predefinito per gli alias</string>
   <string name="simple_login_sync_management_domain_option_blank">Non selezionato</string>
   <string name="simple_login_sync_management_mailboxes_label">Caselle email</string>
-  <string name="simple_login_sync_management_mailboxes_description">La casella di email è il luogo a cui vengono inoltrate le email inviate a un alias. È la tua solita casella di posta, ad es. Gmail, Outlook, Proton Mail, ecc.</string>
+  <string name="simple_login_sync_management_mailboxes_description">La casella di email è il luogo a cui vengono inoltrate le email inviate a un alias. È la tua solita casella di posta, ad es. Gmail, Outlook, ecc.</string>
   <string name="simple_login_sync_management_mailbox_default">Predefinito</string>
   <string name="simple_login_sync_management_mailbox_unverified">Casella email non verificata</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Modifica della casella di posta non verificata</string>

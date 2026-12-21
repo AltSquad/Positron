@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Domínio predefinido para os aliases</string>
   <string name="simple_login_sync_management_domain_option_blank">Não selecionado</string>
   <string name="simple_login_sync_management_mailboxes_label">Caixas de correio</string>
-  <string name="simple_login_sync_management_mailboxes_description">A caixa de correio é para onde os e-mails enviados para um alias são encaminhados. É a sua caixa de correio habitual, por exemplo: Gmail, Outlook, Proton Mail, etc.</string>
+  <string name="simple_login_sync_management_mailboxes_description">A caixa de correio é para onde os e-mails enviados para um alias são encaminhados. É a sua caixa de correio habitual, por exemplo: Gmail, Outlook, etc.</string>
   <string name="simple_login_sync_management_mailbox_default">Predefinição</string>
   <string name="simple_login_sync_management_mailbox_unverified">A caixa de correio não é verificada.</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">A alteração da caixa de correio não foi verificada.</string>

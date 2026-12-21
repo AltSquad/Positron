@@ -58,7 +58,7 @@ internal fun AutofillStatusRowPreview() {
             AutofillStatusRow(
                 iconRes = CoreR.drawable.ic_proton_checkmark_circle,
                 tint = PassTheme.colors.signalSuccess,
-                title = "Proton Pass is your autofill service"
+                title = "Positron is your autofill service"
             )
         }
     }

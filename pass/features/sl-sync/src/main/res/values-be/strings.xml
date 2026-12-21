@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Прадвызначаны дамен для псеўданімаў</string>
   <string name="simple_login_sync_management_domain_option_blank">Не выбрана</string>
   <string name="simple_login_sync_management_mailboxes_label">Паштовыя скрыні</string>
-  <string name="simple_login_sync_management_mailboxes_description">Паштовая скрыня - гэта месца, куды перасылаюцца электронныя лісты, якія адпраўлены на псеўданім. Гэта ваша звычайная паштовая скрыня такая, як напрыклад Gmail, Outlook, Proton Mail і г.д.</string>
+  <string name="simple_login_sync_management_mailboxes_description">Паштовая скрыня - гэта месца, куды перасылаюцца электронныя лісты, якія адпраўлены на псеўданім. Гэта ваша звычайная паштовая скрыня такая, як напрыклад Gmail, Outlook і г.д.</string>
   <string name="simple_login_sync_management_mailbox_default">Прадвызначана</string>
   <string name="simple_login_sync_management_mailbox_unverified">Неправераная паштовая скрыня</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Змена неправеранай паштовай скрыні</string>

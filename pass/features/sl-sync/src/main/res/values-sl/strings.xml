@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Privzeta domena za vzdevke</string>
   <string name="simple_login_sync_management_domain_option_blank">Ni izbrano</string>
   <string name="simple_login_sync_management_mailboxes_label">Poštni predali</string>
-  <string name="simple_login_sync_management_mailboxes_description">Poštni predal je, kamor se posreduje e-pošta, poslana na vzdevek. To je vaš običajni poštni predal, npr. Gmail, Outlook, Proton Mail itd.</string>
+  <string name="simple_login_sync_management_mailboxes_description">Poštni predal je, kamor se posreduje e-pošta, poslana na vzdevek. To je vaš običajni poštni predal, npr. Gmail, Outlook itd.</string>
   <string name="simple_login_sync_management_mailbox_default">Privzeto</string>
   <string name="simple_login_sync_management_mailbox_unverified">Nepreverjen poštni predal</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Sprememba nepreverjenega poštnega predala</string>

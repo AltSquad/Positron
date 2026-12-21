@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">别名的默认域</string>
   <string name="simple_login_sync_management_domain_option_blank">未选中</string>
   <string name="simple_login_sync_management_mailboxes_label">邮箱</string>
-  <string name="simple_login_sync_management_mailboxes_description">邮箱是转发发送给别名电子邮件的地方。这是您常用的邮箱，如 Gmail、Outlook、Proton Mail 等。</string>
+  <string name="simple_login_sync_management_mailboxes_description">邮箱是转发发送给别名电子邮件的地方。这是您常用的邮箱，如 Gmail、Outlook、等。</string>
   <string name="simple_login_sync_management_mailbox_default">默认</string>
   <string name="simple_login_sync_management_mailbox_unverified">未经验证的邮箱</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">未经验证的邮箱变更</string>

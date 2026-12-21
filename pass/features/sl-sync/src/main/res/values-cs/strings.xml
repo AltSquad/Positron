@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Výchozí doména pro aliasy</string>
   <string name="simple_login_sync_management_domain_option_blank">Nevybráno</string>
   <string name="simple_login_sync_management_mailboxes_label">E-mailové schránky</string>
-  <string name="simple_login_sync_management_mailboxes_description">Do e-mailové schránky se přeposílají e-maily odeslané na alias. Je to vaše obvyklá e-mailová schránka, např. Gmail, Outlook, Proton Mail atd.</string>
+  <string name="simple_login_sync_management_mailboxes_description">Do e-mailové schránky se přeposílají e-maily odeslané na alias. Je to vaše obvyklá e-mailová schránka, např. Gmail, Outlook atd.</string>
   <string name="simple_login_sync_management_mailbox_default">Výchozí</string>
   <string name="simple_login_sync_management_mailbox_unverified">Neověřená e-mailová schránka</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Neověřená změna e-mailové schránky</string>

@@ -21,5 +21,5 @@ package proton.android.pass.log.api
 object ShareLogsConstants {
     const val CHOOSER_TITLE: String = "Share log"
     const val EMAIL: String = "pass@protonme.zendesk.com"
-    const val SUBJECT: String = "Proton Pass: Share Logs"
+    const val SUBJECT: String = "Positron: Share Logs"
 }

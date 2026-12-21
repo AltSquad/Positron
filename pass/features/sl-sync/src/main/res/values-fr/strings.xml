@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Domaine par défaut pour les alias</string>
   <string name="simple_login_sync_management_domain_option_blank">Non sélectionné</string>
   <string name="simple_login_sync_management_mailboxes_label">Messageries</string>
-  <string name="simple_login_sync_management_mailboxes_description">La boîte de réception est l\'endroit où les e-mails envoyés à un alias sont redirigés. C\'est votre messagerie habituelle, par exemple Gmail, Outlook, Proton Mail, etc.</string>
+  <string name="simple_login_sync_management_mailboxes_description">La boîte de réception est l\'endroit où les e-mails envoyés à un alias sont redirigés. C\'est votre messagerie habituelle, par exemple Gmail, Outlook, etc.</string>
   <string name="simple_login_sync_management_mailbox_default">Par défaut</string>
   <string name="simple_login_sync_management_mailbox_unverified">La messagerie n\'est pas vérifiée.</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Modification de la messagerie non vérifiée</string>

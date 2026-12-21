@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Predvolená doména pre aliasy</string>
   <string name="simple_login_sync_management_domain_option_blank">Nevybraté</string>
   <string name="simple_login_sync_management_mailboxes_label">Poštové schránky</string>
-  <string name="simple_login_sync_management_mailboxes_description">Do poštovej schránky sa preposielajú emaily odoslané na alias. Je to vaša bežná poštová schránka, napr. Gmail, Outlook, Proton Mail atď.</string>
+  <string name="simple_login_sync_management_mailboxes_description">Do poštovej schránky sa preposielajú emaily odoslané na alias. Je to vaša bežná poštová schránka, napr. Gmail, Outlook atď.</string>
   <string name="simple_login_sync_management_mailbox_default">Predvolené</string>
   <string name="simple_login_sync_management_mailbox_unverified">Neoverená poštová schránka</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Neoverená zmena poštovej schránky</string>

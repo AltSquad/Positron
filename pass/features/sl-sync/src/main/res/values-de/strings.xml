@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Standard-Domain für Aliasse</string>
   <string name="simple_login_sync_management_domain_option_blank">Nicht ausgewählt</string>
   <string name="simple_login_sync_management_mailboxes_label">Postfächer</string>
-  <string name="simple_login_sync_management_mailboxes_description">Das Postfach ist der Ort, an den die an einen Alias gesendeten E-Mails weitergeleitet werden. Es ist dein übliches Postfach, z.B. Gmail, Outlook, Proton Mail, etc.</string>
+  <string name="simple_login_sync_management_mailboxes_description">Das Postfach ist der Ort, an den die an einen Alias gesendeten E-Mails weitergeleitet werden. Es ist dein übliches Postfach, z.B. Gmail, Outlook, etc.</string>
   <string name="simple_login_sync_management_mailbox_default">Standard</string>
   <string name="simple_login_sync_management_mailbox_unverified">Nicht verifiziertes Postfach</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Ungeprüfte Änderung des Postfachs</string>

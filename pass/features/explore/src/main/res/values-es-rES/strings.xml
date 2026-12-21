@@ -15,15 +15,15 @@
   <string name="codes_snackbar_code_copied">Código copiado al portapapeles</string>
   <string name="explore_tool_aliases_title">Protege tus correos con alias</string>
   <string name="explore_tool_aliases_subtitle">Protege las direcciones, reduce el spam y bloquea los intentos de phishing.</string>
-  <string name="explore_product_vpn_title">Proton VPN</string>
+  <string name="explore_product_vpn_title">VPN</string>
   <string name="explore_product_vpn_subtitle">Navega sin que te rastreen y accede a contenido bloqueado.</string>
-  <string name="explore_product_mail_title">Proton Mail</string>
+  <string name="explore_product_mail_title">Mail</string>
   <string name="explore_product_mail_subtitle">Protege tu bandeja de entrada del spam, el rastreo y los anuncios personalizados.</string>
-  <string name="explore_product_drive_title">Proton Drive</string>
+  <string name="explore_product_drive_title">Drive</string>
   <string name="explore_product_drive_subtitle">Dale a tus fotos y archivos más preciados el hogar seguro que se merecen.</string>
   <string name="explore_product_lumo_title">Lumo AI</string>
   <string name="explore_product_lumo_subtitle">Pregunta e idea con un asistente de IA que prioriza la privacidad.</string>
-  <string name="explore_product_meet_title">Proton Meet</string>
+  <string name="explore_product_meet_title">Meet</string>
   <string name="explore_product_meet_subtitle">Habla en privado con videoconferencias confidenciales.</string>
   <string name="explore_business_banner_title">Proton para empresas</string>
 </resources>

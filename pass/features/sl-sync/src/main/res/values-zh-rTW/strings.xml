@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">別名的預設網域</string>
   <string name="simple_login_sync_management_domain_option_blank">未選定</string>
   <string name="simple_login_sync_management_mailboxes_label">電郵信箱</string>
-  <string name="simple_login_sync_management_mailboxes_description">電郵信箱是將傳送至別名的電子郵件轉寄的目的地。這是您慣用的電郵信箱，例如 Gmail、Outlook、Proton Mail 等。</string>
+  <string name="simple_login_sync_management_mailboxes_description">電郵信箱是將傳送至別名的電子郵件轉寄的目的地。這是您慣用的電郵信箱，例如 Gmail、Outlook、等。</string>
   <string name="simple_login_sync_management_mailbox_default">預設值</string>
   <string name="simple_login_sync_management_mailbox_unverified">未驗證的電郵信箱</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">未驗證的電郵信箱變更</string>
