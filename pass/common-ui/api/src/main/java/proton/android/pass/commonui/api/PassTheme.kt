@@ -205,7 +205,7 @@ fun PassTheme(
                     brandDarken40 = colorScheme.primaryContainer,
                     textAccent = colorScheme.primary,
                     iconAccent = colorScheme.primary,
-                    interactionStrong = colorScheme.primary,
+                    interactionStrongNorm = colorScheme.primary,
                     interactionStrongPressed = colorScheme.primary,
                     interactionWeakNorm = colorScheme.surfaceContainerHigh,
                     interactionWeakPressed = colorScheme.surfaceContainerHighest,
