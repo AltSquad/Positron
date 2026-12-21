@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Domyślna domena dla aliasów</string>
   <string name="simple_login_sync_management_domain_option_blank">Nie wybrano</string>
   <string name="simple_login_sync_management_mailboxes_label">Skrzynki pocztowe</string>
-  <string name="simple_login_sync_management_mailboxes_description">Skrzynka pocztowa to miejsce, do którego przekierowane są wiadomości wysłane do aliasu. Jest to zwykła skrzynka pocztowa, np. Gmail, Outlook, Proton Mail itp.</string>
+  <string name="simple_login_sync_management_mailboxes_description">Skrzynka pocztowa to miejsce, do którego przekierowane są wiadomości wysłane do aliasu. Jest to zwykła skrzynka pocztowa, np. Gmail, Outlook itp.</string>
   <string name="simple_login_sync_management_mailbox_default">Domyślna</string>
   <string name="simple_login_sync_management_mailbox_unverified">Niezweryfikowana skrzynka pocztowa</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Niezweryfikowana zmiana skrzynki pocztowej</string>

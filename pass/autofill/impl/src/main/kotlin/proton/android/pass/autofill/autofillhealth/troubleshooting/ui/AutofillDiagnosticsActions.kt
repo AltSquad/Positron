@@ -49,7 +49,7 @@ object AutofillDiagnosticsActions {
     private fun buildReport(context: Context, state: AutofillDiagnosticsState): String {
         val dateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
         return buildString {
-            appendLine("Proton Pass autofill diagnostics")
+            appendLine("Positron autofill diagnostics")
             appendLine("Default autofill service: ${isDefault(state.serviceStatus)}")
             appendLine("Android SDK: ${Build.VERSION.SDK_INT}")
             appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL}")

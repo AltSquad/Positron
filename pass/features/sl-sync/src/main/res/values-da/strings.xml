@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Standarddomæne for aliasser</string>
   <string name="simple_login_sync_management_domain_option_blank">Ikke valgt</string>
   <string name="simple_login_sync_management_mailboxes_label">Postkasser</string>
-  <string name="simple_login_sync_management_mailboxes_description">Postkasse er der, hvor e-mails sendt til et alias videresendes til. Det er din sædvanlige postkasse, f.eks. Gmail, Outlook, Proton Mail etc.</string>
+  <string name="simple_login_sync_management_mailboxes_description">Postkasse er der, hvor e-mails sendt til et alias videresendes til. Det er din sædvanlige postkasse, f.eks. Gmail, Outlook etc.</string>
   <string name="simple_login_sync_management_mailbox_default">Standard</string>
   <string name="simple_login_sync_management_mailbox_unverified">Ubekræftet postkasse</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Ubekræftet ændring af postkasse</string>

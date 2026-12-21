@@ -12,9 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultWeak
-import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 
 @Composable
@@ -33,7 +30,7 @@ fun SettingToggle(
             .fillMaxWidth()
             .padding(
                 horizontal = Spacing.medium,
-                vertical = 18.dp
+                vertical = 14.dp
             ),
         verticalArrangement = Arrangement.spacedBy(Spacing.mediumSmall)
     ) {
@@ -49,7 +46,7 @@ fun SettingToggle(
                     .weight(1f)
                     .padding(end = Spacing.small),
                 text = text,
-                style = ProtonTheme.typography.defaultWeak,
+                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurface
             )
 

@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Домен по умолчанию для псевдонимов</string>
   <string name="simple_login_sync_management_domain_option_blank">Не выбрано</string>
   <string name="simple_login_sync_management_mailboxes_label">Почтовые ящики</string>
-  <string name="simple_login_sync_management_mailboxes_description">Почтовый ящик - это место, куда пересылаются письма, отправленные на псевдоним. Это ваш обычный почтовый ящик, например Gmail, Outlook, Proton Mail и т. д.</string>
+  <string name="simple_login_sync_management_mailboxes_description">Почтовый ящик - это место, куда пересылаются письма, отправленные на псевдоним. Это ваш обычный почтовый ящик, например Gmail, Outlook и т. д.</string>
   <string name="simple_login_sync_management_mailbox_default">По умолчанию</string>
   <string name="simple_login_sync_management_mailbox_unverified">Неподтвержденный почтовый ящик</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Непроверенное изменение почтового ящика</string>

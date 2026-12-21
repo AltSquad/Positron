@@ -15,15 +15,15 @@
   <string name="codes_snackbar_code_copied">Code gekopieerd naar klembord</string>
   <string name="explore_tool_aliases_title">E-mails beveiligen met aliassen</string>
   <string name="explore_tool_aliases_subtitle">Bescherm e-mailadressen, beperk spam en blokkeer phishing pogingen.</string>
-  <string name="explore_product_vpn_title">Proton VPN</string>
+  <string name="explore_product_vpn_title">VPN</string>
   <string name="explore_product_vpn_subtitle">Surf zonder gevolgd te worden en krijg toegang tot geblokkeerde inhoud.</string>
-  <string name="explore_product_mail_title">Proton Mail</string>
+  <string name="explore_product_mail_title">Mail</string>
   <string name="explore_product_mail_subtitle">Bescherm uw inbox tegen spam, tracking en gerichte advertenties.</string>
-  <string name="explore_product_drive_title">Proton Drive</string>
+  <string name="explore_product_drive_title">Drive</string>
   <string name="explore_product_drive_subtitle">Geef uw dierbare foto’s en bestanden de veilige plek die ze verdienen.</string>
   <string name="explore_product_lumo_title">Lumo AI</string>
   <string name="explore_product_lumo_subtitle">Stel vragen en bedenk ideeën met een AI-assistent waarbij privacy voorop staat.</string>
-  <string name="explore_product_meet_title">Proton Meet</string>
+  <string name="explore_product_meet_title">Meet</string>
   <string name="explore_product_meet_subtitle">Praat privé via vertrouwelijke videoconferenties.</string>
-  <string name="explore_business_banner_title">Proton For Business</string>
+  <string name="explore_business_banner_title">For Business</string>
 </resources>

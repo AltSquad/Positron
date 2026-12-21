@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Standaarddomein voor aliassen</string>
   <string name="simple_login_sync_management_domain_option_blank">Niet geselecteerd</string>
   <string name="simple_login_sync_management_mailboxes_label">Postvakken</string>
-  <string name="simple_login_sync_management_mailboxes_description">Mailbox is waar e-mails verzonden naar een alias worden doorgestuurd. Het is uw gebruikelijke mailbox, bijvoorbeeld Gmail, Outlook, Proton Mail, enz.</string>
+  <string name="simple_login_sync_management_mailboxes_description">Mailbox is waar e-mails verzonden naar een alias worden doorgestuurd. Het is uw gebruikelijke mailbox, bijvoorbeeld Gmail, Outlook, enz.</string>
   <string name="simple_login_sync_management_mailbox_default">Standaard</string>
   <string name="simple_login_sync_management_mailbox_unverified">Niet geverifieerd</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Niet geverifieerde mailbox wijziging</string>

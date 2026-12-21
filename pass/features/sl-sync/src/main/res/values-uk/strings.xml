@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Типовий домен для псевдоніма</string>
   <string name="simple_login_sync_management_domain_option_blank">Не вибрано</string>
   <string name="simple_login_sync_management_mailboxes_label">Поштові скриньки</string>
-  <string name="simple_login_sync_management_mailboxes_description">Поштова скринька - це місце, куди пересилаються листи, надіслані на псевдонім. Це ваша звичайна поштова скринька, наприклад, Gmail, Outlook, Proton Mail тощо.</string>
+  <string name="simple_login_sync_management_mailboxes_description">Поштова скринька - це місце, куди пересилаються листи, надіслані на псевдонім. Це ваша звичайна поштова скринька, наприклад, Gmail, Outlook тощо.</string>
   <string name="simple_login_sync_management_mailbox_default">Типовий</string>
   <string name="simple_login_sync_management_mailbox_unverified">Непідтверджена поштова скринька</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Непідтверджена зміна скриньки</string>

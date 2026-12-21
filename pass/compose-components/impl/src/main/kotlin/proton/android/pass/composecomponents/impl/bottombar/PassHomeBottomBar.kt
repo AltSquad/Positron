@@ -24,7 +24,6 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -143,11 +142,7 @@ fun HomeBottomBarContent(
             color = if (isExpressive) colorScheme.surfaceContainerHigh else colorScheme.surfaceContainer,
             tonalElevation = 3.dp,
             shadowElevation = if (isExpressive) 6.dp else 0.dp,
-            border = if (isExpressive) {
-                BorderStroke(1.dp, colorScheme.outlineVariant.copy(alpha = 0.25f))
-            } else {
-                null
-            }
+            border = null
         ) {
             Row(
                 modifier = Modifier
@@ -157,49 +152,7 @@ fun HomeBottomBarContent(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
-                if (false && showExplore) {
-                    ExpressiveNavPillItem(
-                        selected = selection == BottomBarSelection.Home,
-                        onClick = { onEvent(HomeBottomBarEvent.OnHomeSelected) }
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_proton_list_bullets),
-                            contentDescription = stringResource(CompR.string.bottom_bar_list_items_icon_content_description)
-                        )
-                    }
 
-                    ExpressiveNavPillItem(
-                        selected = selection == BottomBarSelection.SecurityCenter,
-                        onClick = { onEvent(HomeBottomBarEvent.OnSecurityCenterSelected) }
-                    ) {
-                        PassHomeBottomBarMonitorIcon(
-                            planType = planType,
-                            monitorStatus = monitorStatus
-                        )
-                    }
-
-                    ExpressiveCreatePillButton(
-                        onClick = { onEvent(HomeBottomBarEvent.OnNewItemSelected) }
-                    )
-
-                    ExpressiveNavPillItem(
-                        selected = selection == BottomBarSelection.Explore,
-                        onClick = { onEvent(HomeBottomBarEvent.OnExploreSelected) }
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_proton_grid_2),
-                            contentDescription = stringResource(CompR.string.bottom_bar_explore_icon_content_description)
-                        )
-                    }
-
-                    ExpressiveNavPillItem(
-                        modifier = Modifier.testTag(BottomBarTestTag.PROFILE_TEST_TAG),
-                        selected = selection == BottomBarSelection.Profile,
-                        onClick = { onEvent(HomeBottomBarEvent.OnProfileSelected) }
-                    ) {
-                        ProfileBottomBarIcon(planType = planType)
-                    }
-                } else {
                     ExpressiveNavPillItem(
                         selected = selection == BottomBarSelection.Home,
                         onClick = { onEvent(HomeBottomBarEvent.OnHomeSelected) }
@@ -231,7 +184,6 @@ fun HomeBottomBarContent(
                     ) {
                         ProfileBottomBarIcon(planType = planType)
                     }
-                }
             }
         }
     }

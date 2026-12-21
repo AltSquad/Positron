@@ -225,7 +225,7 @@ internal fun LoginMonitorReusedPassWEPreview(@PreviewParameter(ThemePreviewProvi
                         userId = UserId("user-id"),
                         shareId = ShareId("345"),
                         contents = ItemContents.Login(
-                            title = "Proton",
+                            title = "Positron",
                             note = "",
                             itemEmail = "",
                             itemUsername = "",

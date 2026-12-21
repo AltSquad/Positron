@@ -1,19 +1,19 @@
 /*
  * Copyright (c) 2023-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.features.profile
@@ -34,15 +34,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,21 +45,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultSmallWeak
+import me.proton.core.presentation.R as CoreR
 import proton.android.pass.autofill.api.AutofillStatus
 import proton.android.pass.autofill.api.AutofillSupportedStatus
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
-import androidx.compose.ui.draw.clip
-import me.proton.core.presentation.R as CoreR
+import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
 import proton.android.pass.composecomponents.impl.setting.PastelMenuIcon
 import proton.android.pass.composecomponents.impl.setting.SettingOption
-import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
-import proton.android.pass.composecomponents.impl.text.Text
 import proton.android.pass.composecomponents.impl.topbar.PassExtendedTopBar
 import proton.android.pass.features.profile.accountswitcher.AccountSwitcherList
 
@@ -78,49 +66,24 @@ internal fun ProfileContent(
 ) {
     var isExpanded by remember { mutableStateOf(false) }
     var showAppearanceSheet by remember { mutableStateOf(false) }
+    val colorScheme = MaterialTheme.colorScheme
     Box(
         modifier = modifier.fillMaxSize()
     ) {
         Scaffold(
             modifier = Modifier.statusBarsPadding(),
-            containerColor = MaterialTheme.colorScheme.surface,
+            containerColor = colorScheme.surface,
             topBar = {
                 PassExtendedTopBar(
                     modifier = Modifier.padding(top = Spacing.medium),
-                    title = stringResource(R.string.profile_screen_title),
-                    actions = {
-                        Surface(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(20.dp))
-                                .clickable { showAppearanceSheet = true },
-                            shape = RoundedCornerShape(20.dp),
-                            color = MaterialTheme.colorScheme.secondaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onSecondaryContainer
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                            ) {
-                                Icon(
-                                    painter = painterResource(CoreR.drawable.ic_proton_magic_proton_wand),
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp)
-                                )
-                                androidx.compose.material3.Text(
-                                    text = stringResource(R.string.profile_appearance_title),
-                                    style = MaterialTheme.typography.labelLarge
-                                )
-                            }
-                        }
-                    }
+                    title = stringResource(R.string.profile_screen_title)
                 )
             }
         ) { padding ->
             Column(
                 modifier = Modifier
                     .verticalScroll(rememberScrollState())
-                    .background(MaterialTheme.colorScheme.surface)
+                    .background(colorScheme.surface)
                     .padding(padding)
                     .padding(top = Spacing.medium)
             ) {
@@ -128,7 +91,8 @@ internal fun ProfileContent(
                     Text(
                         modifier = Modifier.padding(horizontal = Spacing.medium),
                         text = stringResource(R.string.profile_option_account),
-                        style = ProtonTheme.typography.defaultSmallWeak
+                        style = MaterialTheme.typography.labelLarge,
+                        color = colorScheme.primary
                     )
                     Column(
                         modifier = Modifier
@@ -207,11 +171,10 @@ internal fun ProfileContent(
                     ) {
                         SettingOption(
                             text = stringResource(R.string.profile_appearance_title),
-                            label = stringResource(R.string.profile_appearance_subtitle),
                             leadingIcon = {
                                 PastelMenuIcon(
                                     iconRes = CoreR.drawable.ic_proton_magic_proton_wand,
-                                    tint = MaterialTheme.colorScheme.primary
+                                    tint = colorScheme.primary
                                 )
                             },
                             onClick = { showAppearanceSheet = true }
@@ -247,7 +210,11 @@ internal fun ProfileContent(
                             .padding(all = Spacing.large),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text.CaptionWeak(state.appVersion)
+                        Text(
+                            text = state.appVersion,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colorScheme.onSurfaceVariant
+                        )
                     }
                 }
             }
@@ -286,4 +253,3 @@ fun Scrim(onDismiss: () -> Unit, visible: Boolean) {
         drawRect(color = color, alpha = alpha)
     }
 }
-

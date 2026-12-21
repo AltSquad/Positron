@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Standard domene for aliaser</string>
   <string name="simple_login_sync_management_domain_option_blank">Ikke valgt</string>
   <string name="simple_login_sync_management_mailboxes_label">Postbokser</string>
-  <string name="simple_login_sync_management_mailboxes_description">Postboks er der e-poster sendt til et alias videresendes til. Det er din vanlige postboks, for eksempel Gmail, Outlook, Proton Mail, osv.</string>
+  <string name="simple_login_sync_management_mailboxes_description">Postboks er der e-poster sendt til et alias videresendes til. Det er din vanlige postboks, for eksempel Gmail, Outlook, osv.</string>
   <string name="simple_login_sync_management_mailbox_default">Standard</string>
   <string name="simple_login_sync_management_mailbox_unverified">Ubekreftet postboks</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Ubekreftet postboksendring</string>

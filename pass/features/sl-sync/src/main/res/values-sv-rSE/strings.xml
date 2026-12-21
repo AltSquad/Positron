@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Standarddomän för alias</string>
   <string name="simple_login_sync_management_domain_option_blank">Inte vald</string>
   <string name="simple_login_sync_management_mailboxes_label">Brevlådor</string>
-  <string name="simple_login_sync_management_mailboxes_description">Brevlåda är dit e-post som skickas till ett alias vidarebefordras till. Det är din vanliga brevlåda, t.ex. Gmail, Outlook, Proton Mail, etc.</string>
+  <string name="simple_login_sync_management_mailboxes_description">Brevlåda är dit e-post som skickas till ett alias vidarebefordras till. Det är din vanliga brevlåda, t.ex. Gmail, Outlook, etc.</string>
   <string name="simple_login_sync_management_mailbox_default">Standard</string>
   <string name="simple_login_sync_management_mailbox_unverified">Ej verifierad brevlåda</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Ej verifierad ändring av brevlåda</string>

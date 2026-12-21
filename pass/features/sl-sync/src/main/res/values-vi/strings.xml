@@ -23,7 +23,7 @@
   <string name="simple_login_sync_management_domain_title">Tên miền mặc định cho bí danh</string>
   <string name="simple_login_sync_management_domain_option_blank">Không được chọn</string>
   <string name="simple_login_sync_management_mailboxes_label">Hộp thư</string>
-  <string name="simple_login_sync_management_mailboxes_description">Hộp thư là nơi các email gửi đến một bí danh được chuyển tiếp đến. Đây là hộp thư thông thường của bạn, ví dụ: Gmail, Outlook, Proton Mail, v.v.</string>
+  <string name="simple_login_sync_management_mailboxes_description">Hộp thư là nơi các email gửi đến một bí danh được chuyển tiếp đến. Đây là hộp thư thông thường của bạn, ví dụ: Gmail, Outlook, v.v.</string>
   <string name="simple_login_sync_management_mailbox_default">Mặc định</string>
   <string name="simple_login_sync_management_mailbox_unverified">Hộp thư chưa xác minh</string>
   <string name="simple_login_sync_management_mailbox_unverified_change">Thay đổi hộp thư chưa được xác minh</string>

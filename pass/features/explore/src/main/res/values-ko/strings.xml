@@ -15,15 +15,15 @@
   <string name="codes_snackbar_code_copied">코드가 클립보드에 복사되었습니다</string>
   <string name="explore_tool_aliases_title">별칭으로 이메일 주소 보호</string>
   <string name="explore_tool_aliases_subtitle">주소를 보호하고, 스팸 횟수를 줄이며, 피싱 시도를 차단합니다.</string>
-  <string name="explore_product_vpn_title">Proton VPN</string>
+  <string name="explore_product_vpn_title">VPN</string>
   <string name="explore_product_vpn_subtitle">추적 없이 탐색하고 차단된 콘텐츠에 접근합니다.</string>
-  <string name="explore_product_mail_title">Proton Mail</string>
+  <string name="explore_product_mail_title">Mail</string>
   <string name="explore_product_mail_subtitle">스팸, 추적, 타겟형 광고로부터 받은 편지함을 보호합니다.</string>
-  <string name="explore_product_drive_title">Proton Drive</string>
+  <string name="explore_product_drive_title">Drive</string>
   <string name="explore_product_drive_subtitle">나의 소중한 파일과 사진들에게 안전한 보금자리를 마련해줍니다.</string>
   <string name="explore_product_lumo_title">Lumo AI</string>
   <string name="explore_product_lumo_subtitle">프라이버시 보호가 우선인 AI 어시스턴트에게 질문하고 탐색합니다.</string>
-  <string name="explore_product_meet_title">Proton Meet</string>
+  <string name="explore_product_meet_title">Meet</string>
   <string name="explore_product_meet_subtitle">비밀이 보장되는 화상 회의로 안전한 공간 속에서 소통합니다.</string>
-  <string name="explore_business_banner_title">Proton For Business</string>
+  <string name="explore_business_banner_title">For Business</string>
 </resources>
