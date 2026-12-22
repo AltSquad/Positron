@@ -2,8 +2,8 @@
 <resources>
     <color name="cornflower_blue">#FF585E71</color>
     <color name="cornflower_blue_pass">#FF465B92</color>
-    <color name="portage">#FF465B92</color>
-    <color name="portage_pass">#FF465B92</color>
+    <color name="portage">#FF5E73AD</color>
+    <color name="portage_pass">#FF5E73AD</color>
     <color name="pass_bg">#FFFAF8FF</color>
     <color name="baltic_sea">#FF1A1B21</color>
     <color name="cinder">#FF121318</color>

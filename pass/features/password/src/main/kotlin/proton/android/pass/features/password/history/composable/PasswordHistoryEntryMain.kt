@@ -34,9 +34,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.CircularProgressIndicator
-import androidx.compose.material.Scaffold
-import androidx.compose.material.Surface
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -73,12 +74,13 @@ internal fun PasswordHistoryEntryContent(
         modifier = Modifier
             .systemBarsPadding()
             .fillMaxSize(),
+        containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
             BackArrowTopAppBar(
                 modifier = Modifier,
                 onUpClick = onBackClick,
-                arrowColor = PassTheme.colors.passwordInteractionNormMajor2,
-                backgroundArrowColor = PassTheme.colors.passwordInteractionNormMinor1,
+                arrowColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                backgroundArrowColor = MaterialTheme.colorScheme.secondaryContainer,
                 actions = {
                     AnimatedVisibility(
                         visible = state.isOptionsMenuVisible,
@@ -88,8 +90,8 @@ internal fun PasswordHistoryEntryContent(
                         ThreeDotsMenuButton(
                             modifier = Modifier.size(size = 40.dp),
                             onClick = onMainThreeDotsMenuButtonClick,
-                            backgroundColor = PassTheme.colors.passwordInteractionNormMinor1,
-                            dotsColor = PassTheme.colors.passwordInteractionNormMajor2
+                            backgroundColor = MaterialTheme.colorScheme.secondaryContainer,
+                            dotsColor = MaterialTheme.colorScheme.onSecondaryContainer
                         )
                     }
                 }

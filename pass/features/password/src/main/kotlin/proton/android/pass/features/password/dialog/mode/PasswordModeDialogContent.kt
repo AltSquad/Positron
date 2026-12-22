@@ -21,10 +21,12 @@ package proton.android.pass.features.password.dialog.mode
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import me.proton.core.compose.component.ProtonDialogTitle
+import androidx.compose.ui.text.font.FontWeight
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.features.password.R
 import proton.android.pass.preferences.PasswordGenerationMode
@@ -39,9 +41,12 @@ internal fun PasswordModeDialogContent(
         modifier = modifier.padding(vertical = Spacing.medium),
         verticalArrangement = Arrangement.spacedBy(space = Spacing.medium)
     ) {
-        ProtonDialogTitle(
-            modifier = Modifier.padding(start = Spacing.large),
-            title = stringResource(R.string.password_type)
+        Text(
+            modifier = Modifier.padding(horizontal = Spacing.large),
+            text = stringResource(R.string.password_type),
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface
         )
 
         PasswordModeList(

@@ -31,12 +31,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.Button
-import androidx.compose.material.ButtonDefaults
 import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
 import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text as M3Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -44,17 +45,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultNorm
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePairPreviewProvider
@@ -113,9 +112,9 @@ internal fun WebsitesSection(
             painter = painterResource(me.proton.core.presentation.R.drawable.ic_proton_earth),
             contentDescription = "",
             tint = if (websitesWithErrors.isNotEmpty()) {
-                PassTheme.colors.signalDanger
+                MaterialTheme.colorScheme.error
             } else {
-                ProtonTheme.colors.iconWeak
+                MaterialTheme.colorScheme.onSurfaceVariant
             }
         )
         Column {
@@ -141,7 +140,13 @@ internal fun WebsitesSection(
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Uri
                     ),
-                    textStyle = ProtonTheme.typography.defaultNorm(isEditAllowed),
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(
+                        color = if (isEditAllowed) {
+                            MaterialTheme.colorScheme.onSurface
+                        } else {
+                            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                        }
+                    ),
                     onChange = {
                         if (it.isBlank() && websites.size > 1) {
                             onWebsiteSectionEvent(RemoveWebsite(idx))
@@ -252,32 +257,30 @@ internal fun WebsitesSection(
                 ) && isEditAllowed
             AnimatedVisibility(shouldShowAddWebsiteButton) {
                 val ableToAddNewWebsite = websites.lastOrNull()?.isNotEmpty() ?: false
-                Button(
+                TextButton(
                     enabled = ableToAddNewWebsite,
-                    elevation = ButtonDefaults.elevation(
-                        defaultElevation = 0.dp,
-                        pressedElevation = 0.dp,
-                        disabledElevation = 0.dp
-                    ),
-                    contentPadding = PaddingValues(0.dp),
+                    contentPadding = PaddingValues(horizontal = Spacing.small, vertical = Spacing.extraSmall),
                     onClick = { onWebsiteSectionEvent(AddWebsite) },
-                    colors = ButtonDefaults.buttonColors(
-                        backgroundColor = Color.Transparent,
-                        disabledBackgroundColor = Color.Transparent,
-                        contentColor = ProtonTheme.colors.brandNorm,
-                        disabledContentColor = ProtonTheme.colors.interactionDisabled
+                    colors = ButtonDefaults.textButtonColors(
+                        contentColor = MaterialTheme.colorScheme.primary,
+                        disabledContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
                     )
                 ) {
                     Icon(
                         modifier = Modifier.size(16.dp),
                         painter = painterResource(me.proton.core.presentation.R.drawable.ic_proton_plus),
-                        contentDescription = null
+                        contentDescription = null,
+                        tint = if (ableToAddNewWebsite) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                        }
                     )
-                    Spacer(modifier = Modifier.width(2.dp))
-                    Text(
+                    Spacer(modifier = Modifier.width(4.dp))
+                    M3Text(
                         text = stringResource(R.string.field_website_add_another),
-                        style = ProtonTheme.typography.defaultNorm,
-                        color = ProtonTheme.colors.brandNorm
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
             }

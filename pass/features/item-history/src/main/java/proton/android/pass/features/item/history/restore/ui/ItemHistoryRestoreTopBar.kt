@@ -19,17 +19,17 @@
 package proton.android.pass.features.item.history.restore.ui
 
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Icon
-import androidx.compose.material.Text
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
-import me.proton.core.compose.component.appbar.ProtonTopAppBar
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultSmallNorm
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.composecomponents.impl.buttons.LoadingCircleButton
@@ -38,6 +38,7 @@ import proton.android.pass.composecomponents.impl.utils.PassItemColors
 import proton.android.pass.features.item.history.R
 import me.proton.core.presentation.R as CoreR
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ItemHistoryRestoreTopBar(
     modifier: Modifier = Modifier,
@@ -45,9 +46,11 @@ fun ItemHistoryRestoreTopBar(
     onUpClick: () -> Unit,
     onRestoreClick: () -> Unit
 ) {
-    ProtonTopAppBar(
+    TopAppBar(
         modifier = modifier,
-        backgroundColor = PassTheme.colors.itemDetailBackground,
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
         title = {},
         navigationIcon = {
             BackArrowCircleIconButton(
@@ -72,10 +75,9 @@ fun ItemHistoryRestoreTopBar(
                 text = {
                     Text(
                         text = stringResource(id = R.string.item_history_restore_action),
-                        fontWeight = FontWeight.W400,
-                        fontSize = 14.sp,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
                         color = PassTheme.colors.textInvert,
-                        style = ProtonTheme.typography.defaultSmallNorm,
                         maxLines = 1
                     )
                 },

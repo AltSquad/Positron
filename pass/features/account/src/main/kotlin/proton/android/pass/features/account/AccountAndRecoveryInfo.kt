@@ -18,25 +18,24 @@
 
 package proton.android.pass.features.account
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material.Divider
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultSmallWeak
 import me.proton.core.util.kotlin.orEmpty
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
-import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
-import proton.android.pass.composecomponents.impl.form.PassDivider
+import proton.android.pass.composecomponents.impl.setting.ExpressiveSectionTitle
+import proton.android.pass.composecomponents.impl.setting.ExpressiveSettingGroup
 import proton.android.pass.composecomponents.impl.setting.SettingOption
 import proton.android.pass.composecomponents.impl.uievents.IsLoadingState
 import proton.android.pass.domain.UserId
@@ -49,11 +48,8 @@ internal fun AccountAndRecoveryInfo(
     state: AccountUiState,
     onEvent: (AccountContentEvent) -> Unit
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.medium)) {
-        Text(
-            text = stringResource(R.string.account_recovery_title),
-            style = ProtonTheme.typography.defaultSmallWeak
-        )
+    Column(modifier = modifier.fillMaxWidth()) {
+        ExpressiveSectionTitle(text = stringResource(R.string.account_recovery_title))
         AccountAndRecoveryInfoContent(
             state = state,
             onEvent = onEvent
@@ -67,65 +63,64 @@ internal fun AccountAndRecoveryInfoContent(
     state: AccountUiState,
     onEvent: (AccountContentEvent) -> Unit
 ) {
-    Column(
-        modifier = modifier.roundedContainerNorm()
-    ) {
-        SettingOption(
-            text = state.email ?: "",
-            label = stringResource(R.string.account_username_label),
-            isLoading = state.isLoadingState.value()
-        )
-
-        PassDivider()
-
-        AccountPasswordAndRecoveryInfo(
-            state = state,
-            onEvent = onEvent
-        )
-    }
-}
-
-@Composable
-internal fun AccountPasswordAndRecoveryInfo(state: AccountUiState, onEvent: (AccountContentEvent) -> Unit) {
     val recoveryHint = state.recoveryEmail
         ?: stringResource(R.string.account_settings_list_item_recovery_hint_not_set)
 
     val passwordHint = when (state.recoveryState) {
-        null -> null
-        UserRecoveryState.None -> null
-        UserRecoveryState.Cancelled -> null
+        null,
+        UserRecoveryState.None,
+        UserRecoveryState.Cancelled,
         UserRecoveryState.Expired -> null
         UserRecoveryState.Grace -> stringResource(R.string.account_settings_list_item_password_hint_grace)
         UserRecoveryState.Insecure -> stringResource(R.string.account_settings_list_item_password_hint_insecure)
     }
 
-    if (state.showChangePassword) {
-        SettingOption(
-            label = stringResource(R.string.account_settings_list_item_password_header),
-            text = passwordHint.orEmpty(),
-            onClick = { onEvent(AccountContentEvent.PasswordManagement) }
-        )
-
-        Divider(color = PassTheme.colors.inputBorderNorm)
+    val rows = buildList<@Composable () -> Unit> {
+        add {
+            SettingOption(
+                text = state.email ?: "",
+                label = stringResource(R.string.account_username_label),
+                isLoading = state.isLoadingState.value()
+            )
+        }
+        if (state.showChangePassword) {
+            add {
+                SettingOption(
+                    label = stringResource(R.string.account_settings_list_item_password_header),
+                    text = passwordHint.orEmpty(),
+                    onClick = { onEvent(AccountContentEvent.PasswordManagement) }
+                )
+            }
+        }
+        if (state.showRecoveryEmail) {
+            add {
+                SettingOption(
+                    label = stringResource(R.string.account_settings_list_item_recovery_header),
+                    text = recoveryHint,
+                    onClick = { onEvent(AccountContentEvent.RecoveryEmail) }
+                )
+            }
+        }
+        if (state.showSecurityKeys) {
+            add {
+                SettingOption(
+                    label = stringResource(R.string.account_settings_list_item_security_keys),
+                    text = securityKeysSettingsItemHint(state.registeredSecurityKeys),
+                    onClick = { onEvent(AccountContentEvent.SecurityKeys) }
+                )
+            }
+        }
     }
 
-    if (state.showRecoveryEmail) {
-        SettingOption(
-            label = stringResource(R.string.account_settings_list_item_recovery_header),
-            text = recoveryHint,
-            onClick = { onEvent(AccountContentEvent.RecoveryEmail) }
-        )
-    }
+    ExpressiveSettingGroup(
+        modifier = modifier,
+        items = rows
+    )
+}
 
-    if (state.showSecurityKeys) {
-        Divider(color = PassTheme.colors.inputBorderNorm)
-
-        SettingOption(
-            label = stringResource(R.string.account_settings_list_item_security_keys),
-            text = securityKeysSettingsItemHint(state.registeredSecurityKeys),
-            onClick = { onEvent(AccountContentEvent.SecurityKeys) }
-        )
-    }
+@Composable
+internal fun AccountPasswordAndRecoveryInfo(state: AccountUiState, onEvent: (AccountContentEvent) -> Unit) {
+    AccountAndRecoveryInfoContent(state = state, onEvent = onEvent)
 }
 
 @Composable
@@ -149,8 +144,9 @@ fun securityKeysSettingsItemHint(registeredSecurityKeys: List<SecurityKey>?): St
 @Composable
 fun AccountInfoPreview(@PreviewParameter(ThemePreviewProvider::class) isDark: Boolean) {
     PassTheme(isDark = isDark) {
-        Surface {
+        Surface(color = MaterialTheme.colorScheme.surface) {
             AccountAndRecoveryInfo(
+                modifier = Modifier.padding(Spacing.medium),
                 state = AccountUiState(
                     userId = UserId(""),
                     email = "myemail@proton.me",

@@ -21,19 +21,27 @@ package proton.android.pass.features.extrapassword.configure.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.Scaffold
-import androidx.compose.material.Text
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,23 +52,14 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import me.proton.core.compose.component.appbar.ProtonTopAppBar
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultSmallNorm
-import me.proton.core.compose.theme.defaultSmallWeak
-import me.proton.core.compose.theme.subheadlineNorm
-import me.proton.core.compose.theme.subheadlineUnspecified
 import proton.android.pass.common.api.Option
 import proton.android.pass.common.api.Some
-import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.RequestFocusLaunchedEffect
 import proton.android.pass.commonui.api.Spacing
-import proton.android.pass.commonui.api.heroNorm
-import proton.android.pass.composecomponents.impl.buttons.CircleButton
-import proton.android.pass.composecomponents.impl.form.PassDivider
 import proton.android.pass.composecomponents.impl.form.ProtonStateTextField
 import proton.android.pass.composecomponents.impl.form.ProtonTextFieldPlaceHolder
 import proton.android.pass.composecomponents.impl.topbar.iconbutton.CrossBackCircleIconButton
@@ -75,6 +74,7 @@ import proton.android.pass.features.extrapassword.configure.presentation.SetExtr
 import proton.android.pass.features.extrapassword.configure.presentation.SetExtraPasswordValidationErrors.PasswordMismatch
 import me.proton.core.presentation.R as CoreR
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SetExtraPasswordContent(
     modifier: Modifier = Modifier,
@@ -82,36 +82,44 @@ internal fun SetExtraPasswordContent(
     validationError: Option<SetExtraPasswordValidationErrors>,
     onEvent: (SetExtraPasswordContentNavEvent) -> Unit
 ) {
+    val colorScheme = MaterialTheme.colorScheme
     Scaffold(
         modifier = modifier
             .fillMaxSize()
             .systemBarsPadding(),
+        containerColor = colorScheme.surface,
         topBar = {
-            ProtonTopAppBar(
-                backgroundColor = PassTheme.colors.backgroundStrong,
+            TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = colorScheme.surface
+                ),
                 title = {},
                 navigationIcon = {
                     CrossBackCircleIconButton(
-                        modifier = Modifier.padding(12.dp, Spacing.extraSmall),
-                        color = PassTheme.colors.interactionNorm,
-                        backgroundColor = PassTheme.colors.interactionNormMinor1,
+                        modifier = Modifier.padding(start = 12.dp, top = Spacing.extraSmall, bottom = Spacing.extraSmall),
+                        color = colorScheme.onSecondaryContainer,
+                        backgroundColor = colorScheme.secondaryContainer,
                         onUpClick = { onEvent(SetExtraPasswordContentNavEvent.Back) }
                     )
                 },
                 actions = {
-                    CircleButton(
-                        modifier = Modifier.padding(horizontal = Spacing.medium, vertical = Spacing.none),
-                        contentPadding = PaddingValues(Spacing.medium, Spacing.small),
-                        color = PassTheme.colors.interactionNormMajor1,
-                        content = {
-                            Text(
-                                text = stringResource(R.string.configure_extra_password_continue),
-                                style = ProtonTheme.typography.defaultSmallNorm,
-                                color = PassTheme.colors.textInvert
-                            )
-                        },
+                    Button(
+                        modifier = Modifier.padding(end = Spacing.medium),
+                        shape = RoundedCornerShape(24.dp),
+                        contentPadding = PaddingValues(horizontal = Spacing.mediumLarge, vertical = Spacing.small),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = colorScheme.primary,
+                            contentColor = colorScheme.onPrimary
+                        ),
                         onClick = { onEvent(Submit) }
-                    )
+                    ) {
+                        Text(
+                            text = stringResource(R.string.configure_extra_password_continue),
+                            style = MaterialTheme.typography.labelLarge.copy(
+                                fontWeight = FontWeight.W600
+                            )
+                        )
+                    }
                 }
             )
         }
@@ -120,16 +128,20 @@ internal fun SetExtraPasswordContent(
         RequestFocusLaunchedEffect(focusRequester, true)
         Column(
             modifier = Modifier
+                .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(padding)
-                .padding(Spacing.medium),
+                .padding(horizontal = Spacing.medium, vertical = Spacing.small),
             verticalArrangement = Arrangement.spacedBy(Spacing.medium)
         ) {
             Text(
                 text = stringResource(R.string.configure_extra_password_title),
-                style = PassTheme.typography.heroNorm()
+                style = MaterialTheme.typography.headlineMedium.copy(
+                    fontWeight = FontWeight.W700
+                ),
+                color = colorScheme.onSurface
             )
-            Spacer(modifier = Modifier.height(Spacing.medium))
+
             var isPasswordConcealed: Boolean by remember { mutableStateOf(true) }
             var isRepeatPasswordConcealed: Boolean by remember { mutableStateOf(true) }
             val (isPasswordError, errorMessage) = when (validationError) {
@@ -142,99 +154,143 @@ internal fun SetExtraPasswordContent(
                 }
                 else -> false to ""
             }
-            ProtonStateTextField(
-                modifier = Modifier.focusRequester(focusRequester),
-                value = formState.password,
-                textStyle = ProtonTheme.typography.subheadlineNorm,
-                isError = isPasswordError,
-                errorMessage = errorMessage,
-                obfuscationMode = if (isPasswordConcealed) {
-                    TextObfuscationMode.Hidden
-                } else {
-                    TextObfuscationMode.Visible
-                },
-                keyboardOptions = KeyboardOptions(
-                    autoCorrectEnabled = false,
-                    keyboardType = KeyboardType.Password,
-                    imeAction = ImeAction.Next
-                ),
-                placeholder = {
-                    ProtonTextFieldPlaceHolder(
-                        text = stringResource(R.string.configure_extra_password_enter_extra_password),
-                        textStyle = ProtonTheme.typography.subheadlineUnspecified
-                            .copy(color = ProtonTheme.colors.textWeak)
-                    )
-                },
-                trailingIcon = {
-                    IconButton(
-                        onClick = { isPasswordConcealed = !isPasswordConcealed }
-                    ) {
-                        val icon = if (!isPasswordConcealed) {
-                            CoreR.drawable.ic_proton_eye
+
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
+                color = colorScheme.surfaceContainerLow
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = Spacing.medium, vertical = Spacing.small),
+                    verticalArrangement = Arrangement.spacedBy(Spacing.small)
+                ) {
+                    ProtonStateTextField(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .focusRequester(focusRequester),
+                        value = formState.password,
+                        textStyle = MaterialTheme.typography.bodyLarge.copy(
+                            color = colorScheme.onSurface
+                        ),
+                        isError = isPasswordError,
+                        errorMessage = errorMessage,
+                        obfuscationMode = if (isPasswordConcealed) {
+                            TextObfuscationMode.Hidden
                         } else {
-                            CoreR.drawable.ic_proton_eye_slash
-                        }
-                        Icon(
-                            painter = painterResource(id = icon),
-                            contentDescription = null,
-                            tint = PassTheme.colors.loginInteractionNorm
-                        )
-                    }
-                },
-                moveToNextOnEnter = true,
-                onChange = { onEvent(SetExtraPasswordContentNavEvent.OnExtraPasswordValueChangedNav(it)) }
-            )
-            ProtonStateTextField(
-                value = formState.repeatPassword,
-                textStyle = ProtonTheme.typography.subheadlineNorm,
-                isError = validationError is Some && validationError.value == PasswordMismatch,
-                errorMessage = stringResource(R.string.configure_extra_password_mismatch),
-                keyboardOptions = KeyboardOptions(
-                    autoCorrectEnabled = false,
-                    keyboardType = KeyboardType.Password,
-                    imeAction = ImeAction.Done
-                ),
-                obfuscationMode = if (isRepeatPasswordConcealed) {
-                    TextObfuscationMode.Hidden
-                } else {
-                    TextObfuscationMode.Visible
-                },
-                placeholder = {
-                    ProtonTextFieldPlaceHolder(
-                        text = stringResource(R.string.configure_extra_password_repeat_extra_password),
-                        textStyle = ProtonTheme.typography.subheadlineUnspecified
-                            .copy(color = ProtonTheme.colors.textWeak)
+                            TextObfuscationMode.Visible
+                        },
+                        keyboardOptions = KeyboardOptions(
+                            autoCorrectEnabled = false,
+                            keyboardType = KeyboardType.Password,
+                            imeAction = ImeAction.Next
+                        ),
+                        placeholder = {
+                            ProtonTextFieldPlaceHolder(
+                                text = stringResource(R.string.configure_extra_password_enter_extra_password),
+                                textStyle = MaterialTheme.typography.bodyLarge.copy(
+                                    color = colorScheme.onSurfaceVariant
+                                )
+                            )
+                        },
+                        trailingIcon = {
+                            IconButton(
+                                onClick = { isPasswordConcealed = !isPasswordConcealed }
+                            ) {
+                                val icon = if (!isPasswordConcealed) {
+                                    CoreR.drawable.ic_proton_eye
+                                } else {
+                                    CoreR.drawable.ic_proton_eye_slash
+                                }
+                                Icon(
+                                    painter = painterResource(id = icon),
+                                    contentDescription = null,
+                                    tint = colorScheme.primary
+                                )
+                            }
+                        },
+                        moveToNextOnEnter = true,
+                        onChange = { onEvent(SetExtraPasswordContentNavEvent.OnExtraPasswordValueChangedNav(it)) }
                     )
-                },
-                trailingIcon = {
-                    IconButton(
-                        onClick = { isRepeatPasswordConcealed = !isRepeatPasswordConcealed }
-                    ) {
-                        val icon = if (!isRepeatPasswordConcealed) {
-                            CoreR.drawable.ic_proton_eye
+
+                    HorizontalDivider(color = colorScheme.outlineVariant.copy(alpha = 0.5f))
+
+                    ProtonStateTextField(
+                        modifier = Modifier.fillMaxWidth(),
+                        value = formState.repeatPassword,
+                        textStyle = MaterialTheme.typography.bodyLarge.copy(
+                            color = colorScheme.onSurface
+                        ),
+                        isError = validationError is Some && validationError.value == PasswordMismatch,
+                        errorMessage = stringResource(R.string.configure_extra_password_mismatch),
+                        keyboardOptions = KeyboardOptions(
+                            autoCorrectEnabled = false,
+                            keyboardType = KeyboardType.Password,
+                            imeAction = ImeAction.Done
+                        ),
+                        obfuscationMode = if (isRepeatPasswordConcealed) {
+                            TextObfuscationMode.Hidden
                         } else {
-                            CoreR.drawable.ic_proton_eye_slash
-                        }
-                        Icon(
-                            painter = painterResource(id = icon),
-                            contentDescription = null,
-                            tint = PassTheme.colors.loginInteractionNorm
-                        )
-                    }
-                },
-                onChange = { onEvent(OnExtraPasswordRepeatValueChangedNav(it)) },
-                onKeyboardAction = { onEvent(Submit) }
-            )
-            PassDivider()
-            Text(
-                text = stringResource(R.string.configure_extra_password_description),
-                style = ProtonTheme.typography.defaultSmallWeak
-            )
-            Text(
-                text = stringResource(R.string.configure_extra_password_warning),
-                style = ProtonTheme.typography.defaultSmallNorm
-                    .copy(color = PassTheme.colors.signalDanger)
-            )
+                            TextObfuscationMode.Visible
+                        },
+                        placeholder = {
+                            ProtonTextFieldPlaceHolder(
+                                text = stringResource(R.string.configure_extra_password_repeat_extra_password),
+                                textStyle = MaterialTheme.typography.bodyLarge.copy(
+                                    color = colorScheme.onSurfaceVariant
+                                )
+                            )
+                        },
+                        trailingIcon = {
+                            IconButton(
+                                onClick = { isRepeatPasswordConcealed = !isRepeatPasswordConcealed }
+                            ) {
+                                val icon = if (!isRepeatPasswordConcealed) {
+                                    CoreR.drawable.ic_proton_eye
+                                } else {
+                                    CoreR.drawable.ic_proton_eye_slash
+                                }
+                                Icon(
+                                    painter = painterResource(id = icon),
+                                    contentDescription = null,
+                                    tint = colorScheme.primary
+                                )
+                            }
+                        },
+                        onChange = { onEvent(OnExtraPasswordRepeatValueChangedNav(it)) },
+                        onKeyboardAction = { onEvent(Submit) }
+                    )
+                }
+            }
+
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                color = colorScheme.surfaceContainerLow
+            ) {
+                Text(
+                    modifier = Modifier.padding(Spacing.medium),
+                    text = stringResource(R.string.configure_extra_password_description),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colorScheme.onSurfaceVariant
+                )
+            }
+
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                color = colorScheme.errorContainer
+            ) {
+                Text(
+                    modifier = Modifier.padding(Spacing.medium),
+                    text = stringResource(R.string.configure_extra_password_warning),
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        fontWeight = FontWeight.W500
+                    ),
+                    color = colorScheme.onErrorContainer
+                )
+            }
         }
     }
 }

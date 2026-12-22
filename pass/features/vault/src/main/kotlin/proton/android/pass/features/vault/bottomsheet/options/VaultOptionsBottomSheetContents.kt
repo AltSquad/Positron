@@ -20,14 +20,14 @@ package proton.android.pass.features.vault.bottomsheet.options
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material.ExperimentalMaterialApi
-import androidx.compose.material.Surface
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import kotlinx.collections.immutable.toPersistentList
-import me.proton.core.compose.theme.ProtonTheme
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.ThemePairPreviewProvider
 import proton.android.pass.commonui.api.bottomSheet
@@ -153,7 +153,7 @@ private fun removeVault(onRemove: () -> Unit): BottomSheetItem = object : Bottom
         get() = {
             BottomSheetItemTitle(
                 text = stringResource(id = R.string.bottomsheet_delete_vault),
-                color = ProtonTheme.colors.notificationError
+                color = MaterialTheme.colorScheme.error
             )
         }
     override val subtitle: (@Composable () -> Unit)?
@@ -162,7 +162,7 @@ private fun removeVault(onRemove: () -> Unit): BottomSheetItem = object : Bottom
         get() = {
             BottomSheetItemIcon(
                 iconId = CoreR.drawable.ic_proton_cross_circle,
-                tint = ProtonTheme.colors.notificationError
+                tint = MaterialTheme.colorScheme.error
             )
         }
     override val endIcon: (@Composable () -> Unit)?
@@ -195,7 +195,7 @@ private fun leaveVault(onClick: () -> Unit): BottomSheetItem = object : BottomSh
         get() = {
             BottomSheetItemTitle(
                 text = stringResource(id = R.string.bottomsheet_leave_vault),
-                color = ProtonTheme.colors.notificationError
+                color = MaterialTheme.colorScheme.error
             )
         }
     override val subtitle: (@Composable () -> Unit)?
@@ -204,7 +204,7 @@ private fun leaveVault(onClick: () -> Unit): BottomSheetItem = object : BottomSh
         get() = {
             BottomSheetItemIcon(
                 iconId = CoreR.drawable.ic_proton_circle_slash,
-                tint = ProtonTheme.colors.notificationError
+                tint = MaterialTheme.colorScheme.error
             )
         }
     override val endIcon: (@Composable () -> Unit)?

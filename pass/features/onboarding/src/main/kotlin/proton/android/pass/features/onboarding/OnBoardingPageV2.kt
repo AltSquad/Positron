@@ -18,6 +18,8 @@
 
 package proton.android.pass.features.onboarding
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -27,25 +29,27 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Text
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import me.proton.core.compose.component.ProtonTextButton
-import me.proton.core.compose.theme.ProtonTheme
 import proton.android.pass.commonui.api.BrowserUtils.openWebsite
-import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
-import proton.android.pass.composecomponents.impl.buttons.CircleButton
-import proton.android.pass.composecomponents.impl.buttons.PassOutlinedButton
+import proton.android.pass.composecomponents.impl.brand.AltSquadFooter
 
 @Composable
 fun OnBoardingPageV2(
@@ -54,107 +58,134 @@ fun OnBoardingPageV2(
     onMainButtonClick: (OnBoardingPageName) -> Unit,
     onSkipButtonClick: (OnBoardingPageName) -> Unit
 ) {
-    Box(
-        modifier = modifier
-    ) {
+    val colorScheme = MaterialTheme.colorScheme
+    Box(modifier = modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = Spacing.mediumLarge),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Spacing.small)
         ) {
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.height(56.dp))
+            Spacer(modifier = Modifier.weight(0.5f))
 
-            Box(
-                Modifier.fillMaxSize(),
-                contentAlignment = Alignment.BottomCenter
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(28.dp),
+                color = colorScheme.surfaceContainerLow
             ) {
-                onBoardingPageData.image(this@Column)
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = Spacing.medium, vertical = Spacing.large),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Box(
+                        modifier = Modifier.fillMaxWidth(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        onBoardingPageData.image(this@Column)
+                    }
+
+                    Spacer(modifier = Modifier.height(Spacing.mediumLarge))
+
+                    Text(
+                        color = colorScheme.onSurface,
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontWeight = FontWeight.W700
+                        ),
+                        text = onBoardingPageData.title,
+                        textAlign = TextAlign.Center
+                    )
+
+                    Spacer(modifier = Modifier.height(Spacing.small))
+
+                    Text(
+                        text = onBoardingPageData.subtitle,
+                        color = colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyLarge,
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Text(
-                modifier = Modifier.padding(Spacing.mediumLarge, Spacing.none),
-                color = ProtonTheme.colors.textNorm,
-                style = ProtonTheme.typography.hero,
-                text = onBoardingPageData.title,
-                textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Text(
-                modifier = Modifier.padding(Spacing.mediumLarge, Spacing.none),
-                text = onBoardingPageData.subtitle,
-                color = ProtonTheme.colors.textNorm.copy(
-                    alpha = 0.7f
-                ),
-                style = ProtonTheme.typography.subheadline,
-                textAlign = TextAlign.Center
-            )
-
             Spacer(modifier = Modifier.weight(1f))
 
-            // buttons
-            CircleButton(
+            Button(
                 modifier = Modifier
                     .testTag(OnBoardingPageTestTag.mainButton)
-                    .padding(Spacing.mediumLarge, Spacing.none)
                     .fillMaxWidth()
-                    .height(52.dp),
-                color = PassTheme.colors.interactionNormMajor1,
+                    .height(54.dp),
+                shape = RoundedCornerShape(28.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = colorScheme.primary,
+                    contentColor = colorScheme.onPrimary
+                ),
                 onClick = { onMainButtonClick(onBoardingPageData.page) }
             ) {
                 Text(
                     text = onBoardingPageData.mainButton,
+                    style = MaterialTheme.typography.labelLarge.copy(
+                        fontWeight = FontWeight.W600
+                    ),
                     textAlign = TextAlign.Center,
-                    maxLines = 1,
-                    color = PassTheme.colors.interactionNormContrast,
-                    style = ProtonTheme.typography.body1Regular
+                    maxLines = 1
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
-
             if (onBoardingPageData.showVideoTutorialButton) {
                 val context = LocalContext.current
-                PassOutlinedButton(
+                OutlinedButton(
                     modifier = Modifier
-                        .padding(Spacing.mediumLarge, Spacing.none)
                         .fillMaxWidth()
                         .height(52.dp),
-                    backgroundColor = Color.Transparent,
-                    color = ProtonTheme.colors.textNorm,
-                    style = ProtonTheme.typography.body1Regular,
-                    borderColor = ProtonTheme.colors.textNorm.copy(alpha = 0.7f),
-                    onClick = { openWebsite(context, PASS_TUTORIAL) },
-                    text = stringResource(R.string.on_boarding_tutorial_v2),
-                    shape = CircleShape,
-                    maxLines = 1
-                )
+                    shape = RoundedCornerShape(28.dp),
+                    border = BorderStroke(1.dp, colorScheme.outlineVariant),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        containerColor = colorScheme.surfaceContainerLow,
+                        contentColor = colorScheme.onSurface
+                    ),
+                    onClick = { openWebsite(context, PASS_TUTORIAL) }
+                ) {
+                    Text(
+                        text = stringResource(R.string.on_boarding_tutorial_v2),
+                        style = MaterialTheme.typography.labelLarge.copy(
+                            fontWeight = FontWeight.W600
+                        ),
+                        maxLines = 1
+                    )
+                }
             } else {
                 Spacer(modifier = Modifier.height(52.dp))
             }
 
+            AltSquadFooter(
+                modifier = Modifier.padding(top = Spacing.extraSmall, bottom = Spacing.small),
+                showProtonAttribution = false
+            )
         }
 
         if (onBoardingPageData.showSkipButton) {
-            ProtonTextButton(
+            TextButton(
                 modifier = Modifier
                     .testTag(OnBoardingPageTestTag.skipButton)
-                    .padding(Spacing.mediumLarge, Spacing.none)
+                    .padding(horizontal = Spacing.medium, vertical = Spacing.small)
                     .align(alignment = Alignment.TopEnd)
                     .statusBarsPadding()
-                    .height(48.dp),
+                    .height(44.dp),
+                shape = RoundedCornerShape(22.dp),
                 onClick = { onSkipButtonClick(onBoardingPageData.page) }
             ) {
                 Text(
                     text = stringResource(R.string.on_boarding_skip),
                     textAlign = TextAlign.Center,
                     maxLines = 1,
-                    color = ProtonTheme.colors.textNorm,
-                    style = ProtonTheme.typography.body1Regular
+                    color = colorScheme.primary,
+                    style = MaterialTheme.typography.labelLarge.copy(
+                        fontWeight = FontWeight.W600
+                    )
                 )
             }
         }

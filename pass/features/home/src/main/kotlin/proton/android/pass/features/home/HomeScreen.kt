@@ -24,7 +24,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CutCornerShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material.DrawerValue
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.ModalBottomSheetValue
@@ -50,7 +51,6 @@ import androidx.paging.compose.collectAsLazyPagingItems
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.launch
 import proton.android.pass.common.api.Some
-import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.toClassHolder
 import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetItemAction
@@ -788,8 +788,9 @@ fun HomeScreen(
         ModalDrawer(
             modifier = modifier,
             drawerState = drawerState,
-            drawerShape = CutCornerShape(0.dp),
-            scrimColor = PassTheme.colors.backdrop,
+            drawerShape = RoundedCornerShape(topEnd = 28.dp, bottomEnd = 28.dp),
+            drawerBackgroundColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            scrimColor = MaterialTheme.colorScheme.scrim.copy(alpha = 0.32f),
             gesturesEnabled = homeUiState.isDrawerAvailable,
             drawerContent = {
                 HomeDrawerContent(
@@ -894,7 +895,7 @@ fun HomeScreen(
             }
         ) {
             HomeContent(
-                modifier = Modifier.background(PassTheme.colors.backgroundStrong),
+                modifier = Modifier.background(MaterialTheme.colorScheme.surface),
                 uiState = homeUiState,
                 itemsPagingData = itemsPagingData,
                 filteredSearchEntries = filteredSearchEntries,

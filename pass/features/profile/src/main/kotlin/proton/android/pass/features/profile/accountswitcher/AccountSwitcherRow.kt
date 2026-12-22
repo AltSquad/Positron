@@ -1,35 +1,36 @@
 /*
  * Copyright (c) 2024-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.features.profile.accountswitcher
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.material.DropdownMenu
-import androidx.compose.material.DropdownMenuItem
-import androidx.compose.material.IconButton
-import androidx.compose.material.Surface
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,21 +39,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
-import me.proton.core.compose.theme.ProtonTheme
+import me.proton.core.presentation.R as CoreR
 import me.proton.core.util.kotlin.takeIfNotBlank
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
+import proton.android.pass.composecomponents.impl.R as CompR
 import proton.android.pass.composecomponents.impl.badge.CircledBadge
 import proton.android.pass.composecomponents.impl.badge.OverlayBadge
 import proton.android.pass.composecomponents.impl.container.CircleTextIcon
-import proton.android.pass.composecomponents.impl.icon.Icon
-import proton.android.pass.composecomponents.impl.text.Text
 import proton.android.pass.domain.UserId
 import proton.android.pass.domain.account.AccountState
 import proton.android.pass.features.profile.AccountSwitchEvent
@@ -62,8 +63,6 @@ import proton.android.pass.features.profile.accountswitcher.MenuOption.ManageAcc
 import proton.android.pass.features.profile.accountswitcher.MenuOption.Remove
 import proton.android.pass.features.profile.accountswitcher.MenuOption.SignIn
 import proton.android.pass.features.profile.accountswitcher.MenuOption.SignOut
-import me.proton.core.presentation.R as CoreR
-import proton.android.pass.composecomponents.impl.R as CompR
 
 @Composable
 fun AccountSwitcherRow(
@@ -73,6 +72,7 @@ fun AccountSwitcherRow(
     accountListItem: AccountListItem,
     onEvent: (AccountSwitchEvent) -> Unit
 ) {
+    val colorScheme = MaterialTheme.colorScheme
     Row(
         modifier = modifier.padding(vertical = Spacing.small),
         verticalAlignment = Alignment.CenterVertically,
@@ -85,50 +85,60 @@ fun AccountSwitcherRow(
                 when (accountListItem.accountItem.planInfo) {
                     is PlanInfo.Unlimited -> CircledBadge(
                         icon = CompR.drawable.account_unlimited_indicator,
-                        iconColor = PassTheme.colors.inputBackgroundNorm,
-                        backgroundColor = PassTheme.colors.noteInteractionNormMajor2,
+                        iconColor = colorScheme.onPrimaryContainer,
+                        backgroundColor = colorScheme.primaryContainer,
                         contentDescription = null
                     )
 
-                    PlanInfo.Hide -> {
-                        // No badge
-                    }
+                    PlanInfo.Hide -> Unit
                 }
             }
         ) {
             CircleTextIcon(
                 text = accountListItem.accountItem.initials,
-                backgroundColor = PassTheme.colors.interactionNormMajor2,
-                textColor = ProtonTheme.colors.textInverted,
-                shape = PassTheme.shapes.squircleSmallShape
+                backgroundColor = colorScheme.primary,
+                textColor = colorScheme.onPrimary,
+                shape = RoundedCornerShape(14.dp)
             )
         }
 
         Column(modifier = Modifier.weight(1f)) {
             val isDisabled = accountListItem.accountItem.state == AccountState.Disabled
-            Text.Body1Regular(
+            Text(
                 text = accountListItem.accountItem.name,
-                color = if (isDisabled) ProtonTheme.colors.textDisabled else ProtonTheme.colors.textNorm
+                style = MaterialTheme.typography.bodyLarge,
+                color = if (isDisabled) {
+                    colorScheme.onSurface.copy(alpha = 0.38f)
+                } else {
+                    colorScheme.onSurface
+                }
             )
             accountListItem.accountItem.email?.takeIfNotBlank()?.let {
-                Text.Body3Regular(
+                Text(
                     text = it,
-                    color = if (isDisabled) ProtonTheme.colors.textDisabled else ProtonTheme.colors.textWeak
+                    style = MaterialTheme.typography.bodySmall,
+                    color = if (isDisabled) {
+                        colorScheme.onSurface.copy(alpha = 0.38f)
+                    } else {
+                        colorScheme.onSurfaceVariant
+                    }
                 )
             }
         }
         if (isCollapsed) {
-            Icon.Default(
-                modifier = Modifier.padding(end = Spacing.small),
-                id = CompR.drawable.ic_chevron_tiny_down,
-                tint = PassTheme.colors.textWeak
+            Icon(
+                modifier = Modifier.padding(end = Spacing.medium),
+                painter = painterResource(CompR.drawable.ic_chevron_tiny_down),
+                contentDescription = null,
+                tint = colorScheme.onSurfaceVariant
             )
         } else {
             var expanded by remember { mutableStateOf(false) }
             if (accountListItem is AccountListItem.Primary) {
-                Icon.Default(
-                    id = CompR.drawable.ic_checkmark,
-                    tint = PassTheme.colors.interactionNormMajor2
+                Icon(
+                    painter = painterResource(CompR.drawable.ic_checkmark),
+                    contentDescription = null,
+                    tint = colorScheme.primary
                 )
             }
             Box {
@@ -136,15 +146,16 @@ fun AccountSwitcherRow(
                     modifier = Modifier.testTag(AccountSwitcherTestTag.ROW_OPTIONS),
                     onClick = { expanded = true }
                 ) {
-                    Icon.Default(
-                        id = CompR.drawable.ic_three_dots_vertical_24,
-                        tint = PassTheme.colors.textWeak
+                    Icon(
+                        painter = painterResource(CompR.drawable.ic_three_dots_vertical_24),
+                        contentDescription = null,
+                        tint = colorScheme.onSurfaceVariant
                     )
                 }
                 DropdownMenu(
-                    modifier = Modifier.background(PassTheme.colors.inputBackgroundStrong),
+                    shape = RoundedCornerShape(16.dp),
+                    containerColor = colorScheme.surfaceContainerHighest,
                     expanded = expanded,
-                    // Offset to align dropdown with the row since it's not positioned correctly
                     offset = DpOffset(0.dp, if (extraOffset) 80.dp else 40.dp),
                     onDismissRequest = { expanded = false }
                 ) {
@@ -158,6 +169,13 @@ fun AccountSwitcherRow(
                         when (it) {
                             ManageAccount ->
                                 DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.account_switcher_manage_account)) },
+                                    leadingIcon = {
+                                        Icon(
+                                            painter = painterResource(CoreR.drawable.ic_proton_cog_wheel),
+                                            contentDescription = null
+                                        )
+                                    },
                                     onClick = {
                                         expanded = false
                                         onEvent(
@@ -168,47 +186,58 @@ fun AccountSwitcherRow(
                                             )
                                         )
                                     }
-                                ) {
-                                    Icon.Default(id = CoreR.drawable.ic_proton_cog_wheel)
-                                    Spacer(modifier = Modifier.width(Spacing.small))
-                                    Text.Body1Regular(text = stringResource(R.string.account_switcher_manage_account))
-                                }
+                                )
 
                             SignOut ->
                                 DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.account_switcher_sign_out)) },
+                                    leadingIcon = {
+                                        Icon(
+                                            painter = painterResource(CoreR.drawable.ic_proton_arrow_out_from_rectangle),
+                                            contentDescription = null
+                                        )
+                                    },
                                     onClick = {
                                         expanded = false
                                         onEvent(AccountSwitchEvent.OnSignOut(accountListItem.accountItem.userId))
                                     }
-                                ) {
-                                    Icon.Default(id = CoreR.drawable.ic_proton_arrow_out_from_rectangle)
-                                    Spacer(modifier = Modifier.width(Spacing.small))
-                                    Text.Body1Regular(text = stringResource(R.string.account_switcher_sign_out))
-                                }
+                                )
 
                             SignIn ->
                                 DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.account_switcher_sign_in)) },
+                                    leadingIcon = {
+                                        Icon(
+                                            painter = painterResource(CoreR.drawable.ic_proton_arrow_in_to_rectangle),
+                                            contentDescription = null
+                                        )
+                                    },
                                     onClick = {
                                         expanded = false
                                         onEvent(AccountSwitchEvent.OnSignIn(accountListItem.accountItem.userId))
                                     }
-                                ) {
-                                    Icon.Default(id = CoreR.drawable.ic_proton_arrow_in_to_rectangle)
-                                    Spacer(modifier = Modifier.width(Spacing.small))
-                                    Text.Body1Regular(text = stringResource(R.string.account_switcher_sign_in))
-                                }
+                                )
 
                             Remove ->
                                 DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            text = stringResource(R.string.account_switcher_remove),
+                                            color = colorScheme.error
+                                        )
+                                    },
+                                    leadingIcon = {
+                                        Icon(
+                                            painter = painterResource(CoreR.drawable.ic_remove_account),
+                                            contentDescription = null,
+                                            tint = colorScheme.error
+                                        )
+                                    },
                                     onClick = {
                                         expanded = false
                                         onEvent(AccountSwitchEvent.OnRemoveAccount(accountListItem.accountItem.userId))
                                     }
-                                ) {
-                                    Icon.Default(id = CoreR.drawable.ic_remove_account)
-                                    Spacer(modifier = Modifier.width(Spacing.small))
-                                    Text.Body1Regular(text = stringResource(R.string.account_switcher_remove))
-                                }
+                                )
                         }
                     }
                 }
@@ -249,8 +278,6 @@ fun AccountSwitcherRowPreview(@PreviewParameter(ThemePreviewProvider::class) isD
 }
 
 object AccountSwitcherTestTag {
-
     const val COLLAPSED_ROW = "accountSwitcherCollapsedRow"
     const val ROW_OPTIONS = "accountSwitcherRowOptions"
-
 }

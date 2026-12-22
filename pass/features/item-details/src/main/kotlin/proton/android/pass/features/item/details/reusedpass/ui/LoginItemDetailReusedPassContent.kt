@@ -18,20 +18,24 @@
 
 package proton.android.pass.features.item.details.reusedpass.ui
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material.Scaffold
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import proton.android.pass.common.api.None
-import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonuimodels.api.masks.TextMask
 import proton.android.pass.composecomponents.impl.extension.toSmallResource
@@ -50,6 +54,7 @@ internal fun LoginItemDetailReusedPassContent(
 ) = with(state) {
     Scaffold(
         modifier = modifier.systemBarsPadding(),
+        containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
             BackArrowTopAppBar(
                 onUpClick = { onNavigated(ItemDetailsNavDestination.CloseScreen) }
@@ -67,9 +72,10 @@ internal fun LoginItemDetailReusedPassContent(
             IsLoadingState.NotLoading -> {
                 Column(
                     modifier = Modifier
-                        .background(PassTheme.colors.backgroundStrong)
+                        .fillMaxSize()
+                        .background(MaterialTheme.colorScheme.surface)
                         .padding(paddingValues = innerPaddingValues)
-                        .padding(top = Spacing.large)
+                        .padding(top = Spacing.medium)
                 ) {
                     LoginItemDetailReusedPassHeader(
                         modifier = Modifier.padding(horizontal = Spacing.medium),
@@ -78,32 +84,47 @@ internal fun LoginItemDetailReusedPassContent(
 
                     LazyColumn(
                         modifier = Modifier
-                            .background(PassTheme.colors.backgroundStrong)
+                            .fillMaxSize()
                             .padding(
                                 start = Spacing.medium,
                                 top = Spacing.large,
                                 end = Spacing.medium
                             ),
-                        verticalArrangement = Arrangement.spacedBy(space = Spacing.small)
+                        verticalArrangement = Arrangement.spacedBy(space = 2.dp)
                     ) {
-                        items(
+                        itemsIndexed(
                             items = duplicatedPasswordLoginItems,
-                            key = { it.key }
-                        ) { itemUiModel ->
-                            LoginRow(
-                                modifier = Modifier.clickable {
-                                    onNavigated(
-                                        ItemDetailsNavDestination.ViewItem(
-                                            shareId = itemUiModel.shareId,
-                                            itemId = itemUiModel.id
-                                        )
-                                    )
-                                },
-                                item = itemUiModel,
-                                vaultIcon = getShareIcon(itemUiModel.shareId)?.toSmallResource(),
-                                canLoadExternalImages = canLoadExternalImages,
-                                titleSuffix = None
-                            )
+                            key = { _, item -> item.key }
+                        ) { index, itemUiModel ->
+                            val topRadius = if (index == 0) 24.dp else 6.dp
+                            val bottomRadius = if (index == duplicatedPasswordLoginItems.lastIndex) 24.dp else 6.dp
+                            Surface(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(
+                                    topStart = topRadius,
+                                    topEnd = topRadius,
+                                    bottomStart = bottomRadius,
+                                    bottomEnd = bottomRadius
+                                ),
+                                color = MaterialTheme.colorScheme.surfaceContainerLow
+                            ) {
+                                LoginRow(
+                                    modifier = Modifier
+                                        .clickable {
+                                            onNavigated(
+                                                ItemDetailsNavDestination.ViewItem(
+                                                    shareId = itemUiModel.shareId,
+                                                    itemId = itemUiModel.id
+                                                )
+                                            )
+                                        }
+                                        .padding(horizontal = Spacing.medium, vertical = Spacing.small),
+                                    item = itemUiModel,
+                                    vaultIcon = getShareIcon(itemUiModel.shareId)?.toSmallResource(),
+                                    canLoadExternalImages = canLoadExternalImages,
+                                    titleSuffix = None
+                                )
+                            }
                         }
                     }
                 }

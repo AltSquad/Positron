@@ -20,7 +20,8 @@ package proton.android.pass.features.searchoptions
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.material.Surface
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -154,7 +155,7 @@ private fun filterRow(
     onClick: () -> Unit
 ): BottomSheetItem = object : BottomSheetItem {
 
-    val color = if (isSelected) PassTheme.colors.interactionNorm else PassTheme.colors.textNorm
+    val color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
 
     override val title: @Composable () -> Unit = {
         BottomSheetItemTitle(
@@ -176,7 +177,7 @@ private fun filterRow(
         if (isSelected) {
             BottomSheetItemIcon(
                 iconId = CoreR.drawable.ic_proton_checkmark,
-                tint = PassTheme.colors.interactionNormMajor1
+                tint = MaterialTheme.colorScheme.primary
             )
         }
     }

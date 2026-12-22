@@ -18,7 +18,8 @@
 
 package proton.android.pass.features.password.bottomsheet
 
-import androidx.compose.foundation.border
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,20 +31,26 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Icon
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.subheadlineNorm
+import androidx.compose.ui.unit.sp
 import proton.android.pass.common.api.PasswordStrength
 import proton.android.pass.commonrust.api.passwords.PasswordConfig
 import proton.android.pass.commonui.api.PassTheme
@@ -52,7 +59,6 @@ import proton.android.pass.commonui.api.ThemedBooleanPreviewProvider
 import proton.android.pass.commonui.api.toPasswordAnnotatedString
 import proton.android.pass.commonuimodels.api.passwords.PasswordChecksUiState
 import proton.android.pass.composecomponents.impl.R
-import proton.android.pass.composecomponents.impl.buttons.CircleIconButton
 import proton.android.pass.composecomponents.impl.item.PassPasswordChecksList
 import proton.android.pass.composecomponents.impl.item.PassPasswordStrengthItem
 import proton.android.pass.composecomponents.impl.labels.PassPasswordStrengthLabel
@@ -67,106 +73,140 @@ internal fun GeneratePasswordViewContent(
     state: GeneratePasswordUiState,
     onEvent: (GeneratePasswordUiEvent) -> Unit
 ) = with(state) {
+    val targetProgress = when (passwordStrength) {
+        PasswordStrength.Strong -> 1f
+        PasswordStrength.Weak -> 0.55f
+        PasswordStrength.Vulnerable -> 0.25f
+        PasswordStrength.None -> 0f
+    }
+    val strengthProgress by animateFloatAsState(
+        targetValue = targetProgress,
+        label = "passwordStrengthProgress"
+    )
+    val strengthColor by animateColorAsState(
+        targetValue = when (passwordStrength) {
+            PasswordStrength.Strong -> PassTheme.colors.signalSuccess
+            PasswordStrength.Weak -> PassTheme.colors.signalWarning
+            PasswordStrength.Vulnerable -> MaterialTheme.colorScheme.error
+            PasswordStrength.None -> MaterialTheme.colorScheme.outlineVariant
+        },
+        label = "passwordStrengthColor"
+    )
+
     Column(
         modifier = modifier,
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.mediumSmall)
     ) {
-        Column(
+        Surface(
             modifier = Modifier
-                .defaultMinSize(minHeight = 110.dp)
+                .fillMaxWidth()
+                .defaultMinSize(minHeight = 112.dp)
                 .wrapContentHeight(align = Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(Spacing.small)
+            shape = RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh
         ) {
-            Row(
-                modifier = Modifier,
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(Spacing.mediumSmall)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(Spacing.medium),
+                verticalArrangement = Arrangement.spacedBy(Spacing.mediumSmall)
             ) {
                 Row(
-                    modifier = Modifier
-                        .defaultMinSize(minHeight = 52.dp)
-                        .weight(1f)
-                        .border(
-                            width = 1.dp,
-                            color = PassTheme.colors.inputBorderStrong,
-                            shape = RoundedCornerShape(size = Spacing.mediumSmall)
-                        )
-                        .padding(all = Spacing.mediumSmall),
+                    modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(space = Spacing.mediumSmall)
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.mediumSmall)
                 ) {
                     Text(
                         modifier = Modifier.weight(weight = 1f),
                         text = password.toPasswordAnnotatedString(
-                            digitColor = PassTheme.colors.loginInteractionNormMajor2,
-                            symbolColor = PassTheme.colors.aliasInteractionNormMajor2,
-                            letterColor = PassTheme.colors.textNorm
+                            digitColor = MaterialTheme.colorScheme.primary,
+                            symbolColor = MaterialTheme.colorScheme.tertiary,
+                            letterColor = MaterialTheme.colorScheme.onSurface
                         ),
-                        style = ProtonTheme.typography.subheadlineNorm.copy(fontFamily = FontFamily.Monospace)
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontFamily = FontFamily.Monospace,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 0.6.sp,
+                            lineHeight = 26.sp
+                        )
                     )
 
-                    PasswordInputLeadingIcon(
-                        passwordStrength = passwordStrength
-                    )
+                    FilledTonalIconButton(
+                        modifier = Modifier.size(44.dp),
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                        ),
+                        onClick = { onEvent(GeneratePasswordUiEvent.OnRegeneratePasswordClick) }
+                    ) {
+                        Icon(
+                            painter = painterResource(
+                                me.proton.core.presentation.compose.R.drawable.ic_proton_arrows_rotate
+                            ),
+                            contentDescription = stringResource(
+                                PasswordR.string.regenerate_password_icon_content_description
+                            )
+                        )
+                    }
                 }
 
-                CircleIconButton(
-                    modifier = Modifier.size(size = 40.dp),
-                    backgroundColor = PassTheme.colors.loginInteractionNormMinor1,
-                    onClick = { onEvent(GeneratePasswordUiEvent.OnRegeneratePasswordClick) }
-                ) {
-                    Icon(
-                        painter = painterResource(
-                            me.proton.core.presentation.compose.R.drawable.ic_proton_arrows_rotate
-                        ),
-                        contentDescription = stringResource(
-                            PasswordR.string.regenerate_password_icon_content_description
-                        ),
-                        tint = PassTheme.colors.loginInteractionNormMajor2
-                    )
-                }
-            }
+                LinearProgressIndicator(
+                    progress = { strengthProgress },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(8.dp)
+                        .clip(RoundedCornerShape(999.dp)),
+                    color = strengthColor,
+                    trackColor = MaterialTheme.colorScheme.surfaceContainerHighest
+                )
 
-
-            if (isPasswordChecksEnabled) {
-                Spacer(modifier = Modifier.height(Spacing.extraSmall))
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.small)
-                ) {
+                if (isPasswordChecksEnabled) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(Spacing.extraSmall)
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.small)
                     ) {
+                        PasswordInputLeadingIcon(passwordStrength = passwordStrength)
                         PassPasswordStrengthLabel(
                             passwordStrength = passwordStrength,
                             labelPrefix = stringResource(R.string.password_strength_prefix)
                         )
                     }
                     PassPasswordChecksList(checks = passwordChecks)
+                } else {
+                    PassPasswordStrengthItem(passwordStrength = passwordStrength)
                 }
-            }
-
-            if (!isPasswordChecksEnabled) {
-                PassPasswordStrengthItem(passwordStrength = passwordStrength)
             }
         }
 
-        passwordConfig?.let { config ->
-            when (config) {
-                is PasswordConfig.Memorable -> {
-                    GeneratePasswordWordsContent(
-                        config = config,
-                        onEvent = onEvent
-                    )
-                }
+        Spacer(modifier = Modifier.height(Spacing.extraSmall))
 
-                is PasswordConfig.Random -> {
-                    GeneratePasswordRandomContent(
-                        config = config,
-                        onEvent = onEvent
-                    )
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = Spacing.medium, vertical = Spacing.mediumSmall)
+            ) {
+                passwordConfig?.let { config ->
+                    when (config) {
+                        is PasswordConfig.Memorable -> {
+                            GeneratePasswordWordsContent(
+                                config = config,
+                                onEvent = onEvent
+                            )
+                        }
+
+                        is PasswordConfig.Random -> {
+                            GeneratePasswordRandomContent(
+                                config = config,
+                                onEvent = onEvent
+                            )
+                        }
+                    }
                 }
             }
         }

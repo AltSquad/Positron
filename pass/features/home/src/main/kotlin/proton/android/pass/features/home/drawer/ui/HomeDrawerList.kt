@@ -21,6 +21,8 @@ package proton.android.pass.features.home.drawer.ui
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -36,7 +38,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import proton.android.pass.common.api.toOption
-import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonuimodels.api.FolderUiModel
 import proton.android.pass.composecomponents.impl.extension.toColor
@@ -48,7 +50,6 @@ import proton.android.pass.composecomponents.impl.folders.containsFolderId
 import proton.android.pass.composecomponents.impl.folders.expandAncestors
 import proton.android.pass.composecomponents.impl.folders.flattenVisibleFolders
 import proton.android.pass.composecomponents.impl.folders.foldersToExpand
-import proton.android.pass.composecomponents.impl.form.PassDivider
 import proton.android.pass.domain.FolderId
 import proton.android.pass.domain.ShareId
 import proton.android.pass.domain.VaultWithItemCount
@@ -148,8 +149,8 @@ internal fun HomeDrawerList(
         item {
             HomeDrawerRow(
                 shareIconRes = CompR.drawable.ic_brand_pass,
-                iconColor = PassTheme.colors.interactionNormMajor2,
-                iconBackgroundColor = PassTheme.colors.interactionNormMinor1,
+                iconColor = PastelIconColors.AllItems.content,
+                iconBackgroundColor = PastelIconColors.AllItems.container,
                 name = stringResource(id = R.string.home_drawer_all_items),
                 itemsCount = allItemsCount,
                 isSelected = vaultSelectionOption is VaultSelectionOption.AllVaults,
@@ -158,7 +159,10 @@ internal fun HomeDrawerList(
         }
 
         item {
-            PassDivider(modifier = Modifier.padding(horizontal = Spacing.medium))
+            HorizontalDivider(
+                modifier = Modifier.padding(horizontal = Spacing.medium, vertical = 4.dp),
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)
+            )
         }
 
         vaultShares.forEach { vaultShare ->
@@ -273,9 +277,10 @@ internal fun HomeDrawerList(
             }
 
             item(key = "divider_$shareIdStr") {
-                PassDivider(
+                HorizontalDivider(
                     modifier = (if (isRevealing) Modifier else Modifier.animateItem())
-                        .padding(horizontal = Spacing.medium)
+                        .padding(horizontal = Spacing.medium, vertical = 2.dp),
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
                 )
             }
         }
@@ -284,8 +289,8 @@ internal fun HomeDrawerList(
             item {
                 HomeDrawerRow(
                     shareIconRes = CoreR.drawable.ic_proton_user_arrow_left,
-                    iconColor = PassTheme.colors.interactionNormMajor2,
-                    iconBackgroundColor = PassTheme.colors.interactionNormMinor1,
+                    iconColor = PastelIconColors.Login.content,
+                    iconBackgroundColor = PastelIconColors.Login.container,
                     name = stringResource(id = R.string.item_type_filter_items_shared_with_me),
                     itemsCount = sharedWithMeItemsCount,
                     isSelected = vaultSelectionOption is VaultSelectionOption.SharedWithMe,
@@ -294,7 +299,10 @@ internal fun HomeDrawerList(
             }
 
             item {
-                PassDivider(modifier = Modifier.padding(horizontal = Spacing.medium))
+                HorizontalDivider(
+                    modifier = Modifier.padding(horizontal = Spacing.medium, vertical = 2.dp),
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
+                )
             }
         }
 
@@ -302,8 +310,8 @@ internal fun HomeDrawerList(
             item {
                 HomeDrawerRow(
                     shareIconRes = CoreR.drawable.ic_proton_user_arrow_right,
-                    iconColor = PassTheme.colors.interactionNormMajor2,
-                    iconBackgroundColor = PassTheme.colors.interactionNormMinor1,
+                    iconColor = PastelIconColors.Alias.content,
+                    iconBackgroundColor = PastelIconColors.Alias.container,
                     name = stringResource(id = R.string.item_type_filter_items_shared_by_me),
                     itemsCount = sharedByMeItemsCount,
                     isSelected = vaultSelectionOption is VaultSelectionOption.SharedByMe,
@@ -312,15 +320,18 @@ internal fun HomeDrawerList(
             }
 
             item {
-                PassDivider(modifier = Modifier.padding(horizontal = Spacing.medium))
+                HorizontalDivider(
+                    modifier = Modifier.padding(horizontal = Spacing.medium, vertical = 2.dp),
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
+                )
             }
         }
 
         item {
             HomeDrawerRow(
                 shareIconRes = CoreR.drawable.ic_proton_trash,
-                iconColor = PassTheme.colors.textWeak,
-                iconBackgroundColor = PassTheme.colors.textDisabled,
+                iconColor = PastelIconColors.Trash.content,
+                iconBackgroundColor = PastelIconColors.Trash.container,
                 name = stringResource(id = R.string.vault_drawer_item_trash),
                 itemsCount = trashedItemsCount,
                 isSelected = vaultSelectionOption is VaultSelectionOption.Trash,

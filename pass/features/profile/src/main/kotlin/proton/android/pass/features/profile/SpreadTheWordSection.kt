@@ -18,23 +18,20 @@
 
 package proton.android.pass.features.profile
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import me.proton.core.presentation.R as CoreR
 import proton.android.pass.commonui.api.PassTheme
-import proton.android.pass.commonui.api.Spacing
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.ThemePreviewProvider
-import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
-import proton.android.pass.composecomponents.impl.form.PassDivider
+import proton.android.pass.composecomponents.impl.setting.ExpressiveSectionTitle
+import proton.android.pass.composecomponents.impl.setting.ExpressiveSettingGroup
 import proton.android.pass.composecomponents.impl.setting.PastelMenuIcon
 import proton.android.pass.composecomponents.impl.setting.SettingOption
 
@@ -44,37 +41,37 @@ internal fun SpreadTheWordSection(
     onTellAFriendClick: () -> Unit,
     onRateAppClick: () -> Unit
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
-        Text(
-            text = stringResource(R.string.profile_spread_the_word),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.primary
+    Column(modifier = modifier) {
+        ExpressiveSectionTitle(text = stringResource(R.string.profile_spread_the_word))
+        ExpressiveSettingGroup(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            items = listOf(
+                {
+                    SettingOption(
+                        text = stringResource(R.string.profile_option_tell_a_friend),
+                        leadingIcon = {
+                            PastelMenuIcon(
+                                iconRes = CoreR.drawable.ic_proton_paper_plane,
+                                colors = PastelIconColors.Passkeys
+                            )
+                        },
+                        onClick = onTellAFriendClick
+                    )
+                },
+                {
+                    SettingOption(
+                        text = stringResource(R.string.profile_option_rating),
+                        leadingIcon = {
+                            PastelMenuIcon(
+                                iconRes = CoreR.drawable.ic_proton_heart,
+                                colors = PastelIconColors.Identity
+                            )
+                        },
+                        onClick = onRateAppClick
+                    )
+                }
+            )
         )
-        Column(
-            modifier = Modifier.roundedContainerNorm()
-        ) {
-            SettingOption(
-                text = stringResource(R.string.profile_option_tell_a_friend),
-                leadingIcon = {
-                    PastelMenuIcon(
-                        iconRes = CoreR.drawable.ic_proton_paper_plane,
-                        tint = Color(0xFF4FC3F7)
-                    )
-                },
-                onClick = onTellAFriendClick
-            )
-            PassDivider()
-            SettingOption(
-                text = stringResource(R.string.profile_option_rating),
-                leadingIcon = {
-                    PastelMenuIcon(
-                        iconRes = CoreR.drawable.ic_proton_heart,
-                        tint = Color(0xFFF06292)
-                    )
-                },
-                onClick = onRateAppClick
-            )
-        }
     }
 }
 

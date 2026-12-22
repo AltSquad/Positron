@@ -1,41 +1,48 @@
 /*
  * Copyright (c) 2025-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.features.vault.organise
 
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Checkbox
-import androidx.compose.material.Surface
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.unit.dp
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
@@ -43,7 +50,6 @@ import proton.android.pass.composecomponents.impl.bottomsheet.VaultRowTestTag
 import proton.android.pass.composecomponents.impl.extension.toColor
 import proton.android.pass.composecomponents.impl.extension.toResource
 import proton.android.pass.composecomponents.impl.icon.VaultIcon
-import proton.android.pass.composecomponents.impl.text.Text
 import proton.android.pass.domain.ShareColor
 import proton.android.pass.domain.ShareIcon
 import proton.android.pass.domain.ShareId
@@ -52,6 +58,7 @@ import proton.android.pass.features.vault.R
 @Composable
 internal fun OrganiseVaultsRow(
     modifier: Modifier = Modifier,
+    shape: Shape = RoundedCornerShape(20.dp),
     shareId: ShareId,
     @DrawableRes shareIconRes: Int,
     iconColor: Color,
@@ -61,45 +68,59 @@ internal fun OrganiseVaultsRow(
     isSelected: Boolean,
     onClick: (ShareId, Boolean) -> Unit
 ) {
-    Row(
+    Surface(
         modifier = modifier
             .fillMaxWidth()
-            .background(PassTheme.colors.backgroundStrong)
-            .clickable { onClick(shareId, !isSelected) }
-            .padding(vertical = Spacing.mediumSmall),
-        verticalAlignment = Alignment.CenterVertically
+            .clip(shape)
+            .clickable { onClick(shareId, !isSelected) },
+        shape = shape,
+        color = MaterialTheme.colorScheme.surfaceContainerLow
     ) {
-
-        Checkbox(
-            checked = isSelected,
-            onCheckedChange = { onClick(shareId, it) }
-        )
-
-        VaultIcon(
-            icon = shareIconRes,
-            iconColor = iconColor,
-            backgroundColor = iconBackgroundColor
-        )
-
-        Column(
+        Row(
             modifier = Modifier
-                .weight(weight = 1f)
-                .padding(start = Spacing.mediumSmall),
-            verticalArrangement = Arrangement.spacedBy(space = Spacing.extraSmall)
+                .fillMaxWidth()
+                .padding(horizontal = Spacing.small, vertical = Spacing.mediumSmall),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text.Body1Regular(
-                modifier = Modifier.testTag(VaultRowTestTag.vault(shareId)),
-                text = name
+            Checkbox(
+                checked = isSelected,
+                onCheckedChange = { onClick(shareId, it) },
+                colors = CheckboxDefaults.colors(
+                    checkedColor = MaterialTheme.colorScheme.primary,
+                    checkmarkColor = MaterialTheme.colorScheme.onPrimary,
+                    uncheckedColor = MaterialTheme.colorScheme.outline
+                )
             )
 
-            Text.Body2Regular(
-                text = pluralStringResource(
-                    R.plurals.organise_vaults_item_count,
-                    itemsCount,
-                    itemsCount
-                ),
-                color = PassTheme.colors.textWeak
+            VaultIcon(
+                icon = shareIconRes,
+                iconColor = iconColor,
+                backgroundColor = iconBackgroundColor
             )
+
+            Column(
+                modifier = Modifier
+                    .weight(weight = 1f)
+                    .padding(start = Spacing.mediumSmall, end = Spacing.small),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    modifier = Modifier.testTag(VaultRowTestTag.vault(shareId)),
+                    text = name,
+                    style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+
+                Text(
+                    text = pluralStringResource(
+                        R.plurals.organise_vaults_item_count,
+                        itemsCount,
+                        itemsCount
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
         }
     }
 }
@@ -108,7 +129,7 @@ internal fun OrganiseVaultsRow(
 @Composable
 fun OrganiseVaultsRowPreview(@PreviewParameter(ThemePreviewProvider::class) isDark: Boolean) {
     PassTheme(isDark = isDark) {
-        Surface {
+        Surface(color = MaterialTheme.colorScheme.surface) {
             OrganiseVaultsRow(
                 shareId = ShareId(""),
                 shareIconRes = ShareIcon.Icon1.toResource(),

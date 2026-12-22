@@ -23,7 +23,7 @@
     <string name="configure_extra_password_enter_extra_password">Extra password</string>
     <string name="configure_extra_password_repeat_extra_password">Repeat password</string>
     <string name="configure_extra_password_description">You will be asked for this password during login and when switching from another app to Positron on web.</string>
-    <string name="configure_extra_password_warning">Caution: You won’t be able to access your Pass account if you lose this password.</string>
+    <string name="configure_extra_password_warning">Caution: You will not be able to access your Positron vault if you lose this password.</string>
 
     <string name="configure_extra_password_mismatch">Passwords do not match</string>
 

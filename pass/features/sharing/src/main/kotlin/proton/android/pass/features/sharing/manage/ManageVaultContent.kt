@@ -22,7 +22,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.material.Scaffold
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,8 +50,10 @@ fun ManageVaultContent(
     onViewGroupMembersClick: (GroupId) -> Unit,
     onRetry: () -> Unit
 ) {
+    val colorScheme = MaterialTheme.colorScheme
     Scaffold(
         modifier = modifier.systemBarsPadding(),
+        containerColor = colorScheme.surface,
         topBar = {
             BackArrowTopAppBar(
                 title = "",
@@ -121,16 +124,16 @@ fun ManageVaultContent(
                 when (state.shareOptions.subtitle) {
                     ShareOptions.ShareOptionsSubtitle.LimitReached -> {
                         val limitReachedText = buildAnnotatedString {
-                            withStyle(SpanStyle(color = PassTheme.colors.textNorm)) {
+                            withStyle(SpanStyle(color = colorScheme.onPrimaryContainer)) {
                                 append(stringResource(id = R.string.sharing_limit_reached))
                             }
                             append(" ")
-                            withStyle(SpanStyle(color = PassTheme.colors.interactionNormMajor2)) {
+                            withStyle(SpanStyle(color = colorScheme.primary)) {
                                 append(stringResource(id = R.string.sharing_invites_info_upgrade_text))
                             }
                         }
                         InfoBanner(
-                            backgroundColor = PassTheme.colors.interactionNormMinor1,
+                            backgroundColor = colorScheme.primaryContainer,
                             text = limitReachedText,
                             onClick = { onNavigateEvent(SharingNavigation.Upgrade) }
                         )

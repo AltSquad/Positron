@@ -18,28 +18,26 @@
 
 package proton.android.pass.features.password.bottomsheet
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Icon
-import androidx.compose.material.Surface
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.unit.dp
 import proton.android.pass.commonui.api.PassTheme
-import proton.android.pass.commonui.api.Radius
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemedBooleanPreviewProvider
-import proton.android.pass.commonui.api.applyIf
-import proton.android.pass.composecomponents.impl.text.Text
 import me.proton.core.presentation.R as CoreR
 
 @Composable
@@ -56,46 +54,52 @@ internal fun GeneratePasswordSelectorRow(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text.Body2Regular(
+        Text(
             text = title,
-            color = PassTheme.colors.textNorm
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.Medium,
+            color = MaterialTheme.colorScheme.onSurface
         )
 
-        Row(
-            modifier = Modifier
-                .padding(vertical = Spacing.small)
-                .clip(RoundedCornerShape(size = Radius.small))
-                .applyIf(
-                    condition = isSelectable,
-                    ifTrue = {
-                        background(PassTheme.colors.loginInteractionNormMajor1)
-                            .clickable(onClick = onClick)
-                            .padding(
-                                start = Spacing.small,
-                                top = Spacing.extraSmall,
-                                bottom = Spacing.extraSmall,
-                                end = Spacing.extraSmall
-                            )
-                    },
-                    ifFalse = {
-                        background(PassTheme.colors.loginInteractionNormMinor1)
-                            .padding(all = Spacing.small)
-                    }
-                ),
-            horizontalArrangement = Arrangement.spacedBy(space = Spacing.extraSmall),
-            verticalAlignment = Alignment.CenterVertically
+        Surface(
+            modifier = Modifier.padding(vertical = Spacing.extraSmall),
+            shape = RoundedCornerShape(20.dp),
+            color = if (isSelectable) {
+                MaterialTheme.colorScheme.primaryContainer
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerHighest
+            },
+            enabled = isSelectable,
+            onClick = onClick
         ) {
-            Text.Body3Medium(
-                text = selectedValue,
-                color = if (isSelectable) PassTheme.colors.textInvert else PassTheme.colors.textNorm
-            )
-
-            if (isSelectable) {
-                Icon(
-                    painter = painterResource(CoreR.drawable.ic_proton_chevron_tiny_down),
-                    contentDescription = iconContentDescription,
-                    tint = PassTheme.colors.textInvert
+            Row(
+                modifier = Modifier.padding(
+                    start = Spacing.mediumSmall,
+                    top = 6.dp,
+                    bottom = 6.dp,
+                    end = if (isSelectable) Spacing.small else Spacing.mediumSmall
+                ),
+                horizontalArrangement = Arrangement.spacedBy(space = Spacing.extraSmall),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = selectedValue,
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (isSelectable) {
+                        MaterialTheme.colorScheme.onPrimaryContainer
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    }
                 )
+
+                if (isSelectable) {
+                    Icon(
+                        painter = painterResource(CoreR.drawable.ic_proton_chevron_tiny_down),
+                        contentDescription = iconContentDescription,
+                        tint = MaterialTheme.colorScheme.onPrimaryContainer
+                    )
+                }
             }
         }
     }

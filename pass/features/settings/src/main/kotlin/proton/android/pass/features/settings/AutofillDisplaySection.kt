@@ -1,9 +1,7 @@
 package proton.android.pass.features.settings
 
 import android.os.Build
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -13,11 +11,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
-import androidx.compose.ui.unit.dp
+import me.proton.core.presentation.R as CoreR
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.ThemePreviewProvider
-import proton.android.pass.composecomponents.impl.setting.ExpressiveRowContainer
 import proton.android.pass.composecomponents.impl.setting.ExpressiveSectionTitle
+import proton.android.pass.composecomponents.impl.setting.ExpressiveSettingGroup
+import proton.android.pass.composecomponents.impl.setting.PastelMenuIcon
 import proton.android.pass.composecomponents.impl.setting.SettingOption
 import proton.android.pass.composecomponents.impl.setting.SettingToggle
 import proton.android.pass.preferences.AutofillDisplayPreference
@@ -29,46 +29,55 @@ internal fun AutofillDisplaySection(
     isAutosaveEnabled: Boolean,
     onEvent: (SettingsContentEvent) -> Unit
 ) {
-    Column(
-        modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        ExpressiveSectionTitle(text = stringResource(R.string.settings_autofill_section_title))
-
+    val items = buildList<@Composable () -> Unit> {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            val autofillDisplaySubtitleId = remember(autofillDisplayPreference) {
-                when (autofillDisplayPreference) {
-                    AutofillDisplayPreference.Inline -> R.string.settings_autofill_display_inline
-                    AutofillDisplayPreference.Popup -> R.string.settings_autofill_display_popup
+            add {
+                val autofillDisplaySubtitleId = remember(autofillDisplayPreference) {
+                    when (autofillDisplayPreference) {
+                        AutofillDisplayPreference.Inline -> R.string.settings_autofill_display_inline
+                        AutofillDisplayPreference.Popup -> R.string.settings_autofill_display_popup
+                    }
                 }
-            }
-            ExpressiveRowContainer(index = 0, count = 1) {
                 SettingOption(
                     text = stringResource(autofillDisplaySubtitleId),
                     label = stringResource(R.string.settings_autofill_display_title),
+                    leadingIcon = {
+                        PastelMenuIcon(
+                            iconRes = CoreR.drawable.ic_proton_bolt,
+                            colors = PastelIconColors.Autofill
+                        )
+                    },
                     onClick = { onEvent(SettingsContentEvent.SelectAutofillDisplay) }
                 )
             }
-            Text(
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
-                text = stringResource(R.string.settings_autofill_display_subtitle),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
         }
-
-        ExpressiveRowContainer(index = 0, count = 1) {
+        add {
             SettingToggle(
                 text = stringResource(R.string.settings_autosave_prompt_title),
                 isChecked = isAutosaveEnabled,
+                leadingIcon = {
+                    PastelMenuIcon(
+                        iconRes = CoreR.drawable.ic_proton_folder_arrow_in,
+                        colors = PastelIconColors.CreditCard
+                    )
+                },
+                belowContent = {
+                    Text(
+                        text = stringResource(R.string.settings_autosave_prompt_subtitle),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                },
                 onClick = { onEvent(SettingsContentEvent.OnAutosaveChange(it)) }
             )
         }
-        Text(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
-            text = stringResource(R.string.settings_autosave_prompt_subtitle),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+    }
+
+    Column(modifier = modifier) {
+        ExpressiveSectionTitle(text = stringResource(R.string.settings_autofill_section_title))
+        ExpressiveSettingGroup(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            items = items
         )
     }
 }

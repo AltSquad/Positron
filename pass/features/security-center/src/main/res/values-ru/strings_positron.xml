@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_center_score_title">Состояние защиты</string>
+    <string name="security_center_score_excellent">Надёжная защита</string>
+    <string name="security_center_score_good">Требуется проверка</string>
+    <string name="security_center_score_attention">Нужны действия</string>
+    <string name="security_center_score_checking">Анализ хранилища…</string>
+    <string name="security_center_score_all_clear">Активных угроз и слабых паролей не обнаружено.</string>
+    <string name="security_center_score_issues_summary">Замечаний к проверке: %1$d</string>
+    <string name="security_center_score_sentinel_active">Sentinel активен</string>
+</resources>

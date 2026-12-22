@@ -43,8 +43,9 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.Icon
-import androidx.compose.material.Scaffold
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -69,8 +70,7 @@ import proton.android.pass.common.api.Some
 import proton.android.pass.common.api.toOption
 import proton.android.pass.commonui.api.GroupedItemList
 import proton.android.pass.commonui.api.HomeListItem
-import proton.android.pass.commonui.api.PassPalette
-import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.TestTags.HOME_EMPTY_TAG
 import proton.android.pass.commonui.api.TestTags.HOME_ITEM_LIST_TAG
@@ -91,7 +91,6 @@ import proton.android.pass.composecomponents.impl.item.header.ItemListHeader
 import proton.android.pass.composecomponents.impl.item.header.SortingButton
 import proton.android.pass.composecomponents.impl.item.icon.ThreeDotsMenuButton
 import proton.android.pass.composecomponents.impl.pinning.PinCarousel
-import proton.android.pass.composecomponents.impl.topbar.CollapsibleSearchTopBar
 import proton.android.pass.composecomponents.impl.topbar.iconbutton.ArrowBackIconButton
 import proton.android.pass.domain.ItemId
 import proton.android.pass.domain.ShareId
@@ -141,6 +140,7 @@ internal fun HomeContent(
         modifier = modifier
             .statusBarsPadding()
             .nestedScroll(barScrollConnection),
+        containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
             val placeholderText = if (uiState.pinningUiState.inPinningMode) {
                 stringResource(R.string.search_topbar_placeholder_pinning)
@@ -203,7 +203,7 @@ internal fun HomeContent(
                                     ?: stringResource(R.string.home_topbar_title_folder_fallback)
                         }
                     }
-                    CollapsibleSearchTopBar(
+                    PositronSearchTopBar(
                         scrollBehavior = scrollBehavior,
                         title = topBarTitle,
                         searchQuery = uiState.searchUiState.searchQuery,
@@ -219,7 +219,7 @@ internal fun HomeContent(
                                     modifier = Modifier.size(24.dp),
                                     painter = painterResource(CoreR.drawable.ic_proton_folder_filled),
                                     contentDescription = null,
-                                    tint = PassPalette.FolderYellow
+                                    tint = PastelIconColors.Note.content
                                 )
                             }
                         } else {
@@ -235,7 +235,7 @@ internal fun HomeContent(
                                     modifier = Modifier
                                         .size(24.dp)
                                         .clip(CircleShape)
-                                        .background(PassTheme.colors.backgroundMedium)
+                                        .background(MaterialTheme.colorScheme.surfaceContainerHigh)
                                         .clickable { onEvent(HomeUiEvent.RevealFolderInDrawerClick) },
                                     contentAlignment = Alignment.Center
                                 ) {
@@ -245,7 +245,7 @@ internal fun HomeContent(
                                         contentDescription = stringResource(
                                             R.string.home_topbar_folder_drawer_content_description
                                         ),
-                                        tint = PassTheme.colors.textWeak
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
                             }
@@ -557,9 +557,9 @@ private fun HomeTopBarActions(uiState: HomeUiState, onEvent: (HomeUiEvent) -> Un
 
         val (backgroundColor, iconColor) =
             if (uiState.homeListUiState.searchFilterType != SearchFilterType.All) {
-                PassTheme.colors.interactionNormMajor2 to PassTheme.colors.textInvert
+                MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer
             } else {
-                Color.Transparent to PassTheme.colors.textWeak
+                Color.Transparent to MaterialTheme.colorScheme.onSurfaceVariant
             }
         ThreeDotsMenuButton(
             modifier = Modifier
@@ -593,27 +593,27 @@ private fun HomeDrawerIcon(
                     VaultSelectionOption.AllVaults -> {
                         AllVaultsIcon(
                             modifier = modifier,
-                            size = 48,
+                            size = 44,
                             onClick = { onEvent(HomeUiEvent.DrawerIconClick) }
                         )
                     }
 
                     VaultSelectionOption.SharedWithMe -> {
                         VaultIcon(
-                            modifier = modifier.size(48.dp),
+                            modifier = modifier.size(44.dp),
                             icon = CoreR.drawable.ic_proton_user_arrow_left,
-                            iconColor = PassTheme.colors.interactionNormMajor2,
-                            backgroundColor = PassTheme.colors.interactionNormMinor1,
+                            iconColor = PastelIconColors.Login.content,
+                            backgroundColor = PastelIconColors.Login.container,
                             onClick = { onEvent(HomeUiEvent.DrawerIconClick) }
                         )
                     }
 
                     VaultSelectionOption.SharedByMe -> {
                         VaultIcon(
-                            modifier = modifier.size(48.dp),
+                            modifier = modifier.size(44.dp),
                             icon = CoreR.drawable.ic_proton_user_arrow_right,
-                            iconColor = PassTheme.colors.interactionNormMajor2,
-                            backgroundColor = PassTheme.colors.interactionNormMinor1,
+                            iconColor = PastelIconColors.Alias.content,
+                            backgroundColor = PastelIconColors.Alias.container,
                             onClick = { onEvent(HomeUiEvent.DrawerIconClick) }
                         )
                     }
@@ -621,7 +621,7 @@ private fun HomeDrawerIcon(
                     VaultSelectionOption.Trash -> {
                         TrashVaultIcon(
                             modifier = modifier,
-                            size = 48,
+                            size = 44,
                             iconSize = 20,
                             onClick = { onEvent(HomeUiEvent.DrawerIconClick) }
                         )
@@ -629,7 +629,7 @@ private fun HomeDrawerIcon(
 
                     is VaultSelectionOption.Folder -> {
                         FolderIcon(
-                            modifier = modifier.size(48.dp),
+                            modifier = modifier.size(44.dp),
                             onClick = { onEvent(HomeUiEvent.DrawerIconClick) }
                         )
                     }
@@ -638,7 +638,7 @@ private fun HomeDrawerIcon(
 
             is Some -> {
                 VaultIcon(
-                    modifier = modifier.size(48.dp),
+                    modifier = modifier.size(44.dp),
                     backgroundColor = selectedVaultOption.value.color.toColor(true),
                     iconColor = selectedVaultOption.value.color.toColor(),
                     icon = selectedVaultOption.value.icon.toResource(),

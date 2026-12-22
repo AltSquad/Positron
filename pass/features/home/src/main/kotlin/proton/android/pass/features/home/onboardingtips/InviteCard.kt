@@ -20,7 +20,8 @@ package proton.android.pass.features.home.onboardingtips
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.Surface
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -69,10 +70,11 @@ internal fun InviteCard(
 
     SpotlightCard(
         modifier = modifier,
-        backgroundColor = PassTheme.colors.backgroundMedium,
+        backgroundColor = MaterialTheme.colorScheme.surfaceContainerLow,
         title = title,
         body = body,
-        titleColor = PassTheme.colors.textNorm,
+        titleColor = MaterialTheme.colorScheme.onSurface,
+        subtitleColor = MaterialTheme.colorScheme.onSurfaceVariant,
         image = {
             Image(
                 modifier = Modifier.size(60.dp),

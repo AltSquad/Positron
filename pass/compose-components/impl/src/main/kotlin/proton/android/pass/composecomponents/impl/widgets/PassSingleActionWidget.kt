@@ -1,19 +1,19 @@
 /*
  * Copyright (c) 2024-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.composecomponents.impl.widgets
@@ -21,21 +21,20 @@ package proton.android.pass.composecomponents.impl.widgets
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
-import androidx.compose.ui.unit.sp
-import me.proton.core.compose.theme.ProtonTheme
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
 import proton.android.pass.commonui.api.applyIf
-import proton.android.pass.commonui.api.heroNorm
 import proton.android.pass.composecomponents.impl.buttons.PassCircleButton
 import proton.android.pass.composecomponents.impl.container.roundedContainer
 
@@ -48,11 +47,12 @@ fun PassSingleActionWidget(
     onActionClick: () -> Unit,
     topRightIcon: @Composable (() -> Unit)? = null
 ) {
+    val scheme = MaterialTheme.colorScheme
     Column(
         modifier = modifier
             .roundedContainer(
-                backgroundColor = PassTheme.colors.interactionNormMinor2,
-                borderColor = PassTheme.colors.interactionNormMinor1
+                backgroundColor = scheme.surfaceContainerLow,
+                borderColor = Color.Transparent
             )
             .padding(all = Spacing.small)
             .applyIf(
@@ -69,16 +69,17 @@ fun PassSingleActionWidget(
         Text(
             modifier = Modifier.padding(horizontal = Spacing.medium),
             text = title,
-            fontSize = 24.sp,
             textAlign = TextAlign.Center,
-            style = PassTheme.typography.heroNorm()
+            style = MaterialTheme.typography.headlineSmall,
+            color = scheme.onSurface
         )
 
         Text(
             modifier = Modifier.padding(horizontal = Spacing.medium),
             text = message,
             textAlign = TextAlign.Center,
-            style = ProtonTheme.typography.body1Regular
+            style = MaterialTheme.typography.bodyMedium,
+            color = scheme.onSurfaceVariant
         )
 
         PassCircleButton(
@@ -89,12 +90,15 @@ fun PassSingleActionWidget(
                 bottom = Spacing.medium
             ),
             text = actionText,
+            backgroundColor = scheme.primary,
+            textColor = scheme.onPrimary,
             onClick = onActionClick
         )
     }
 }
 
-@[Preview Composable]
+@Preview
+@Composable
 internal fun PassSingleActionWidgetPreview(@PreviewParameter(ThemePreviewProvider::class) isDark: Boolean) {
     PassTheme(isDark = isDark) {
         Surface {

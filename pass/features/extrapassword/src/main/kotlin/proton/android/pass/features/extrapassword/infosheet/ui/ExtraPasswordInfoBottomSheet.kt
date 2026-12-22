@@ -18,22 +18,28 @@
 
 package proton.android.pass.features.extrapassword.infosheet.ui
 
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.bottomSheet
-import proton.android.pass.composecomponents.impl.buttons.Button
-import proton.android.pass.composecomponents.impl.container.Column
 import proton.android.pass.composecomponents.impl.image.Image
-import proton.android.pass.composecomponents.impl.text.Text
 import proton.android.pass.features.extrapassword.ExtraPasswordNavigation
 import proton.android.pass.features.extrapassword.R
 
@@ -47,23 +53,53 @@ fun ExtraPasswordInfoBottomSheet(modifier: Modifier = Modifier, onNavigate: (Ext
 
 @Composable
 fun ExtraPasswordInfoContent(modifier: Modifier = Modifier, onNavigate: (ExtraPasswordNavigation) -> Unit) {
-    Column.Centered(modifier = modifier.padding(horizontal = Spacing.medium)) {
-        Image.Default(R.drawable.extra_password)
-        Text.Headline(stringResource(R.string.info_extra_password_title))
-        Text.Body1Regular(stringResource(R.string.info_extra_password_body))
-        Spacer(modifier = Modifier.height(20.dp))
-        Button.Circular(
-            modifier = Modifier.fillMaxWidth(),
-            contentPadding = PaddingValues(Spacing.medium),
-            color = PassTheme.colors.interactionNormMajor2,
-            onClick = { onNavigate(ExtraPasswordNavigation.Configure) },
-            content = {
-                Text.Body1Regular(
-                    stringResource(R.string.info_extra_password_button),
-                    color = PassTheme.colors.interactionNormMinor1
+    val colorScheme = MaterialTheme.colorScheme
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        color = colorScheme.surfaceContainerLow,
+        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = Spacing.large, vertical = Spacing.mediumLarge),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(Spacing.small)
+        ) {
+            Image.Default(R.drawable.extra_password)
+            Text(
+                text = stringResource(R.string.info_extra_password_title),
+                style = MaterialTheme.typography.headlineSmall.copy(
+                    fontWeight = FontWeight.W700
+                ),
+                color = colorScheme.onSurface,
+                textAlign = TextAlign.Center
+            )
+            Text(
+                text = stringResource(R.string.info_extra_password_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.height(Spacing.small))
+            Button(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(54.dp),
+                shape = RoundedCornerShape(28.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = colorScheme.primary,
+                    contentColor = colorScheme.onPrimary
+                ),
+                onClick = { onNavigate(ExtraPasswordNavigation.Configure) }
+            ) {
+                Text(
+                    text = stringResource(R.string.info_extra_password_button),
+                    style = MaterialTheme.typography.labelLarge.copy(
+                        fontWeight = FontWeight.W600
+                    )
                 )
             }
-        )
+        }
     }
 }
-

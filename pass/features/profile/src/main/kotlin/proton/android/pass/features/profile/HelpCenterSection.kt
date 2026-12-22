@@ -18,23 +18,20 @@
 
 package proton.android.pass.features.profile
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import me.proton.core.presentation.R as CoreR
 import proton.android.pass.commonui.api.PassTheme
-import proton.android.pass.commonui.api.Spacing
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.ThemePreviewProvider
-import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
-import proton.android.pass.composecomponents.impl.form.PassDivider
+import proton.android.pass.composecomponents.impl.setting.ExpressiveSectionTitle
+import proton.android.pass.composecomponents.impl.setting.ExpressiveSettingGroup
 import proton.android.pass.composecomponents.impl.setting.PastelMenuIcon
 import proton.android.pass.composecomponents.impl.setting.SettingOption
 
@@ -46,61 +43,63 @@ fun HelpCenterProfileSection(
     onImportExportClick: () -> Unit,
     onTutorialClick: () -> Unit
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Spacing.small)) {
-        Text(
-            text = stringResource(R.string.profile_help_center),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.primary
+    Column(modifier = modifier) {
+        ExpressiveSectionTitle(text = stringResource(R.string.profile_help_center))
+        ExpressiveSettingGroup(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            items = listOf(
+                {
+                    SettingOption(
+                        text = stringResource(R.string.profile_option_autofill_troubleshooting),
+                        leadingIcon = {
+                            PastelMenuIcon(
+                                iconRes = CoreR.drawable.ic_proton_question_circle,
+                                colors = PastelIconColors.Autofill
+                            )
+                        },
+                        onClick = onAutofillTroubleshootingClick
+                    )
+                },
+                {
+                    SettingOption(
+                        text = stringResource(R.string.profile_option_feedback),
+                        leadingIcon = {
+                            PastelMenuIcon(
+                                iconRes = CoreR.drawable.ic_proton_speech_bubble,
+                                colors = PastelIconColors.SecureLinks
+                            )
+                        },
+                        onClick = onFeedbackClick
+                    )
+                },
+                {
+                    SettingOption(
+                        text = stringResource(R.string.profile_option_import_export),
+                        isLink = true,
+                        leadingIcon = {
+                            PastelMenuIcon(
+                                iconRes = CoreR.drawable.ic_proton_arrow_in_to_rectangle,
+                                colors = PastelIconColors.CreditCard
+                            )
+                        },
+                        onClick = onImportExportClick
+                    )
+                },
+                {
+                    SettingOption(
+                        text = stringResource(R.string.profile_option_tutorial),
+                        isLink = true,
+                        leadingIcon = {
+                            PastelMenuIcon(
+                                iconRes = CoreR.drawable.ic_proton_lightbulb,
+                                colors = PastelIconColors.Note
+                            )
+                        },
+                        onClick = onTutorialClick
+                    )
+                }
+            )
         )
-        Column(
-            modifier = Modifier.roundedContainerNorm()
-        ) {
-            SettingOption(
-                text = stringResource(R.string.profile_option_autofill_troubleshooting),
-                leadingIcon = {
-                    PastelMenuIcon(
-                        iconRes = CoreR.drawable.ic_proton_question_circle,
-                        tint = Color(0xFF64B5F6)
-                    )
-                },
-                onClick = onAutofillTroubleshootingClick
-            )
-            PassDivider()
-            SettingOption(
-                text = stringResource(R.string.profile_option_feedback),
-                leadingIcon = {
-                    PastelMenuIcon(
-                        iconRes = CoreR.drawable.ic_proton_speech_bubble,
-                        tint = Color(0xFFFFB74D)
-                    )
-                },
-                onClick = onFeedbackClick
-            )
-            PassDivider()
-            SettingOption(
-                text = stringResource(R.string.profile_option_import_export),
-                isLink = true,
-                leadingIcon = {
-                    PastelMenuIcon(
-                        iconRes = CoreR.drawable.ic_proton_arrow_in_to_rectangle,
-                        tint = Color(0xFF81C784)
-                    )
-                },
-                onClick = onImportExportClick
-            )
-            PassDivider()
-            SettingOption(
-                text = stringResource(R.string.profile_option_tutorial),
-                isLink = true,
-                leadingIcon = {
-                    PastelMenuIcon(
-                        iconRes = CoreR.drawable.ic_proton_lightbulb,
-                        tint = Color(0xFFBA68C8)
-                    )
-                },
-                onClick = onTutorialClick
-            )
-        }
     }
 }
 

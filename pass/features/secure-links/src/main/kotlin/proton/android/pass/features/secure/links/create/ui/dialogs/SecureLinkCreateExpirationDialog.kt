@@ -21,19 +21,19 @@ package proton.android.pass.features.secure.links.create.ui.dialogs
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
-import androidx.compose.material.TextButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.persistentMapOf
-import me.proton.core.compose.component.ProtonDialogTitle
-import me.proton.core.compose.theme.ProtonTheme
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
@@ -53,19 +53,23 @@ internal fun SecureLinkCreateExpirationDialog(
 ) {
     NoPaddingDialog(
         modifier = modifier.padding(horizontal = Spacing.medium),
-        backgroundColor = PassTheme.colors.backgroundStrong,
+        backgroundColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         onDismissRequest = { onUiEvent(SecureLinksCreateUiEvent.OnExpirationDialogDismissed) }
     ) {
         Column(
             modifier = Modifier.fillMaxWidth()
         ) {
-            ProtonDialogTitle(
+            Text(
                 modifier = Modifier.padding(
                     start = Spacing.large,
+                    end = Spacing.large,
                     top = Spacing.large,
                     bottom = Spacing.medium
                 ),
-                title = stringResource(id = R.string.secure_links_create_row_expiration_title)
+                text = stringResource(id = R.string.secure_links_create_row_expiration_title),
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             expirationOptionsMap.forEach { (expiration, expirationResId) ->
@@ -93,8 +97,9 @@ internal fun SecureLinkCreateExpirationDialog(
             ) {
                 Text(
                     text = stringResource(id = CompR.string.action_continue),
-                    style = ProtonTheme.typography.body2Regular,
-                    color = PassTheme.colors.interactionNormMajor2
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
         }

@@ -20,44 +20,71 @@ package proton.android.pass.features.itemcreate.login.bottomsheet.aliasoptions
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material.Surface
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
-import kotlinx.collections.immutable.persistentListOf
-import me.proton.core.compose.theme.ProtonTheme
+import androidx.compose.ui.unit.dp
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
 import proton.android.pass.commonui.api.bottomSheet
 import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetItem
 import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetItemIcon
-import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetItemList
 import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetItemTitle
 import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetTitle
-import proton.android.pass.composecomponents.impl.bottomsheet.bottomSheetDivider
 import proton.android.pass.features.itemcreate.R
 
 @Composable
 fun AliasOptionsBottomSheet(modifier: Modifier = Modifier, onNavigate: (AliasOptionsNavigation) -> Unit) {
     Column(
-        modifier = modifier.bottomSheet(),
+        modifier = modifier.bottomSheet(horizontalPadding = PassTheme.dimens.bottomsheetHorizontalPadding),
         verticalArrangement = Arrangement.spacedBy(Spacing.mediumSmall)
     ) {
         BottomSheetTitle(title = stringResource(id = R.string.alias_bottomsheet_alias_title))
-        BottomSheetItemList(
-            items = persistentListOf(
-                editAlias {
-                    onNavigate(AliasOptionsNavigation.OnEditAlias)
-                },
-                bottomSheetDivider(),
-                createRemoveAlias {
-                    onNavigate(AliasOptionsNavigation.OnDeleteAlias)
-                }
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            val items = listOf(
+                editAlias { onNavigate(AliasOptionsNavigation.OnEditAlias) },
+                createRemoveAlias { onNavigate(AliasOptionsNavigation.OnDeleteAlias) }
             )
-        )
+            items.forEachIndexed { index, item ->
+                val topRadius = if (index == 0) 24.dp else 6.dp
+                val bottomRadius = if (index == items.lastIndex) 24.dp else 6.dp
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(
+                        topStart = topRadius,
+                        topEnd = topRadius,
+                        bottomStart = bottomRadius,
+                        bottomEnd = bottomRadius
+                    ),
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    onClick = { item.onClick?.invoke() }
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = Spacing.medium, vertical = Spacing.mediumSmall),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.mediumSmall)
+                    ) {
+                        item.leftIcon?.invoke()
+                        item.title()
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -66,7 +93,7 @@ private fun editAlias(onEditAlias: () -> Unit): BottomSheetItem = object : Botto
         get() = {
             BottomSheetItemTitle(
                 text = stringResource(id = R.string.bottomsheet_modify_alias_title),
-                color = ProtonTheme.colors.textNorm
+                color = MaterialTheme.colorScheme.onSurface
             )
         }
     override val subtitle: (@Composable () -> Unit)?
@@ -75,7 +102,7 @@ private fun editAlias(onEditAlias: () -> Unit): BottomSheetItem = object : Botto
         get() = {
             BottomSheetItemIcon(
                 iconId = me.proton.core.presentation.R.drawable.ic_proton_pencil,
-                tint = ProtonTheme.colors.textNorm
+                tint = MaterialTheme.colorScheme.onSurface
             )
         }
     override val endIcon: (@Composable () -> Unit)?
@@ -90,7 +117,7 @@ private fun createRemoveAlias(onRemoveAlias: () -> Unit): BottomSheetItem = obje
         get() = {
             BottomSheetItemTitle(
                 text = stringResource(id = R.string.action_remove),
-                color = ProtonTheme.colors.notificationError
+                color = MaterialTheme.colorScheme.error
             )
         }
     override val subtitle: (@Composable () -> Unit)?
@@ -99,7 +126,7 @@ private fun createRemoveAlias(onRemoveAlias: () -> Unit): BottomSheetItem = obje
         get() = {
             BottomSheetItemIcon(
                 iconId = me.proton.core.presentation.R.drawable.ic_proton_cross_circle,
-                tint = ProtonTheme.colors.notificationError
+                tint = MaterialTheme.colorScheme.error
             )
         }
     override val endIcon: (@Composable () -> Unit)?

@@ -1,19 +1,19 @@
 /*
  * Copyright (c) 2023-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.features.sync.ui
@@ -24,9 +24,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.Icon
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,20 +39,16 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultSmallNorm
+import me.proton.core.presentation.compose.R as CoreR
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
-import proton.android.pass.commonui.api.body3Weak
 import proton.android.pass.composecomponents.impl.extension.toColor
 import proton.android.pass.composecomponents.impl.extension.toResource
 import proton.android.pass.composecomponents.impl.icon.VaultIcon
-import proton.android.pass.composecomponents.impl.loading.Loading
 import proton.android.pass.domain.ShareColor
 import proton.android.pass.domain.ShareIcon
 import proton.android.pass.features.sync.R
-import me.proton.core.presentation.compose.R as CoreR
 
 @Composable
 internal fun SyncDialogVaultRow(
@@ -63,6 +61,7 @@ internal fun SyncDialogVaultRow(
     icon: ShareIcon,
     hasVaultSyncFailed: Boolean
 ) {
+    val colorScheme = MaterialTheme.colorScheme
     Row(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(space = Spacing.medium),
@@ -77,7 +76,8 @@ internal fun SyncDialogVaultRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = name,
-                style = ProtonTheme.typography.defaultSmallNorm,
+                style = MaterialTheme.typography.bodyLarge,
+                color = colorScheme.onSurface,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -100,7 +100,8 @@ internal fun SyncDialogVaultRow(
             }
             Text(
                 text = subtitle,
-                style = PassTheme.typography.body3Weak(),
+                style = MaterialTheme.typography.bodySmall,
+                color = colorScheme.onSurfaceVariant,
                 maxLines = 1
             )
         }
@@ -110,11 +111,10 @@ internal fun SyncDialogVaultRow(
             contentAlignment = Alignment.Center
         ) {
             when {
-
                 hasVaultSyncFailed -> {
                     Icon(
                         painter = painterResource(id = CoreR.drawable.ic_proton_cross_big),
-                        tint = PassTheme.colors.signalDanger,
+                        tint = colorScheme.error,
                         contentDescription = null
                     )
                 }
@@ -122,16 +122,16 @@ internal fun SyncDialogVaultRow(
                 hasSyncFinished || itemCurrent != null && itemCurrent == itemTotal -> {
                     Icon(
                         painter = painterResource(id = CoreR.drawable.ic_proton_checkmark),
-                        tint = PassTheme.colors.interactionNormMajor1,
+                        tint = colorScheme.primary,
                         contentDescription = null
                     )
                 }
 
                 else -> {
-                    Loading(
-                        modifier = Modifier.size(24.dp),
-                        color = PassTheme.colors.interactionNormMajor1,
-                        strokeWidth = 2.dp
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(22.dp),
+                        color = colorScheme.primary,
+                        strokeWidth = 2.5.dp
                     )
                 }
             }

@@ -20,29 +20,30 @@ package proton.android.pass.features.itemcreate.bottomsheets.createitem
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
-import kotlinx.collections.immutable.toPersistentList
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultNorm
-import me.proton.core.compose.theme.defaultSmallNorm
+import androidx.compose.ui.unit.dp
 import proton.android.pass.common.api.toOption
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePairPreviewProvider
 import proton.android.pass.commonui.api.bottomSheet
 import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetItem
-import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetItemList
 import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetItemTitle
-import proton.android.pass.composecomponents.impl.bottomsheet.withDividers
 import proton.android.pass.composecomponents.impl.item.icon.AliasIcon
 import proton.android.pass.composecomponents.impl.item.icon.CreditCardIcon
 import proton.android.pass.composecomponents.impl.item.icon.CustomItemIcon
@@ -137,12 +138,48 @@ internal fun CreateItemBottomSheetContents(
 
         null -> emptyList()
     }.let { items ->
-        BottomSheetItemList(
-            modifier = modifier.bottomSheet(
-                shouldApplyNavPadding = mode != CreateItemBottomSheetMode.HomeFull
-            ),
-            items = items.withDividers().toPersistentList()
-        )
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .bottomSheet(
+                    horizontalPadding = PassTheme.dimens.bottomsheetHorizontalPadding,
+                    shouldApplyNavPadding = mode != CreateItemBottomSheetMode.HomeFull
+                ),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            items.forEachIndexed { index, item ->
+                val topRadius = if (index == 0) 24.dp else 6.dp
+                val bottomRadius = if (index == items.lastIndex) 24.dp else 6.dp
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(
+                        topStart = topRadius,
+                        topEnd = topRadius,
+                        bottomStart = bottomRadius,
+                        bottomEnd = bottomRadius
+                    ),
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    onClick = { item.onClick?.invoke() }
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = Spacing.medium, vertical = Spacing.mediumSmall),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.mediumSmall)
+                    ) {
+                        item.leftIcon?.invoke()
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            item.title()
+                            item.subtitle?.invoke()
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -163,20 +200,21 @@ private fun createAlias(createItemAliasUIState: CreateItemAliasUIState, onClick:
         ) {
             Text(
                 text = stringResource(id = R.string.action_alias),
-                style = ProtonTheme.typography.defaultNorm,
-                color = PassTheme.colors.textNorm
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             if (createItemAliasUIState.canUpgrade) {
                 val color =
                     if (createItemAliasUIState.aliasCount >= createItemAliasUIState.aliasLimit) {
-                        PassTheme.colors.signalDanger
+                        MaterialTheme.colorScheme.error
                     } else {
-                        PassTheme.colors.textWeak
+                        MaterialTheme.colorScheme.onSurfaceVariant
                     }
                 Text(
                     text = "(${createItemAliasUIState.aliasCount}/${createItemAliasUIState.aliasLimit})",
-                    style = ProtonTheme.typography.defaultNorm,
+                    style = MaterialTheme.typography.bodyMedium,
                     color = color
                 )
             }
@@ -239,8 +277,8 @@ private fun createItem(
     override val subtitle: (@Composable () -> Unit) = {
         Text(
             text = stringResource(id = subtitleResId),
-            style = ProtonTheme.typography.defaultSmallNorm,
-            color = ProtonTheme.colors.textWeak
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 

@@ -170,6 +170,8 @@ fun ProfileScreen(
                 ProfileUiEvent.OnNoteCountClick -> viewModel.onNoteCountClick()
                 ProfileUiEvent.OnCustomItemCountClick -> viewModel.onCustomItemCountClick()
                 is ProfileUiEvent.OnStorageFullClick -> onNavigateEvent(ProfileNavigation.StorageFull)
+                ProfileUiEvent.OnSyncClick -> onNavigateEvent(ProfileNavigation.SyncDialog)
+                ProfileUiEvent.OnVaultsClick -> onNavigateEvent(ProfileNavigation.Home)
             }
         }
     )

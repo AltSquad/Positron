@@ -20,6 +20,7 @@ package proton.android.pass.features.welcome
 
 import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -36,30 +37,32 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.ButtonDefaults
-import androidx.compose.material.Surface
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
-import proton.android.pass.commonui.api.Gradients
-import proton.android.pass.commonui.api.PassPalette
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
-import proton.android.pass.composecomponents.impl.buttons.Button
-import proton.android.pass.composecomponents.impl.image.Image
-import proton.android.pass.composecomponents.impl.text.Text
+import proton.android.pass.composecomponents.impl.brand.AltSquadFooter
+import proton.android.pass.composecomponents.impl.brand.PositronBrandLockup
 import proton.android.pass.features.onboarding.R
 
 val onboardingSlides = listOf(
@@ -95,25 +98,29 @@ internal fun WelcomeContent(
     onSignUp: () -> Unit,
     onSignIn: () -> Unit
 ) {
+    val colorScheme = MaterialTheme.colorScheme
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(
-                brush = Gradients.RadialOnboarding
-            )
+            .background(colorScheme.surface)
             .systemBarsPadding()
-            .imePadding(),
+            .imePadding()
+            .padding(horizontal = Spacing.medium),
         verticalArrangement = Arrangement.spacedBy(Spacing.small),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        LineIndicator(
-            modifier = Modifier.padding(top = Spacing.medium),
-            pagerState = pagerState
+        Spacer(modifier = Modifier.height(Spacing.small))
+        PositronBrandLockup(
+            logoSize = 40.dp,
+            showTagline = true
         )
+        LineIndicator(pagerState = pagerState)
+
         val coroutineScope = rememberCoroutineScope()
         Box(
             modifier = Modifier
                 .weight(1f)
+                .fillMaxWidth()
                 .pointerInput(Unit) {
                     detectTapGestures { offset ->
                         val screenWidth = size.width
@@ -133,77 +140,109 @@ internal fun WelcomeContent(
         ) {
             HorizontalPager(
                 modifier = Modifier.fillMaxSize(),
-                state = pagerState
+                state = pagerState,
+                pageSpacing = Spacing.medium
             ) { page ->
                 val (titleRes, subtitleRes, imageRes) = onboardingSlides[page]
                 val configuration = LocalConfiguration.current
                 val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
 
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .then(if (isLandscape) Modifier.verticalScroll(rememberScrollState()) else Modifier),
-                    verticalArrangement = Arrangement.spacedBy(Spacing.small),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    shape = RoundedCornerShape(28.dp),
+                    color = colorScheme.surfaceContainerLow
                 ) {
-                    Spacer(modifier = Modifier.weight(1f))
-                    Text.Hero(
-                        modifier = Modifier.padding(horizontal = Spacing.medium),
-                        text = stringResource(titleRes),
-                        color = PassPalette.White100
-                    )
-                    Text.Subheadline(
-                        modifier = Modifier.padding(horizontal = Spacing.medium),
-                        text = stringResource(subtitleRes),
-                        textAlign = TextAlign.Center,
-                        color = PassPalette.White100
-                    )
-                    Spacer(modifier = Modifier.height(height = Spacing.medium))
-                    Spacer(modifier = Modifier.weight(1f))
-                    Image.Default(
-                        id = imageRes,
-                        contentScale = ContentScale.Fit
-                    )
-                }
-            }
-            Column(
-                modifier = Modifier.align(Alignment.BottomCenter),
-                verticalArrangement = Arrangement.spacedBy(Spacing.small)
-            ) {
-                Button.Circular(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = Spacing.medium),
-                    color = MaterialTheme.colorScheme.primary,
-                    elevation = ButtonDefaults.elevation(0.dp),
-                    onClick = onSignUp
-                ) {
-                    Text.Body1Medium(
-                        modifier = Modifier.padding(Spacing.small),
-                        text = stringResource(R.string.create_an_account_button),
-                        color = PassPalette.White100
-                    )
-                }
-                Button.Circular(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = Spacing.medium),
-                    borderStroke = BorderStroke(1.dp, PassPalette.White100),
-                    color = Color.Transparent,
-                    elevation = ButtonDefaults.elevation(0.dp),
-                    onClick = onSignIn
-                ) {
-                    Text.Body1Medium(
-                        modifier = Modifier.padding(Spacing.small),
-                        text = stringResource(R.string.sign_in_button),
-                        color = PassPalette.White100
-                    )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .then(if (isLandscape) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+                            .padding(horizontal = Spacing.medium, vertical = Spacing.large),
+                        verticalArrangement = Arrangement.spacedBy(Spacing.small),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = stringResource(titleRes),
+                            style = MaterialTheme.typography.headlineMedium.copy(
+                                fontWeight = FontWeight.W700
+                            ),
+                            color = colorScheme.onSurface,
+                            textAlign = TextAlign.Center
+                        )
+                        Text(
+                            text = stringResource(subtitleRes),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(Spacing.small))
+                        Box(
+                            modifier = Modifier
+                                .weight(1f, fill = true)
+                                .fillMaxWidth(),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Image(
+                                painter = painterResource(id = imageRes),
+                                contentDescription = stringResource(titleRes),
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
+                    }
                 }
             }
         }
-        Text.Body3Weak(
-            modifier = Modifier.padding(Spacing.medium),
-            text = "Positron  •  AltSquad"
+
+        Spacer(modifier = Modifier.height(Spacing.small))
+
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(Spacing.small)
+        ) {
+            Button(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(54.dp),
+                shape = RoundedCornerShape(28.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = colorScheme.primary,
+                    contentColor = colorScheme.onPrimary
+                ),
+                onClick = onSignUp
+            ) {
+                Text(
+                    text = stringResource(R.string.create_an_account_button),
+                    style = MaterialTheme.typography.labelLarge.copy(
+                        fontWeight = FontWeight.W600
+                    ),
+                    maxLines = 1
+                )
+            }
+            OutlinedButton(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(54.dp),
+                shape = RoundedCornerShape(28.dp),
+                border = BorderStroke(1.dp, colorScheme.outlineVariant),
+                colors = ButtonDefaults.outlinedButtonColors(
+                    containerColor = colorScheme.surfaceContainerLow,
+                    contentColor = colorScheme.onSurface
+                ),
+                onClick = onSignIn
+            ) {
+                Text(
+                    text = stringResource(R.string.sign_in_button),
+                    style = MaterialTheme.typography.labelLarge.copy(
+                        fontWeight = FontWeight.W600
+                    ),
+                    maxLines = 1
+                )
+            }
+        }
+
+        AltSquadFooter(
+            modifier = Modifier.padding(top = Spacing.extraSmall, bottom = Spacing.medium),
+            showProtonAttribution = true
         )
     }
 }
@@ -228,7 +267,7 @@ fun WelcomeContentSlide0Preview() {
 @Preview
 @Composable
 fun WelcomeContentSlide1Preview() {
-    PassTheme(isDark = true) {
+    PassTheme(isDark = false) {
         Surface {
             WelcomeContent(
                 pagerState = rememberPagerState(

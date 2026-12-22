@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -22,12 +24,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import me.proton.core.presentation.R as CoreR
 import proton.android.pass.commonui.api.AppearanceStore
 import proton.android.pass.commonui.api.LocalAppearanceConfig
 import proton.android.pass.commonui.api.NavBarStyle
+import proton.android.pass.commonui.api.PastelIconColors
+import proton.android.pass.commonui.api.SliderStyle
 import proton.android.pass.commonui.api.Spacing
+import proton.android.pass.commonui.api.SwitchStyle
+import proton.android.pass.composecomponents.impl.setting.ExpressiveSettingGroup
 import proton.android.pass.composecomponents.impl.setting.MoltenSwitch
+import proton.android.pass.composecomponents.impl.setting.PastelMenuIcon
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -42,89 +51,192 @@ internal fun AppearanceBottomSheetDialog(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = colorScheme.surfaceContainerLow
+        containerColor = colorScheme.surface
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = Spacing.medium)
                 .navigationBarsPadding()
                 .padding(bottom = Spacing.large),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(
-                text = stringResource(R.string.profile_appearance_title),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.SemiBold,
-                color = colorScheme.onSurface
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(
+                    text = stringResource(R.string.profile_appearance_title),
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = colorScheme.onSurface
+                )
+                Text(
+                    text = stringResource(R.string.profile_appearance_subtitle),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colorScheme.onSurfaceVariant
+                )
+            }
+
+            ExpressiveSettingGroup(
+                containerColor = colorScheme.surfaceContainerLow,
+                items = listOf(
+                    {
+                        AppearanceChoiceSection(
+                            label = stringResource(R.string.profile_appearance_navbar),
+                            firstLabel = stringResource(R.string.profile_appearance_navbar_expressive),
+                            firstSelected = config.navBarStyle == NavBarStyle.EXPRESSIVE,
+                            onFirstClick = { AppearanceStore.setNavBarStyle(NavBarStyle.EXPRESSIVE) },
+                            secondLabel = stringResource(R.string.profile_appearance_navbar_md3),
+                            secondSelected = config.navBarStyle == NavBarStyle.DEFAULT_MD3,
+                            onSecondClick = { AppearanceStore.setNavBarStyle(NavBarStyle.DEFAULT_MD3) }
+                        )
+                    },
+                    {
+                        AppearanceChoiceSection(
+                            label = stringResource(R.string.profile_appearance_switch_style),
+                            firstLabel = stringResource(R.string.profile_appearance_style_expressive),
+                            firstSelected = config.switchStyle == SwitchStyle.EXPRESSIVE,
+                            onFirstClick = { AppearanceStore.setSwitchStyle(SwitchStyle.EXPRESSIVE) },
+                            secondLabel = stringResource(R.string.profile_appearance_style_standard),
+                            secondSelected = config.switchStyle == SwitchStyle.STANDARD_MD3,
+                            onSecondClick = { AppearanceStore.setSwitchStyle(SwitchStyle.STANDARD_MD3) }
+                        )
+                    },
+                    {
+                        AppearanceChoiceSection(
+                            label = stringResource(R.string.profile_appearance_slider_style),
+                            firstLabel = stringResource(R.string.profile_appearance_style_expressive),
+                            firstSelected = config.sliderStyle == SliderStyle.EXPRESSIVE,
+                            onFirstClick = { AppearanceStore.setSliderStyle(SliderStyle.EXPRESSIVE) },
+                            secondLabel = stringResource(R.string.profile_appearance_style_standard),
+                            secondSelected = config.sliderStyle == SliderStyle.STANDARD_MD3,
+                            onSecondClick = { AppearanceStore.setSliderStyle(SliderStyle.STANDARD_MD3) }
+                        )
+                    }
+                )
             )
 
-            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Surface(
-                    shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp, bottomStart = 6.dp, bottomEnd = 6.dp),
-                    color = colorScheme.surfaceContainer
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.profile_appearance_navbar),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = colorScheme.primary
-                        )
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            AppearanceChoicePill(
-                                modifier = Modifier.weight(1f),
-                                label = stringResource(R.string.profile_appearance_navbar_expressive),
-                                selected = config.navBarStyle == NavBarStyle.EXPRESSIVE,
-                                onClick = { AppearanceStore.setNavBarStyle(NavBarStyle.EXPRESSIVE) }
-                            )
-                            AppearanceChoicePill(
-                                modifier = Modifier.weight(1f),
-                                label = stringResource(R.string.profile_appearance_navbar_md3),
-                                selected = config.navBarStyle == NavBarStyle.DEFAULT_MD3,
-                                onClick = { AppearanceStore.setNavBarStyle(NavBarStyle.DEFAULT_MD3) }
-                            )
-                        }
-                    }
-                }
-
-                Surface(
-                    shape = RoundedCornerShape(topStart = 6.dp, topEnd = 6.dp, bottomStart = 24.dp, bottomEnd = 24.dp),
-                    color = colorScheme.surfaceContainer
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { AppearanceStore.setPastelMenuIcons(!config.pastelMenuIcons) }
-                            .padding(horizontal = 16.dp, vertical = 14.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            modifier = Modifier
-                                .weight(1f)
-                                .padding(end = 12.dp),
+            ExpressiveSettingGroup(
+                containerColor = colorScheme.surfaceContainerLow,
+                items = listOf(
+                    {
+                        AppearanceToggleRow(
                             text = stringResource(R.string.profile_appearance_pastel_icons),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = colorScheme.onSurface
-                        )
-                        MoltenSwitch(
                             checked = config.pastelMenuIcons,
+                            iconRes = CoreR.drawable.ic_proton_magic_proton_wand,
+                            iconColors = PastelIconColors.Appearance,
                             onCheckedChange = { AppearanceStore.setPastelMenuIcons(it) }
                         )
+                    },
+                    {
+                        AppearanceToggleRow(
+                            text = stringResource(R.string.profile_appearance_dynamic_colors),
+                            checked = config.dynamicColors,
+                            iconRes = CoreR.drawable.ic_proton_star,
+                            iconColors = PastelIconColors.AllItems,
+                            onCheckedChange = { AppearanceStore.setDynamicColors(it) }
+                        )
+                    },
+                    {
+                        AppearanceToggleRow(
+                            text = stringResource(R.string.profile_appearance_amoled_dark),
+                            checked = config.amoledDark,
+                            iconRes = CoreR.drawable.ic_proton_eye_slash,
+                            iconColors = PastelIconColors.Settings,
+                            onCheckedChange = { AppearanceStore.setAmoledDark(it) }
+                        )
                     }
-                }
-            }
+                )
+            )
+
+            Text(
+                modifier = Modifier.padding(horizontal = 4.dp),
+                text = stringResource(R.string.profile_appearance_theme_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = colorScheme.onSurfaceVariant
+            )
 
             Spacer(modifier = Modifier.height(4.dp))
         }
+    }
+}
+
+@Composable
+private fun AppearanceChoiceSection(
+    label: String,
+    firstLabel: String,
+    firstSelected: Boolean,
+    onFirstClick: () -> Unit,
+    secondLabel: String,
+    secondSelected: Boolean,
+    onSecondClick: () -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            AppearanceChoicePill(
+                modifier = Modifier.weight(1f),
+                label = firstLabel,
+                selected = firstSelected,
+                onClick = onFirstClick
+            )
+            AppearanceChoicePill(
+                modifier = Modifier.weight(1f),
+                label = secondLabel,
+                selected = secondSelected,
+                onClick = onSecondClick
+            )
+        }
+    }
+}
+
+@Composable
+private fun AppearanceToggleRow(
+    text: String,
+    checked: Boolean,
+    iconRes: Int,
+    iconColors: proton.android.pass.commonui.api.PastelIconPair,
+    onCheckedChange: (Boolean) -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onCheckedChange(!checked) }
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Row(
+            modifier = Modifier
+                .weight(1f)
+                .padding(end = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            PastelMenuIcon(
+                iconRes = iconRes,
+                colors = iconColors
+            )
+            Text(
+                text = text,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+        MoltenSwitch(
+            checked = checked,
+            onCheckedChange = onCheckedChange
+        )
     }
 }
 
@@ -141,13 +253,16 @@ private fun AppearanceChoicePill(
             .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(16.dp),
-        color = if (selected) colorScheme.secondaryContainer else colorScheme.surfaceContainerHigh
+        color = if (selected) colorScheme.primaryContainer else colorScheme.surfaceContainerHigh
     ) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelLarge,
-            color = if (selected) colorScheme.onSecondaryContainer else colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+            color = if (selected) colorScheme.onPrimaryContainer else colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 12.dp)
         )
     }
 }

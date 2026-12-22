@@ -22,8 +22,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
 object PassPalette {
-    val Lavender100 = Color(0xFFA779FF)
-    val Lavender8 = Color(0x14A779FF)
+    val Lavender100 = Color(0xFF7FA8E8)
+    val Lavender8 = Color(0x147FA8E8)
     val GreenSheen100 = Color(0xFF6ABDB3)
     val GreenSheen8 = Color(0x146ABDB3)
     val MacaroniAndCheese100 = Color(0xFFFFCA8A)
@@ -41,12 +41,12 @@ object PassPalette {
     val OceanGreen = Color(0xFF4AB89A)
     val PictonBlue = Color(0xFF4AC0FF)
 
-    val Indigo = Color(0xFF6D4AFF)
-    val LavenderMist = Color(0xFFE6E0FE)
+    val Indigo = Color(0xFF355E95)
+    val LavenderMist = Color(0xFFD6E3FF)
 
-    val LavenderFloral = Color(0xFFBA80E6)
-    val LavenderPink = Color(0xFFECDFFA)
-    val LilacMist = Color(0xFFF6F0FD)
+    val LavenderFloral = Color(0xFF567BB5)
+    val LavenderPink = Color(0xFFDCE6FA)
+    val LilacMist = Color(0xFFEDF2FC)
 
     val ShamrockGreen = Color(0xFF10B981)
     val AzureishWhite = Color(0xFFD9F4EB)
@@ -78,7 +78,7 @@ object PassPalette {
 
     val Black32 = Color(0x52000000)
 
-    val Heliotrope = Color(0xFFA779FF)
+    val Heliotrope = Color(0xFF7FA8E8)
     val Mauvelous = Color(0xFFF29292)
     val Begonia = Color(0xFFFF7474)
     val MarigoldYellow = Color(0xFFF7D775)
@@ -98,7 +98,7 @@ object PassPalette {
     val WaterLeaf = Color(0xFF9EE2E6)
     val MaximumBlueGreen = Color(0xFF31C8D1)
 
-    val HeliotropeLight = Color(0xFF8849FF)
+    val HeliotropeLight = Color(0xFF355E95)
     val MauvelousLight = Color(0xFFFF4949)
     val MarigoldYellowLight = Color(0xFFCC6200)
     val DeYorkLight = Color(0xFF006677)
@@ -109,16 +109,16 @@ object PassPalette {
     val MercuryLight = Color(0xFF757575)
     val WaterLeafLight = Color(0xFF149AA1)
 
-    val Cornflower = Color(0xFF7777F8)
-    val YankeesBlue = Color(0xFF202038)
-    val EbonyClay = Color(0xFF282848)
-    val SlateBlue = Color(0xFF6464CE)
-    val DeepBirch = Color(0xFF242138)
-    val MysticNight = Color(0xFF30284A)
-    val LavenderHaze = Color(0xFF8B66D4)
-    val OrchidHue = Color(0xFFA779FF)
-    val RoyalPurple = Color(0xFF7328C5)
-    val AmethystHaze = Color(0xFFB994FF)
+    val Cornflower = Color(0xFF5F8DD3)
+    val YankeesBlue = Color(0xFF1D2330)
+    val EbonyClay = Color(0xFF252E3F)
+    val SlateBlue = Color(0xFF4A72B0)
+    val DeepBirch = Color(0xFF1A2436)
+    val MysticNight = Color(0xFF23324B)
+    val LavenderHaze = Color(0xFF6E93CC)
+    val OrchidHue = Color(0xFF8FB3EC)
+    val RoyalPurple = Color(0xFF234678)
+    val AmethystHaze = Color(0xFFA9C7FF)
     val MidnightMood = Color(0xFF1F2632)
     val MoonlitWave = Color(0xFF26333D)
     val MistyPool = Color(0xFF5A9C97)
@@ -147,10 +147,10 @@ object PassPalette {
     val BlueIris = Color(0xFF9292F9)
     val TealPine = Color(0xFF136C4F)
     val CinnamonSwirl = Color(0xFFA14300)
-    val ElectricIndigo = Color(0xFF6243E6)
-    val OrchidPink = Color(0xFFBA80E6)
-    val LavenderBloom = Color(0xFFA792FF)
-    val BabyBlueEyes = Color(0xFFF2EFFF)
+    val ElectricIndigo = Color(0xFF2F568B)
+    val OrchidPink = Color(0xFF567BB5)
+    val LavenderBloom = Color(0xFF799ED6)
+    val BabyBlueEyes = Color(0xFFE8EFFB)
     val PearlWhite = Color(0xFFEAE7E4)
     val CrimsonRed = Color(0xFF7E1013)
     val BubbleGum = Color(0xFFFDB0B2)
@@ -174,8 +174,8 @@ object PassPalette {
     val SilverFog = Color(0xBBEEEEEE)
     val CharcoalSmoke = Color(0xBB333333)
 
-    val VividViolet = Color(0xFF9251EB)
-    val IndigoViolet = Color(0xFF5B53ED)
+    val VividViolet = Color(0xFF3F6FA8)
+    val IndigoViolet = Color(0xFF355E95)
     val PaleApricot = Color(0x1AFFD580)
 
     val SlateGray = Color(0x4D88859D)
@@ -188,37 +188,37 @@ object PassPalette {
 
     val gradientBrushDark = Brush.linearGradient(
         colorStops = arrayOf(
-            0f to BlossomPink,
-            GRADIENT_STEP_1 to Color(color = 0xFF4B3379),
+            0f to Color(color = 0xFF234678),
+            GRADIENT_STEP_1 to Color(color = 0xFF1A283E),
             GRADIENT_STEP_2 to DarkGunmetal
         )
     )
 
     val gradientBrushLight = Brush.linearGradient(
         colorStops = arrayOf(
-            0f to BlossomPink,
-            GRADIENT_STEP_1 to Color(color = 0xFFEFD2D8),
-            GRADIENT_STEP_2 to Color(color = 0xFFFBF9FE)
+            0f to Color(color = 0xFFD6E3FF),
+            GRADIENT_STEP_1 to Color(color = 0xFFE6EEF9),
+            GRADIENT_STEP_2 to Color(color = 0xFFF8F9FD)
         )
     )
 
     val welcomeGradientDark = Brush.verticalGradient(
         colorStops = arrayOf(
-            0f to Color(color = 0xFF3B1A64),
-            0.4107f to Color(color = 0xFF2F1354),
-            0.9875f to Color(color = 0xFF250D47)
+            0f to Color(color = 0xFF142744),
+            0.4107f to Color(color = 0xFF121C2E),
+            0.9875f to Color(color = 0xFF111318)
         )
     )
 
     val welcomeGradientLight = Brush.verticalGradient(
         colorStops = arrayOf(
-            0f to Color(color = 0xFFD292FF),
-            0.246f to Color(color = 0xFFE6D2EF),
-            0.5671f to Color(color = 0xFFFBF9FE)
+            0f to Color(color = 0xFFD6E3FF),
+            0.246f to Color(color = 0xFFEBF0FA),
+            0.5671f to Color(color = 0xFFF8F9FD)
         )
     )
 
-    val upsellLightBackgroundColor = Color(color = 0xFFF4F0FE)
+    val upsellLightBackgroundColor = Color(color = 0xFFEEF3FB)
 }
 
 private const val GRADIENT_STEP_1 = 0.2595f

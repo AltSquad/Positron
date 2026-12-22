@@ -140,50 +140,49 @@ fun HomeBottomBarContent(
         Surface(
             shape = if (isExpressive) RoundedCornerShape(32.dp) else RoundedCornerShape(0.dp),
             color = if (isExpressive) colorScheme.surfaceContainerHigh else colorScheme.surfaceContainer,
-            tonalElevation = 3.dp,
-            shadowElevation = if (isExpressive) 6.dp else 0.dp,
+            tonalElevation = if (isExpressive) 3.dp else 0.dp,
+            shadowElevation = if (isExpressive) 8.dp else 0.dp,
             border = null
         ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(if (isExpressive) 60.dp else 68.dp)
-                    .padding(horizontal = if (isExpressive) 8.dp else 4.dp),
+                    .height(if (isExpressive) 64.dp else 68.dp)
+                    .padding(horizontal = if (isExpressive) 10.dp else 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
-
-                    ExpressiveNavPillItem(
-                        selected = selection == BottomBarSelection.Home,
-                        onClick = { onEvent(HomeBottomBarEvent.OnHomeSelected) }
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_proton_list_bullets),
-                            contentDescription = stringResource(CompR.string.bottom_bar_list_items_icon_content_description)
-                        )
-                    }
-
-                    ExpressiveCreatePillButton(
-                        onClick = { onEvent(HomeBottomBarEvent.OnNewItemSelected) }
+                ExpressiveNavPillItem(
+                    selected = selection == BottomBarSelection.Home,
+                    onClick = { onEvent(HomeBottomBarEvent.OnHomeSelected) }
+                ) {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_proton_list_bullets),
+                        contentDescription = stringResource(CompR.string.bottom_bar_list_items_icon_content_description)
                     )
+                }
 
-                    ExpressiveNavPillItem(
-                        selected = selection == BottomBarSelection.SecurityCenter,
-                        onClick = { onEvent(HomeBottomBarEvent.OnSecurityCenterSelected) }
-                    ) {
-                        PassHomeBottomBarMonitorIcon(
-                            planType = planType,
-                            monitorStatus = monitorStatus
-                        )
-                    }
+                ExpressiveCreatePillButton(
+                    onClick = { onEvent(HomeBottomBarEvent.OnNewItemSelected) }
+                )
 
-                    ExpressiveNavPillItem(
-                        modifier = Modifier.testTag(BottomBarTestTag.PROFILE_TEST_TAG),
-                        selected = selection == BottomBarSelection.Profile,
-                        onClick = { onEvent(HomeBottomBarEvent.OnProfileSelected) }
-                    ) {
-                        ProfileBottomBarIcon(planType = planType)
-                    }
+                ExpressiveNavPillItem(
+                    selected = selection == BottomBarSelection.SecurityCenter,
+                    onClick = { onEvent(HomeBottomBarEvent.OnSecurityCenterSelected) }
+                ) {
+                    PassHomeBottomBarMonitorIcon(
+                        planType = planType,
+                        monitorStatus = monitorStatus
+                    )
+                }
+
+                ExpressiveNavPillItem(
+                    modifier = Modifier.testTag(BottomBarTestTag.PROFILE_TEST_TAG),
+                    selected = selection == BottomBarSelection.Profile,
+                    onClick = { onEvent(HomeBottomBarEvent.OnProfileSelected) }
+                ) {
+                    ProfileBottomBarIcon(planType = planType)
+                }
             }
         }
     }
@@ -199,7 +198,7 @@ private fun ExpressiveNavPillItem(
     val haptic = LocalHapticFeedback.current
     val colorScheme = MaterialTheme.colorScheme
     val pillWidth by animateDpAsState(
-        targetValue = if (selected) 58.dp else 44.dp,
+        targetValue = if (selected) 64.dp else 48.dp,
         animationSpec = spring(
             dampingRatio = Spring.DampingRatioMediumBouncy,
             stiffness = Spring.StiffnessMediumLow
@@ -286,7 +285,8 @@ object BottomBarTestTag {
     const val PROFILE_TEST_TAG = "profile"
 }
 
-@[Preview Composable]
+@Preview
+@Composable
 fun HomeBottomBarContentPreview(@PreviewParameter(ThemePreviewProvider::class) isDark: Boolean) {
     PassTheme(isDark = isDark) {
         Surface {
@@ -303,7 +303,8 @@ fun HomeBottomBarContentPreview(@PreviewParameter(ThemePreviewProvider::class) i
     }
 }
 
-@[Preview Composable]
+@Preview
+@Composable
 fun HomeBottomBarContentWithExplorePreview(@PreviewParameter(ThemePreviewProvider::class) isDark: Boolean) {
     PassTheme(isDark = isDark) {
         Surface {

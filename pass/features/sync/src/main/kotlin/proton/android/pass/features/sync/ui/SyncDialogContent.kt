@@ -1,19 +1,19 @@
 /*
  * Copyright (c) 2023-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.features.sync.ui
@@ -28,11 +28,13 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material.CircularProgressIndicator
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
-import proton.android.pass.composecomponents.impl.loading.ProgressWithLabel
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -41,15 +43,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import me.proton.core.compose.component.ProtonAlertDialog
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultNorm
-import me.proton.core.compose.theme.headlineNorm
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
+import proton.android.pass.composecomponents.impl.R as CompR
+import proton.android.pass.composecomponents.impl.loading.ProgressWithLabel
+import proton.android.pass.composecomponents.impl.setting.ExpressiveRowContainer
+import proton.android.pass.composecomponents.impl.setting.ExpressiveSegmentedDefaults
 import proton.android.pass.features.sync.R
 import proton.android.pass.features.sync.presentation.SyncDialogState
-import proton.android.pass.composecomponents.impl.R as CompR
 
 @Composable
 internal fun SyncDialogContent(
@@ -57,11 +58,14 @@ internal fun SyncDialogContent(
     state: SyncDialogState,
     onUiEvent: (SyncDialogUiEvent) -> Unit
 ) = with(state) {
-    ProtonAlertDialog(
+    val colorScheme = MaterialTheme.colorScheme
+    AlertDialog(
         modifier = modifier
             .wrapContentHeight()
             .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * ALERT_DIALOG_HEIGHT_FRACTION),
         onDismissRequest = {},
+        shape = RoundedCornerShape(28.dp),
+        containerColor = colorScheme.surfaceContainerHigh,
         title = {
             val titlesResId = when {
                 canRetry -> R.string.sync_dialog_title_error
@@ -74,13 +78,14 @@ internal fun SyncDialogContent(
 
             Text(
                 text = stringResource(id = titlesResId),
-                style = ProtonTheme.typography.headlineNorm
+                style = MaterialTheme.typography.headlineSmall,
+                color = colorScheme.onSurface
             )
         },
         text = {
             Column(
                 modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(Spacing.small),
+                verticalArrangement = Arrangement.spacedBy(Spacing.mediumSmall),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 val subtitleResId = when {
@@ -95,22 +100,30 @@ internal fun SyncDialogContent(
                 Text(
                     modifier = Modifier.fillMaxWidth(),
                     text = stringResource(id = subtitleResId),
-                    style = ProtonTheme.typography.defaultNorm
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colorScheme.onSurfaceVariant
                 )
 
                 AnimatedVisibility(visible = isFolderRepair && !hasSyncFinished) {
-                    Text(
-                        modifier = Modifier.fillMaxWidth(),
-                        text = stringResource(R.string.sync_dialog_folder_repair_message),
-                        style = ProtonTheme.typography.defaultNorm,
-                        color = ProtonTheme.colors.notificationWarning
-                    )
+                    Surface(
+                        shape = RoundedCornerShape(14.dp),
+                        color = colorScheme.tertiaryContainer
+                    ) {
+                        Text(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 8.dp),
+                            text = stringResource(R.string.sync_dialog_folder_repair_message),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colorScheme.onTertiaryContainer
+                        )
+                    }
                 }
 
                 when {
                     isInserting -> {
                         Spacer(modifier = Modifier.height(Spacing.small))
-                        CircularProgressIndicator()
+                        CircularProgressIndicator(color = colorScheme.primary)
                     }
 
                     isIndexing -> {
@@ -121,32 +134,48 @@ internal fun SyncDialogContent(
                     }
 
                     else -> {
-                        LazyColumn {
-                            items(
-                                items = syncItemsMap.entries.toList(),
-                                key = { dialogSyncItemMap -> dialogSyncItemMap.key.id }
-                            ) { dialogSyncItemMap ->
-                                with(dialogSyncItemMap.value) {
-                                    SyncDialogVaultRow(
-                                        modifier = Modifier.padding(vertical = Spacing.small),
-                                        name = vaultName,
-                                        itemCurrent = currentDownloadedItemsCount,
-                                        itemTotal = totalDownloadedItemsCount,
-                                        color = vaultColor,
-                                        icon = vaultIcon,
-                                        hasVaultSyncFailed = hasSyncFailed,
-                                        hasSyncFinished = hasSyncFinished
-                                    )
+                        val entries = syncItemsMap.entries.toList()
+                        LazyColumn(
+                            verticalArrangement = Arrangement.spacedBy(ExpressiveSegmentedDefaults.Gap)
+                        ) {
+                            itemsIndexed(
+                                items = entries,
+                                key = { _, dialogSyncItemMap -> dialogSyncItemMap.key.id }
+                            ) { index, dialogSyncItemMap ->
+                                ExpressiveRowContainer(
+                                    index = index,
+                                    count = entries.size,
+                                    containerColor = colorScheme.surfaceContainerLow
+                                ) {
+                                    with(dialogSyncItemMap.value) {
+                                        SyncDialogVaultRow(
+                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                            name = vaultName,
+                                            itemCurrent = currentDownloadedItemsCount,
+                                            itemTotal = totalDownloadedItemsCount,
+                                            color = vaultColor,
+                                            icon = vaultIcon,
+                                            hasVaultSyncFailed = hasSyncFailed,
+                                            hasSyncFinished = hasSyncFinished
+                                        )
+                                    }
                                 }
                             }
                         }
                         AnimatedVisibility(visible = hasSyncSucceeded && hasInvalidGroupShares) {
-                            Text(
-                                modifier = Modifier.fillMaxWidth(),
-                                text = stringResource(R.string.sync_dialog_invalid_group_shares_warning),
-                                style = ProtonTheme.typography.defaultNorm,
-                                color = ProtonTheme.colors.notificationWarning
-                            )
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = colorScheme.tertiaryContainer
+                            ) {
+                                Text(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 12.dp, vertical = 8.dp),
+                                    text = stringResource(R.string.sync_dialog_invalid_group_shares_warning),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = colorScheme.onTertiaryContainer
+                                )
+                            }
                         }
                     }
                 }

@@ -53,6 +53,7 @@ dependencies {
     implementation(projects.pass.telemetry.api)
     implementation(projects.pass.totp.api)
 
+    implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.material)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.runtime)

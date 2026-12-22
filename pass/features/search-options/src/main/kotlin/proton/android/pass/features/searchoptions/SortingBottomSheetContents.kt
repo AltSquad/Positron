@@ -19,7 +19,8 @@
 package proton.android.pass.features.searchoptions
 
 import androidx.compose.material.ExperimentalMaterialApi
-import androidx.compose.material.Surface
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -68,9 +69,9 @@ private fun sortingItemList(
             override val title: @Composable () -> Unit
                 get() = {
                     val color = if (it == selectedSortingType) {
-                        PassTheme.colors.interactionNorm
+                        MaterialTheme.colorScheme.primary
                     } else {
-                        PassTheme.colors.textNorm
+                        MaterialTheme.colorScheme.onSurface
                     }
                     val title = when (it) {
                         MostRecent -> stringResource(id = CompR.string.sort_by_modification_date)
@@ -90,7 +91,7 @@ private fun sortingItemList(
                     {
                         BottomSheetItemIcon(
                             iconId = me.proton.core.presentation.R.drawable.ic_proton_checkmark,
-                            tint = PassTheme.colors.interactionNormMajor1
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     }
                 } else null

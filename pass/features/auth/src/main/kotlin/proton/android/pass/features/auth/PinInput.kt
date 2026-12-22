@@ -18,9 +18,14 @@
 
 package proton.android.pass.features.auth
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -32,19 +37,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
-import proton.android.pass.commonui.api.PassTheme
+import androidx.compose.ui.unit.dp
 import proton.android.pass.commonui.api.RequestFocusLaunchedEffect
 import proton.android.pass.commonui.api.Spacing
-import proton.android.pass.commonui.api.heroNorm
-import proton.android.pass.composecomponents.impl.container.roundedContainer
 import proton.android.pass.composecomponents.impl.form.ProtonSelectableTextField
 
 @Composable
@@ -59,32 +62,47 @@ internal fun PinInput(
     val error = data?.pinError?.value()
     val focusRequester = remember { FocusRequester() }
     var hasFocus by rememberSaveable { mutableStateOf(false) }
+    val colorScheme = MaterialTheme.colorScheme
+
+    val borderColor = when {
+        error != null -> colorScheme.error
+        hasFocus -> colorScheme.primary
+        else -> colorScheme.outlineVariant
+    }
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
-        ProtonSelectableTextField(
-            modifier = modifier
-                .focusRequester(focusRequester)
-                .onFocusChanged { focusState -> hasFocus = focusState.hasFocus }
-                .roundedContainer(
-                    backgroundColor = Color.Transparent,
-                    borderColor = PassTheme.colors.inputBorderNorm
-                )
-                .padding(Spacing.medium),
-            text = pin,
-            onTextChanged = onPinChanged,
-            isEnabled = data?.isLoadingState?.value() != true,
-            textStyle = PassTheme.typography.heroNorm().copy(textAlign = TextAlign.Center),
-            keyboardActions = KeyboardActions(
-                onDone = { onPinSubmit() }
-            ),
-            keyboardOptions = KeyboardOptions(
-                autoCorrectEnabled = false,
-                keyboardType = KeyboardType.NumberPassword,
-                imeAction = ImeAction.Done
-            ),
-            visualTransformation = PasswordVisualTransformation(),
-            errorText = stringResource(R.string.auth_error_pin_cannot_be_empty).takeIf { error is PinError.PinEmpty }
-        )
+        Surface(
+            modifier = modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            color = colorScheme.surfaceContainer,
+            border = BorderStroke(if (hasFocus || error != null) 1.5.dp else 1.dp, borderColor)
+        ) {
+            ProtonSelectableTextField(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .focusRequester(focusRequester)
+                    .onFocusChanged { focusState -> hasFocus = focusState.hasFocus }
+                    .padding(horizontal = Spacing.medium, vertical = Spacing.medium),
+                text = pin,
+                onTextChanged = onPinChanged,
+                isEnabled = data?.isLoadingState?.value() != true,
+                textStyle = MaterialTheme.typography.headlineMedium.copy(
+                    fontWeight = FontWeight.W700,
+                    color = colorScheme.onSurface,
+                    textAlign = TextAlign.Center
+                ),
+                keyboardActions = KeyboardActions(
+                    onDone = { onPinSubmit() }
+                ),
+                keyboardOptions = KeyboardOptions(
+                    autoCorrectEnabled = false,
+                    keyboardType = KeyboardType.NumberPassword,
+                    imeAction = ImeAction.Done
+                ),
+                visualTransformation = PasswordVisualTransformation(),
+                errorText = stringResource(R.string.auth_error_pin_cannot_be_empty).takeIf { error is PinError.PinEmpty }
+            )
+        }
     }
 
     RequestFocusLaunchedEffect(

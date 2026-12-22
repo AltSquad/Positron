@@ -1,19 +1,19 @@
 /*
  * Copyright (c) 2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.features.settings.attachmentconfig
@@ -23,6 +23,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -31,37 +32,39 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.Button
-import androidx.compose.material.ButtonDefaults
-import androidx.compose.material.Divider
-import androidx.compose.material.OutlinedButton
-import androidx.compose.material.Surface
-import proton.android.pass.composecomponents.impl.setting.MoltenSwitch
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.focusable
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
-import me.proton.core.compose.component.ProtonAlertDialog
-import proton.android.pass.composecomponents.impl.text.Text
+import androidx.compose.ui.unit.dp
+import java.util.Locale
+import me.proton.core.presentation.R as CoreR
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.composecomponents.impl.extension.toColor
 import proton.android.pass.composecomponents.impl.extension.toResource
 import proton.android.pass.composecomponents.impl.icon.VaultIcon
+import proton.android.pass.composecomponents.impl.setting.MoltenSwitch
 import proton.android.pass.domain.ShareId
 import proton.android.pass.features.settings.R
-import java.util.Locale
-import me.proton.core.presentation.R as CoreR
 
 @Composable
 internal fun AttachmentConfigDialogContent(
@@ -74,20 +77,27 @@ internal fun AttachmentConfigDialogContent(
     onStartClick: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    ProtonAlertDialog(
+    val colorScheme = MaterialTheme.colorScheme
+    AlertDialog(
         modifier = modifier
             .heightIn(max = LocalConfiguration.current.screenHeightDp.dp * ALERT_DIALOG_HEIGHT_FRACTION),
         onDismissRequest = onDismiss,
+        shape = RoundedCornerShape(28.dp),
+        containerColor = colorScheme.surfaceContainerHigh,
         title = {
-            Text.Headline(
-                text = stringResource(R.string.attachment_config_dialog_title)
+            Text(
+                text = stringResource(R.string.attachment_config_dialog_title),
+                style = MaterialTheme.typography.headlineSmall,
+                color = colorScheme.onSurface
             )
         },
         text = {
             val focusRequester = remember { FocusRequester() }
             LaunchedEffect(Unit) { focusRequester.requestFocus() }
             Column(
-                modifier = Modifier.focusRequester(focusRequester).focusable(),
+                modifier = Modifier
+                    .focusRequester(focusRequester)
+                    .focusable(),
                 verticalArrangement = Arrangement.spacedBy(Spacing.medium)
             ) {
                 ToggleRow(
@@ -106,10 +116,10 @@ internal fun AttachmentConfigDialogContent(
                     Column(
                         verticalArrangement = Arrangement.spacedBy(Spacing.small)
                     ) {
-                        Text.Body2Weak(
-                            text = stringResource(
-                                R.string.attachment_config_dialog_select_vaults
-                            )
+                        Text(
+                            text = stringResource(R.string.attachment_config_dialog_select_vaults),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colorScheme.onSurfaceVariant
                         )
 
                         LazyColumn(
@@ -132,14 +142,12 @@ internal fun AttachmentConfigDialogContent(
                         }
 
                         SharedItemsToggleRow(
-                            text = stringResource(
-                                R.string.attachment_config_dialog_shared_items
-                            ),
+                            text = stringResource(R.string.attachment_config_dialog_shared_items),
                             isChecked = state.sharedItemsEnabled,
                             onToggle = onSharedItemsToggled
                         )
 
-                        Divider()
+                        HorizontalDivider(color = colorScheme.outlineVariant.copy(alpha = 0.5f))
                     }
                 }
 
@@ -154,26 +162,23 @@ internal fun AttachmentConfigDialogContent(
             Button(
                 onClick = onStartClick,
                 enabled = state.canStartDownload,
+                shape = RoundedCornerShape(20.dp),
                 colors = ButtonDefaults.buttonColors(
-                    backgroundColor = PassTheme.colors.interactionNormMajor1,
-                    disabledBackgroundColor = PassTheme.colors.interactionNormMajor1.copy(alpha = 0.5f)
+                    containerColor = colorScheme.primary,
+                    contentColor = colorScheme.onPrimary,
+                    disabledContainerColor = colorScheme.onSurface.copy(alpha = 0.12f),
+                    disabledContentColor = colorScheme.onSurface.copy(alpha = 0.38f)
                 )
             ) {
-                Text.Body1Regular(
-                    text = stringResource(R.string.attachment_config_dialog_start),
-                    color = if (state.canStartDownload) {
-                        PassTheme.colors.textInvert
-                    } else {
-                        PassTheme.colors.textDisabled
-                    }
-                )
+                Text(text = stringResource(R.string.attachment_config_dialog_start))
             }
         },
         dismissButton = {
-            OutlinedButton(onClick = onDismiss) {
-                Text.Body1Regular(
-                    text = stringResource(R.string.attachment_config_dialog_cancel)
-                )
+            OutlinedButton(
+                onClick = onDismiss,
+                shape = RoundedCornerShape(20.dp)
+            ) {
+                Text(text = stringResource(R.string.attachment_config_dialog_cancel))
             }
         }
     )
@@ -193,16 +198,18 @@ private fun SharedItemsToggleRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         VaultIcon(
-            backgroundColor = PassTheme.colors.interactionNormMinor1,
+            backgroundColor = PastelIconColors.Alias.container,
             icon = CoreR.drawable.ic_proton_users,
-            iconColor = PassTheme.colors.interactionNormMajor1,
+            iconColor = PastelIconColors.Alias.content,
             size = 28,
             iconSize = 14
         )
 
-        Text.Body1Regular(
+        Text(
             modifier = Modifier.weight(1f),
             text = text,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -231,11 +238,13 @@ private fun VaultToggleRow(vault: VaultConfigItem, onToggle: (Boolean) -> Unit) 
             iconSize = 14
         )
 
-        Text.Body1Regular(
+        Text(
             modifier = Modifier.weight(1f),
             text = vault.totalSizeBytes
                 ?.let { "${vault.name} (${formatFileSize(it)})" }
                 ?: vault.name,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -260,9 +269,11 @@ private fun ToggleRow(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text.Body1Regular(
+        Text(
             modifier = Modifier.weight(1f),
-            text = text
+            text = text,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurface
         )
 
         MoltenSwitch(

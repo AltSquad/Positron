@@ -19,38 +19,48 @@
 package proton.android.pass.features.account
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Surface
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.unit.dp
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
-import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
 import proton.android.pass.composecomponents.impl.setting.SettingOption
-import proton.android.pass.composecomponents.impl.text.Text
 import proton.android.pass.composecomponents.impl.uievents.IsLoadingState
 
 @Composable
 fun SubscriptionInfo(modifier: Modifier = Modifier, state: AccountUiState) {
-    Column(
-        modifier = modifier.roundedContainerNorm()
+    val colorScheme = MaterialTheme.colorScheme
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        color = colorScheme.surfaceContainerLow
     ) {
-        if (state.plan != PlanSection.Hide) {
-            SettingOption(
-                text = state.plan.name(),
-                label = stringResource(R.string.account_subscription_label),
-                isLoading = state.plan.isLoading()
-            )
-        }
-        if (state.showContactAdmin) {
-            Text.Body2Weak(
-                modifier = Modifier.padding(Spacing.medium),
-                text = stringResource(R.string.account_contact_admin)
-            )
+        Column(modifier = Modifier.fillMaxWidth()) {
+            if (state.plan != PlanSection.Hide) {
+                SettingOption(
+                    text = state.plan.name(),
+                    label = stringResource(R.string.account_subscription_label),
+                    isLoading = state.plan.isLoading()
+                )
+            }
+            if (state.showContactAdmin) {
+                Text(
+                    modifier = Modifier.padding(horizontal = Spacing.medium, vertical = Spacing.mediumSmall),
+                    text = stringResource(R.string.account_contact_admin),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colorScheme.onSurfaceVariant
+                )
+            }
         }
     }
 }

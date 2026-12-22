@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="on_boarding_autofill_content_v2">Positron fill in login details for you. No typing or copy paste required.</string>
+  <string name="on_boarding_autofill_content_v2">Positron автоматически подставляет данные для входа без ручного ввода и копирования.</string>
   <string name="on_boarding_autofill_title_v2">Насладитесь волшебством автозаполнения</string>
   <string name="on_boarding_autofill_button">Автозаполнение через Positron</string>
   <string name="on_boarding_fingerprint_content">Настройте Positron на разблокировку по отпечатку пальца, чтобы доступ был только у вас.</string>
@@ -22,10 +22,10 @@
   <string name="onboarding_slide_2_title">Защитите свой почтовый ящик.</string>
   <string name="onboarding_slide_3_title">Будьте в курсе.</string>
   <string name="onboarding_slide_4_title">Защищенный общий доступ.</string>
-  <string name="onboarding_slide_1_subtitle">Надежно хранятся в одном месте и защищены самым надежным именем в области конфиденциальности.</string>
-  <string name="onboarding_slide_2_subtitle">Используйте псевдонимов Hide-My-Email против фишинговых угроз.</string>
-  <string name="onboarding_slide_3_subtitle">Обменивайтесь паролями и конфиденциальной информацией защищенно и без лишних усилий.</string>
-  <string name="onboarding_slide_4_subtitle">Получайте оповещения, когда ваш адрес электронной почты будет найден в Темной паутине.</string>
-  <string name="create_an_account_button">Создать аккаунт</string>
-  <string name="sign_in_button">Войти</string>
+  <string name="onboarding_slide_1_subtitle">Надёжно защищены сквозным шифрованием на базе аккаунта Proton.</string>
+  <string name="onboarding_slide_2_subtitle">Используйте псевдонимы Hide-My-Email для защиты от фишинга и трекеров.</string>
+  <string name="onboarding_slide_3_subtitle">Получайте уведомления, если ваш адрес почты окажется в утечках данных.</string>
+  <string name="onboarding_slide_4_subtitle">Делитесь паролями и конфиденциальными данными безопасно и просто.</string>
+  <string name="create_an_account_button">Создать аккаунт Proton</string>
+  <string name="sign_in_button">Войти через Proton</string>
 </resources>

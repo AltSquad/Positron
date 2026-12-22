@@ -3,17 +3,17 @@
   <string name="twenty_vaults">20 хранилищ</string>
   <string name="unlimited_email_alias">Неограниченное количество псевдонимов эл. почты</string>
   <string name="custom_fields">Настраиваемые поля</string>
-  <string name="upgrade_contact_admin">Contact your admin to upgrade your plan.</string>
+  <string name="upgrade_contact_admin">Обратитесь к администратору, чтобы обновить тариф.</string>
   <string name="restart_to_complete_the_update">Перезапустите, чтобы завершить обновление</string>
   <string name="action_restart">Перезапустить</string>
   <string name="shortcut_share_logs_title">Поделиться журналами</string>
-  <string name="shortcut_share_logs_confirmation_title">Share diagnostic logs?</string>
-  <string name="shortcut_share_logs_confirmation_message">This opens your email app to send Positron diagnostic logs. No vault data is included.</string>
+  <string name="shortcut_share_logs_confirmation_title">Отправить журналы диагностики?</string>
+  <string name="shortcut_share_logs_confirmation_message">Откроется почтовое приложение для отправки журналов диагностики Positron. Данные хранилища не включаются.</string>
   <string name="no_account_found">Аккаунт не найден</string>
   <string name="no_session_found">Сеанс не найден</string>
   <string name="auth_with_extra_password_failed">Не удалось выполнить аутентификацию с дополнительным паролем</string>
-  <string name="auth_only_1_proton_account_failed">Разрешён только 1 бесплатный аккаунт Positron.</string>
-    <string name="auth_account_details">Введите данные вашего аккаунта.</string>
-    <string name="welcome_subtitle_pass_alt">Все ваши пароли и ключи доступа в одном месте.</string>
-    <string name="welcome_subtitle_pass">Все ваши пароли и ключи доступа в одном месте.</string>
+  <string name="auth_only_1_proton_account_failed">Разрешён только 1 бесплатный аккаунт Proton.</string>
+  <string name="auth_account_details">Введите данные вашего аккаунта.</string>
+  <string name="welcome_subtitle_pass_alt">Все ваши пароли и ключи доступа под защитой. На базе аккаунта Proton.</string>
+  <string name="welcome_subtitle_pass">Все ваши пароли и ключи доступа под защитой. На базе аккаунта Proton.</string>
 </resources>

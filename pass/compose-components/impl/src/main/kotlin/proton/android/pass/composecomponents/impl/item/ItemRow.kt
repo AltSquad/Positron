@@ -1,19 +1,19 @@
 /*
  * Copyright (c) 2023-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.composecomponents.impl.item
@@ -26,9 +26,10 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Icon
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,10 +41,6 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultNorm
-import me.proton.core.compose.theme.defaultSmallWeak
-import me.proton.core.compose.theme.textNorm
 import proton.android.pass.common.api.Option
 import proton.android.pass.common.api.SpecialCharacters
 import proton.android.pass.common.api.some
@@ -65,7 +62,9 @@ internal fun ItemRow(
     titleSuffix: Option<String>,
     isShared: Boolean
 ) {
-    val color = ProtonTheme.colors.textNorm(enabled)
+    val scheme = MaterialTheme.colorScheme
+    val titleColor = if (enabled) scheme.onSurface else scheme.onSurface.copy(alpha = 0.38f)
+    val subtitleColor = if (enabled) scheme.onSurfaceVariant else scheme.onSurfaceVariant.copy(alpha = 0.38f)
 
     Row(
         modifier = modifier
@@ -88,17 +87,17 @@ internal fun ItemRow(
                         modifier = Modifier.height(height = Spacing.mediumSmall),
                         painter = painterResource(it),
                         contentDescription = null,
-                        tint = PassTheme.colors.textWeak
+                        tint = subtitleColor
                     )
                 }
 
                 Text(
                     modifier = Modifier.weight(1f, fill = false),
                     text = title,
-                    style = ProtonTheme.typography.defaultNorm(enabled = enabled),
+                    style = MaterialTheme.typography.bodyLarge,
                     overflow = TextOverflow.Ellipsis,
                     maxLines = 1,
-                    color = color
+                    color = titleColor
                 )
 
                 if (isShared) {
@@ -106,18 +105,20 @@ internal fun ItemRow(
                         modifier = Modifier.height(height = Spacing.medium),
                         painter = painterResource(CoreR.drawable.ic_proton_users_filled),
                         contentDescription = null,
-                        tint = color
+                        tint = subtitleColor
                     )
                 }
 
                 titleSuffix.value()?.let {
                     Text(
                         text = SpecialCharacters.DOT_SEPARATOR.toString(),
-                        style = ProtonTheme.typography.defaultSmallWeak(enabled = enabled)
+                        style = MaterialTheme.typography.bodySmall,
+                        color = subtitleColor
                     )
                     Text(
                         text = it,
-                        style = ProtonTheme.typography.defaultSmallWeak(enabled = enabled),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = subtitleColor,
                         overflow = TextOverflow.Ellipsis,
                         maxLines = 1
                     )
@@ -127,7 +128,8 @@ internal fun ItemRow(
                 .forEach {
                     Text(
                         text = it,
-                        style = ProtonTheme.typography.defaultSmallWeak(enabled = enabled),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = subtitleColor,
                         overflow = TextOverflow.Ellipsis,
                         maxLines = 1
                     )
@@ -136,7 +138,8 @@ internal fun ItemRow(
     }
 }
 
-@[Preview Composable]
+@Preview
+@Composable
 internal fun ItemRowPreview(@PreviewParameter(ThemedBooleanPreviewProvider::class) input: Pair<Boolean, Boolean>) {
     PassTheme(isDark = input.first) {
         Surface {

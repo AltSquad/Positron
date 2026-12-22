@@ -1,64 +1,57 @@
 /*
  * Copyright (c) 2024-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.features.security.center.home.ui
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Icon
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.datetime.Instant
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultNorm
 import proton.android.pass.commonui.api.PassTheme
-import proton.android.pass.commonui.api.Radius
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
-import proton.android.pass.commonui.api.asAnnotatedString
-import proton.android.pass.commonui.api.heroNorm
-import proton.android.pass.composecomponents.impl.buttons.PassCircleButton
-import proton.android.pass.composecomponents.impl.container.roundedContainer
+import proton.android.pass.composecomponents.impl.R as CompR
 import proton.android.pass.composecomponents.impl.icon.PassPlusIcon
-import proton.android.pass.composecomponents.impl.item.SectionSubtitle
-import proton.android.pass.composecomponents.impl.item.SectionTitle
 import proton.android.pass.composecomponents.impl.modifiers.compatOverlayBlur
 import proton.android.pass.composecomponents.impl.utils.passFormattedDateText
 import proton.android.pass.features.security.center.R
 import proton.android.pass.features.security.center.shared.ui.DateUtils
-import proton.android.pass.composecomponents.impl.R as CompR
 
 @[Composable Suppress("FunctionMaxLength")]
 internal fun SecurityCenterHomeDataBreachesWidget(
@@ -69,41 +62,37 @@ internal fun SecurityCenterHomeDataBreachesWidget(
     dataBreachedEmail: String,
     dataBreachedPassword: String
 ) {
-    Column(
-        modifier = modifier.roundedContainer(
-            backgroundColor = PassTheme.colors.passwordInteractionNormMinor2,
-            borderColor = PassTheme.colors.passwordInteractionNormMinor1
-        ),
-        verticalArrangement = Arrangement.spacedBy(space = Spacing.small)
+    val colorScheme = MaterialTheme.colorScheme
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(28.dp),
+        color = colorScheme.errorContainer
     ) {
-        PassPlusIcon(
-            modifier = Modifier
-                .align(Alignment.End)
-                .padding(
-                    top = Spacing.medium,
-                    end = Spacing.medium
-                )
-        )
-
         Column(
-            modifier = Modifier.padding(
-                start = 24.dp,
-                end = 24.dp,
-                bottom = 24.dp
-            ),
-            verticalArrangement = Arrangement.spacedBy(space = Spacing.medium)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(space = Spacing.mediumSmall)
         ) {
-            Text(
-                text = stringResource(id = R.string.security_center_home_widget_breaches_title),
-                color = PassTheme.colors.passwordInteractionNormMajor2,
-                fontSize = 24.sp,
-                style = PassTheme.typography.heroNorm()
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    modifier = Modifier.weight(1f),
+                    text = stringResource(id = R.string.security_center_home_widget_breaches_title),
+                    color = colorScheme.onErrorContainer,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.SemiBold
+                )
+                PassPlusIcon()
+            }
 
             Text(
                 text = stringResource(id = R.string.security_center_home_widget_breaches_subtitle),
-                color = PassTheme.colors.passwordInteractionNormMajor2,
-                style = ProtonTheme.typography.body1Regular
+                color = colorScheme.onErrorContainer.copy(alpha = 0.85f),
+                style = MaterialTheme.typography.bodyMedium
             )
 
             Row(
@@ -111,56 +100,70 @@ internal fun SecurityCenterHomeDataBreachesWidget(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(Spacing.small)
             ) {
-                Icon(
-                    modifier = Modifier
-                        .size(36.dp)
-                        .clip(shape = RoundedCornerShape(Radius.small))
-                        .background(color = PassTheme.colors.passwordInteractionNormMinor1)
-                        .padding(all = Spacing.small),
-                    painter = painterResource(id = CompR.drawable.ic_union_filled),
-                    contentDescription = null,
-                    tint = PassTheme.colors.passwordInteractionNormMajor2
-                )
-
-                Column(
-                    modifier = Modifier.padding(start = Spacing.extraSmall)
+                Surface(
+                    shape = CircleShape,
+                    color = colorScheme.onErrorContainer.copy(alpha = 0.14f)
                 ) {
-                    SectionSubtitle(text = dataBreachedSite.asAnnotatedString())
+                    Icon(
+                        modifier = Modifier
+                            .padding(8.dp)
+                            .size(20.dp),
+                        painter = painterResource(id = CompR.drawable.ic_union_filled),
+                        contentDescription = null,
+                        tint = colorScheme.onErrorContainer
+                    )
+                }
 
-                    SectionTitle(
+                Column {
+                    Text(
+                        text = dataBreachedSite,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = colorScheme.onErrorContainer
+                    )
+                    Text(
                         text = DateUtils.formatDate(dataBreachedTime.toInt()).getOrElse {
                             passFormattedDateText(
                                 endInstant = Instant.fromEpochSeconds(dataBreachedTime)
                             )
-                        }
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colorScheme.onErrorContainer.copy(alpha = 0.8f)
                     )
                 }
             }
 
-            Column(
-                modifier = Modifier
-                    .clip(PassTheme.shapes.containerInputShape)
-                    .background(color = PassTheme.colors.passwordInteractionNormMinor1)
-                    .fillMaxWidth()
-                    .padding(all = Spacing.medium),
-                verticalArrangement = Arrangement.spacedBy(space = Spacing.small)
+            Surface(
+                shape = RoundedCornerShape(18.dp),
+                color = colorScheme.onErrorContainer.copy(alpha = 0.10f)
             ) {
-                BreachRow(
-                    labelResId = CompR.string.email_address,
-                    value = dataBreachedEmail
-                )
-
-                BreachRow(
-                    labelResId = CompR.string.password,
-                    value = dataBreachedPassword
-                )
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(all = Spacing.medium),
+                    verticalArrangement = Arrangement.spacedBy(space = Spacing.small)
+                ) {
+                    BreachRow(
+                        labelResId = CompR.string.email_address,
+                        value = dataBreachedEmail
+                    )
+                    BreachRow(
+                        labelResId = CompR.string.password,
+                        value = dataBreachedPassword
+                    )
+                }
             }
 
-            PassCircleButton(
-                text = stringResource(id = CompR.string.action_view_details),
-                backgroundColor = PassTheme.colors.passwordInteractionNormMajor2,
+            Button(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = colorScheme.error,
+                    contentColor = colorScheme.onError
+                ),
                 onClick = onActionClick
-            )
+            ) {
+                Text(text = stringResource(id = CompR.string.action_view_details))
+            }
         }
     }
 }
@@ -171,25 +174,23 @@ private fun BreachRow(
     @StringRes labelResId: Int,
     value: String
 ) {
-    Column(
-        modifier = modifier
-    ) {
+    val colorScheme = MaterialTheme.colorScheme
+    Column(modifier = modifier) {
         Text(
             text = stringResource(id = labelResId),
-            color = PassTheme.colors.passwordInteractionNormMajor2,
-            style = ProtonTheme.typography.defaultNorm
+            color = colorScheme.onErrorContainer.copy(alpha = 0.8f),
+            style = MaterialTheme.typography.labelMedium
         )
-
         Text(
             modifier = Modifier
                 .compatOverlayBlur(
                     blurRadius = 4.dp,
-                    fallbackColor = PassTheme.colors.passwordInteractionNormMinor2
+                    fallbackColor = colorScheme.errorContainer
                 )
                 .padding(1.dp),
             text = value,
-            color = PassTheme.colors.passwordInteractionNormMajor2,
-            style = ProtonTheme.typography.defaultNorm
+            color = colorScheme.onErrorContainer,
+            style = MaterialTheme.typography.bodyMedium
         )
     }
 }

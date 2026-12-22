@@ -24,21 +24,24 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.Surface
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import me.proton.core.compose.theme.ProtonTheme
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
-import proton.android.pass.composecomponents.impl.buttons.Button
 import proton.android.pass.composecomponents.impl.icon.Icon
-import proton.android.pass.composecomponents.impl.text.Text
 import proton.android.pass.composecomponents.impl.utils.PassItemColors
 import proton.android.pass.composecomponents.impl.utils.passItemColors
 import proton.android.pass.domain.items.ItemCategory
@@ -51,10 +54,19 @@ fun AddSectionButton(
     isEnabled: Boolean,
     onClick: () -> Unit
 ) {
-    Button.Circular(
+    val adjustedTextColor = if (isEnabled) {
+        passItemColors.majorSecondary
+    } else {
+        passItemColors.majorSecondary.copy(alpha = 0.38f)
+    }
+    OutlinedButton(
         modifier = modifier.fillMaxWidth(),
-        color = PassTheme.colors.backgroundNorm,
-        borderStroke = BorderStroke(1.dp, PassTheme.colors.inputBorderNorm),
+        shape = RoundedCornerShape(28.dp),
+        colors = ButtonDefaults.outlinedButtonColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            contentColor = adjustedTextColor
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
         contentPadding = PaddingValues(Spacing.mediumSmall),
         enabled = isEnabled,
         onClick = onClick
@@ -63,18 +75,15 @@ fun AddSectionButton(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Spacing.small)
         ) {
-            val adjustedTextColor = if (isEnabled) {
-                passItemColors.majorSecondary
-            } else {
-                passItemColors.majorSecondary.copy(alpha = 0.3f)
-            }
             Icon.Default(
-                modifier = Modifier.size(ProtonTheme.typography.body1Regular.fontSize.value.dp),
+                modifier = Modifier.size(18.dp),
                 id = R.drawable.ic_add_section,
                 tint = adjustedTextColor
             )
-            Text.Body1Regular(
+            Text(
                 text = stringResource(R.string.add_section_button),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
                 color = adjustedTextColor
             )
         }

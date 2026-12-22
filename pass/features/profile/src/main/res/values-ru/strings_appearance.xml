@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="profile_appearance_title">Внешний вид</string>
-    <string name="profile_appearance_navbar">Навигация</string>
+    <string name="profile_appearance_subtitle">Навигация, иконки, цвета и элементы управления</string>
+    <string name="profile_appearance_navbar">Панель навигации</string>
     <string name="profile_appearance_navbar_expressive">Плавающая</string>
-    <string name="profile_appearance_navbar_md3">Обычная</string>
-    <string name="profile_appearance_pastel_icons">Цветные иконки</string>
+    <string name="profile_appearance_navbar_md3">Стандартная</string>
+    <string name="profile_appearance_pastel_icons">Светлые пастельные иконки</string>
+    <string name="profile_appearance_dynamic_colors">Динамические цвета (Monet)</string>
+    <string name="profile_appearance_amoled_dark">Чёрная AMOLED тема</string>
+    <string name="profile_appearance_switch_style">Стиль переключателей</string>
+    <string name="profile_appearance_slider_style">Стиль ползунков</string>
+    <string name="profile_appearance_style_expressive">Expressive</string>
+    <string name="profile_appearance_style_standard">Стандарт MD3</string>
+    <string name="profile_appearance_theme_hint">Светлый, тёмный или системный режим настраивается в «Настройках».</string>
+    <string name="profile_positron_about_subtitle">от AltSquad · На базе Proton Account</string>
+    <string name="profile_account_add_proton">Добавить Proton Account</string>
+    <string name="profile_account_manage_extra_password">Аккаунт и доп. пароль</string>
+    <string name="profile_account_sign_out_action">Выйти</string>
+    <string name="profile_quick_vaults">Хранилища</string>
+    <string name="profile_quick_sync">Синхронизировать</string>
+    <string name="profile_quick_actions_title">Рабочее пространство</string>
 </resources>

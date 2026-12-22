@@ -18,8 +18,6 @@
 
 package proton.android.pass.features.secure.links.list.ui.grid
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -27,28 +25,27 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.unit.dp
 import kotlinx.datetime.Clock
-import me.proton.core.compose.theme.ProtonTheme
 import proton.android.pass.commonui.api.PassTheme
-import proton.android.pass.commonui.api.Radius
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemedBooleanPreviewProvider
-import proton.android.pass.commonui.api.applyIf
 import proton.android.pass.composecomponents.impl.item.icon.CreditCardIcon
 import proton.android.pass.composecomponents.impl.item.icon.CustomItemIcon
 import proton.android.pass.composecomponents.impl.item.icon.IdentityIcon
@@ -76,51 +73,48 @@ internal fun SecureLinksListGridCell(
     isEnabled: Boolean,
     hasReachedMaxViewsLimit: Boolean
 ) {
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(shape = RoundedCornerShape(size = Radius.medium))
-            .background(
-                color = if (isEnabled) {
-                    PassTheme.colors.interactionNormMinor2
-                } else {
-                    PassTheme.colors.textDisabled
-                }
-            )
-            .applyIf(
-                condition = isEnabled,
-                ifTrue = { clickable { onCellClick() } }
-            )
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        color = if (isEnabled) {
+            MaterialTheme.colorScheme.surfaceContainerLow
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.6f)
+        },
+        enabled = isEnabled,
+        onClick = onCellClick
     ) {
-        Column(
-            modifier = Modifier
-                .padding(
-                    horizontal = Spacing.medium,
-                    vertical = Spacing.medium.plus(Spacing.small)
+        Box(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier
+                    .padding(
+                        horizontal = Spacing.medium,
+                        vertical = Spacing.medium.plus(Spacing.small)
+                    )
+                    .align(alignment = Alignment.Center),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(space = Spacing.small)
+            ) {
+                SecureLinksListGridCellIcon(
+                    itemCategory = itemCategory,
+                    itemTitle = title,
+                    itemWebsite = website,
+                    itemPackageName = packageName,
+                    canLoadExternalImages = canLoadExternalImages
                 )
-                .align(alignment = Alignment.Center),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(space = Spacing.small)
-        ) {
-            SecureLinksListGridCellIcon(
-                itemCategory = itemCategory,
-                itemTitle = title,
-                itemWebsite = website,
-                itemPackageName = packageName,
-                canLoadExternalImages = canLoadExternalImages
-            )
 
-            SecureLinksListGridCellInfo(
-                title = title,
-                remainingTime = remainingTime,
-                views = views,
-                hasReachedMaxViewsLimit = hasReachedMaxViewsLimit
+                SecureLinksListGridCellInfo(
+                    title = title,
+                    remainingTime = remainingTime,
+                    views = views,
+                    hasReachedMaxViewsLimit = hasReachedMaxViewsLimit
+                )
+            }
+
+            SecureLinksGridCellMenu(
+                onClick = onCellOptionsClick
             )
         }
-
-        SecureLinksGridCellMenu(
-            onClick = onCellOptionsClick
-        )
     }
 }
 
@@ -167,8 +161,9 @@ private fun SecureLinksListGridCellInfo(
     ) {
         Text(
             text = title,
-            style = ProtonTheme.typography.body2Medium,
-            color = PassTheme.colors.textNorm,
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -183,8 +178,8 @@ private fun SecureLinksListGridCellInfo(
                 }
                 ?: stringResource(id = R.string.secure_links_list_expired_description),
             textAlign = TextAlign.Center,
-            style = ProtonTheme.typography.captionRegular,
-            color = PassTheme.colors.textWeak
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
         Text(
@@ -193,8 +188,8 @@ private fun SecureLinksListGridCellInfo(
                 count = views,
                 views
             ).let { viewsText -> if (hasReachedMaxViewsLimit) "$views/$viewsText" else viewsText },
-            style = ProtonTheme.typography.captionRegular,
-            color = PassTheme.colors.textWeak
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }
@@ -208,7 +203,7 @@ private fun BoxScope.SecureLinksGridCellMenu(modifier: Modifier = Modifier, onCl
         Icon(
             painter = painterResource(id = CoreR.drawable.ic_proton_three_dots_vertical),
             contentDescription = null,
-            tint = ProtonTheme.colors.iconWeak
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }

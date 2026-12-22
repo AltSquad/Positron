@@ -31,25 +31,25 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.Surface
-import androidx.compose.material.Switch
-import androidx.compose.material.SwitchDefaults
-import androidx.compose.material.Text
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import me.proton.core.compose.theme.ProtonTheme
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemedBooleanPreviewProvider
+import proton.android.pass.composecomponents.impl.setting.MoltenSwitch
 import proton.android.pass.features.secure.links.R
 import proton.android.pass.features.secure.links.create.ui.SecureLinksCreateUiEvent
 import me.proton.core.presentation.R as CoreR
@@ -101,7 +101,7 @@ private fun SecureLinkCreateMaxViewsRowHeader(
         Icon(
             painter = painterResource(id = CoreR.drawable.ic_proton_eye),
             contentDescription = null,
-            tint = PassTheme.colors.textNorm
+            tint = MaterialTheme.colorScheme.onSurface
         )
 
         Text(
@@ -109,15 +109,14 @@ private fun SecureLinkCreateMaxViewsRowHeader(
                 .fillMaxWidth()
                 .weight(weight = 1f, fill = false),
             text = stringResource(id = R.string.secure_links_create_row_max_views_title),
-            style = ProtonTheme.typography.body1Regular
+            style = MaterialTheme.typography.bodyLarge,
+            fontWeight = FontWeight.Medium,
+            color = MaterialTheme.colorScheme.onSurface
         )
 
-        Switch(
+        MoltenSwitch(
             enabled = isConfigurationAllowed,
             checked = isMaxViewsEnabled,
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = PassTheme.colors.interactionNormMajor1
-            ),
             onCheckedChange = { newIsChecked ->
                 if (newIsChecked) {
                     SecureLinksCreateUiEvent.OnEnableMaxViewsClicked
@@ -148,14 +147,14 @@ private fun ColumnScope.SecureLinkCreateMaxViewsRowCounter(
                     id = R.string.secure_links_create_row_max_views_subtitle,
                     maxViewsAllowed
                 ),
-                style = ProtonTheme.typography.body2Regular,
-                color = PassTheme.colors.textWeak
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             Row(
                 modifier = Modifier
                     .clip(CircleShape)
-                    .background(color = PassTheme.colors.interactionNormMinor1),
+                    .background(color = MaterialTheme.colorScheme.secondaryContainer),
                 horizontalArrangement = Arrangement.spacedBy(space = Spacing.medium),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -166,7 +165,8 @@ private fun ColumnScope.SecureLinkCreateMaxViewsRowCounter(
                     Icon(
                         modifier = Modifier.size(size = Spacing.medium),
                         painter = painterResource(CoreR.drawable.ic_proton_minus),
-                        contentDescription = null
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                 }
 
@@ -174,7 +174,9 @@ private fun ColumnScope.SecureLinkCreateMaxViewsRowCounter(
                     Text(
                         modifier = Modifier.align(alignment = Alignment.Center),
                         text = maxViewsAllowed.toString(),
-                        style = ProtonTheme.typography.body1Bold
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                 }
 
@@ -185,7 +187,8 @@ private fun ColumnScope.SecureLinkCreateMaxViewsRowCounter(
                     Icon(
                         modifier = Modifier.size(size = Spacing.medium),
                         painter = painterResource(CoreR.drawable.ic_proton_plus),
-                        contentDescription = null
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                 }
             }

@@ -1,43 +1,41 @@
 /*
  * Copyright (c) 2024-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.composecomponents.impl.topbar
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
-import me.proton.core.compose.theme.ProtonTheme
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.PassTopBarBackButtonType
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
-import proton.android.pass.commonui.api.heroNorm
 
 @Composable
 fun PassExtendedTopBar(
@@ -49,9 +47,10 @@ fun PassExtendedTopBar(
     actions: (@Composable RowScope.() -> Unit) = { },
     backButton: PassTopBarBackButtonType = PassTopBarBackButtonType.BackArrow
 ) {
+    val scheme = MaterialTheme.colorScheme
     Column(
-        modifier = modifier.background(MaterialTheme.colorScheme.surface),
-        verticalArrangement = Arrangement.spacedBy(space = Spacing.medium)
+        modifier = modifier.background(scheme.surface),
+        verticalArrangement = Arrangement.spacedBy(space = Spacing.mediumSmall)
     ) {
         onUpClick?.let { topBarOnUpClick ->
             when (backButton) {
@@ -75,7 +74,8 @@ fun PassExtendedTopBar(
                 Text(
                     modifier = Modifier.weight(1f),
                     text = topBarTitle,
-                    style = PassTheme.typography.heroNorm()
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = scheme.onSurface
                 )
             }
             titleIcon()
@@ -89,13 +89,15 @@ fun PassExtendedTopBar(
             Text(
                 modifier = Modifier.padding(horizontal = Spacing.medium),
                 text = topBarSubtitle,
-                style = ProtonTheme.typography.body1Regular
+                style = MaterialTheme.typography.bodyMedium,
+                color = scheme.onSurfaceVariant
             )
         }
     }
 }
 
-@[Preview Composable]
+@Preview
+@Composable
 internal fun PassExtendedTopBarBarPreview(@PreviewParameter(ThemePreviewProvider::class) isDark: Boolean) {
     PassTheme(isDark = isDark) {
         Surface {

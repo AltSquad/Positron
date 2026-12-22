@@ -1,19 +1,19 @@
 /*
  * Copyright (c) 2023-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.features.vault.bottomsheet
@@ -27,7 +27,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.Surface
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -84,14 +85,18 @@ fun ColorSelector(
 ) {
     Canvas(
         modifier = modifier
-            .size(54.dp)
+            .size(52.dp)
             .clip(CircleShape)
             .clickable(onClick = onClick)
     ) {
         if (isSelected) {
-            drawCircle(color = selectedColor, style = Stroke(width = 20f))
+            drawCircle(
+                color = selectedColor,
+                radius = size.minDimension / 2f - 2.dp.toPx(),
+                style = Stroke(width = 4.dp.toPx())
+            )
         }
-        drawCircle(color = color, radius = 54.dp.value)
+        drawCircle(color = color, radius = 18.dp.toPx())
     }
 }
 
@@ -99,7 +104,7 @@ fun ColorSelector(
 @Composable
 fun ColorSelectionSectionPreview(@PreviewParameter(ThemePreviewProvider::class) isDark: Boolean) {
     PassTheme(isDark = isDark) {
-        Surface {
+        Surface(color = MaterialTheme.colorScheme.surface) {
             ColorSelectionSection(
                 selected = ShareColor.Color3,
                 onColorSelected = {}
@@ -107,4 +112,3 @@ fun ColorSelectionSectionPreview(@PreviewParameter(ThemePreviewProvider::class) 
         }
     }
 }
-

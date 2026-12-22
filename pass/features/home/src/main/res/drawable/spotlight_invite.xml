@@ -13,17 +13,17 @@
           android:endX="-0"
           android:endY="77.071"
           android:type="linear">
-        <item android:offset="0" android:color="#FFEEBEFF"/>
-        <item android:offset="1" android:color="#FF6D4AFF"/>
+        <item android:offset="0" android:color="#FFDBE1FF"/>
+        <item android:offset="1" android:color="#FF465B92"/>
       </gradient>
     </aapt:attr>
   </path>
   <path
       android:pathData="M0,27.393L38.85,54.839L78,27.393H0Z"
-      android:fillColor="#4D34B3"/>
+      android:fillColor="#FF2E4378"/>
   <path
       android:pathData="M78,27.393L41.158,1.679C39.774,0.678 37.927,0.678 36.542,1.679L0,27.393H78Z"
-      android:fillColor="#4D34B3"/>
+      android:fillColor="#FF2E4378"/>
   <path
       android:pathData="M66.857,35.213L38.85,54.838L11.143,35.268V7.893H66.857V35.213Z">
     <aapt:attr name="android:fillColor">
@@ -48,8 +48,8 @@
           android:endX="20.893"
           android:endY="77.071"
           android:type="linear">
-        <item android:offset="0" android:color="#FFEEBEFF"/>
-        <item android:offset="1" android:color="#FF6D4AFF"/>
+        <item android:offset="0" android:color="#FFDBE1FF"/>
+        <item android:offset="1" android:color="#FF465B92"/>
       </gradient>
     </aapt:attr>
   </path>
@@ -64,16 +64,16 @@
             android:centerY="41.064"
             android:gradientRadius="19.385"
             android:type="radial">
-          <item android:offset="0" android:color="#FFFFD580"/>
-          <item android:offset="0.094" android:color="#FFF6C592"/>
-          <item android:offset="0.205" android:color="#FFEBB6A2"/>
-          <item android:offset="0.324" android:color="#FFDFA5AF"/>
-          <item android:offset="0.429" android:color="#FFD397BE"/>
-          <item android:offset="0.534" android:color="#FFC486CB"/>
-          <item android:offset="0.649" android:color="#FFB578D9"/>
-          <item android:offset="0.771" android:color="#FFA166E5"/>
-          <item android:offset="0.891" android:color="#FF8B57F2"/>
-          <item android:offset="1" android:color="#FF704CFF"/>
+          <item android:offset="0" android:color="#FFD0F0EC"/>
+          <item android:offset="0.094" android:color="#FFC2E5E9"/>
+          <item android:offset="0.205" android:color="#FFB4DAE6"/>
+          <item android:offset="0.324" android:color="#FFA6CEE3"/>
+          <item android:offset="0.429" android:color="#FF97C1DE"/>
+          <item android:offset="0.534" android:color="#FF86B1D4"/>
+          <item android:offset="0.649" android:color="#FF749DC4"/>
+          <item android:offset="0.771" android:color="#FF6187B2"/>
+          <item android:offset="0.891" android:color="#FF5270A2"/>
+          <item android:offset="1" android:color="#FF465B92"/>
         </gradient>
       </aapt:attr>
     </path>
@@ -86,9 +86,9 @@
             android:endX="38.114"
             android:endY="40.344"
             android:type="linear">
-          <item android:offset="0" android:color="#FF6D4AFF"/>
-          <item android:offset="0.392" android:color="#F9B39FFB"/>
-          <item android:offset="1" android:color="#CCFFE8DB"/>
+          <item android:offset="0" android:color="#FF465B92"/>
+          <item android:offset="0.392" android:color="#F9B4C5FF"/>
+          <item android:offset="1" android:color="#CCEEF2FF"/>
         </gradient>
       </aapt:attr>
     </path>
@@ -100,16 +100,16 @@
             android:centerY="38.703"
             android:gradientRadius="15.592"
             android:type="radial">
-          <item android:offset="0" android:color="#FFFFD580"/>
-          <item android:offset="0.094" android:color="#FFF6C592"/>
-          <item android:offset="0.205" android:color="#FFEBB6A2"/>
-          <item android:offset="0.324" android:color="#FFDFA5AF"/>
-          <item android:offset="0.429" android:color="#FFD397BE"/>
-          <item android:offset="0.534" android:color="#FFC486CB"/>
-          <item android:offset="0.649" android:color="#FFB578D9"/>
-          <item android:offset="0.771" android:color="#FFA166E5"/>
-          <item android:offset="0.891" android:color="#FF8B57F2"/>
-          <item android:offset="1" android:color="#FF704CFF"/>
+          <item android:offset="0" android:color="#FFD0F0EC"/>
+          <item android:offset="0.094" android:color="#FFC2E5E9"/>
+          <item android:offset="0.205" android:color="#FFB4DAE6"/>
+          <item android:offset="0.324" android:color="#FFA6CEE3"/>
+          <item android:offset="0.429" android:color="#FF97C1DE"/>
+          <item android:offset="0.534" android:color="#FF86B1D4"/>
+          <item android:offset="0.649" android:color="#FF749DC4"/>
+          <item android:offset="0.771" android:color="#FF6187B2"/>
+          <item android:offset="0.891" android:color="#FF5270A2"/>
+          <item android:offset="1" android:color="#FF465B92"/>
         </gradient>
       </aapt:attr>
     </path>

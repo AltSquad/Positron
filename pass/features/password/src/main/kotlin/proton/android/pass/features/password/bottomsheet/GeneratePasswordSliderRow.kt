@@ -21,9 +21,9 @@ package proton.android.pass.features.password.bottomsheet
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import proton.android.pass.composecomponents.impl.setting.MoltenSlider
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -31,18 +31,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultSmallNorm
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
+import proton.android.pass.composecomponents.impl.setting.MoltenSlider
 
 private const val SLIDER_NORMALIZATION_FACTOR = 100
 
-private const val SLIDER_WEIGHT_CONTENT = 0.65f
-private const val SLIDER_WEIGHT_TEXT = 0.35f
+private const val SLIDER_WEIGHT_CONTENT = 0.62f
+private const val SLIDER_WEIGHT_TEXT = 0.38f
 
 @Composable
 internal fun GeneratePasswordSliderRow(
@@ -76,8 +76,9 @@ internal fun GeneratePasswordSliderRow(
         Text(
             modifier = Modifier.weight(weight = SLIDER_WEIGHT_TEXT),
             text = text,
-            color = PassTheme.colors.textNorm,
-            style = ProtonTheme.typography.defaultSmallNorm
+            color = MaterialTheme.colorScheme.onSurface,
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.Medium
         )
 
         MoltenSlider(

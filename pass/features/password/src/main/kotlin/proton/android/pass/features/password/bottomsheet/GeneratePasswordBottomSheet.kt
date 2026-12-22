@@ -20,20 +20,21 @@ package proton.android.pass.features.password.bottomsheet
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.ButtonDefaults
-import androidx.compose.material.Text
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import proton.android.pass.commonui.api.PassTheme
-import proton.android.pass.commonui.api.body3Inverted
 import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetCancelConfirm
-import proton.android.pass.composecomponents.impl.buttons.CircleButton
 import proton.android.pass.features.password.GeneratePasswordNavigation
 import proton.android.pass.features.password.R
 
@@ -83,17 +84,20 @@ fun GeneratePasswordBottomSheet(
         buttonSection = {
             when (state.mode) {
                 GeneratePasswordMode.CopyAndClose -> {
-                    CircleButton(
+                    Button(
                         modifier = Modifier.fillMaxWidth(),
-                        contentPadding = PaddingValues(14.dp),
-                        color = PassTheme.colors.loginInteractionNormMajor1,
-                        elevation = ButtonDefaults.elevation(0.dp),
+                        shape = RoundedCornerShape(28.dp),
+                        contentPadding = PaddingValues(vertical = 14.dp, horizontal = 24.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        ),
                         onClick = ::onCopyPassword
                     ) {
                         Text(
                             text = stringResource(R.string.generate_password_copy),
-                            style = PassTheme.typography.body3Inverted(),
-                            color = PassTheme.colors.textInvert
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
                 }

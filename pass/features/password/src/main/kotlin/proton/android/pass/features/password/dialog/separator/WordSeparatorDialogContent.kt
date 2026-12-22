@@ -21,10 +21,12 @@ package proton.android.pass.features.password.dialog.separator
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import me.proton.core.compose.component.ProtonDialogTitle
+import androidx.compose.ui.text.font.FontWeight
 import proton.android.pass.commonrust.api.passwords.PasswordWordSeparator
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.composecomponents.impl.R as CompR
@@ -41,9 +43,12 @@ internal fun WordSeparatorDialogContent(
         modifier = modifier.padding(vertical = Spacing.medium),
         verticalArrangement = Arrangement.spacedBy(space = Spacing.medium)
     ) {
-        ProtonDialogTitle(
-            modifier = Modifier.padding(start = Spacing.large),
-            title = stringResource(CompR.string.word_separator)
+        Text(
+            modifier = Modifier.padding(horizontal = Spacing.large),
+            text = stringResource(CompR.string.word_separator),
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface
         )
 
         WordSeparatorList(

@@ -29,17 +29,17 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.Text
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import kotlinx.collections.immutable.PersistentList
-import me.proton.core.compose.theme.ProtonTheme
-import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.applyIf
 import proton.android.pass.features.secure.links.R
@@ -114,8 +114,9 @@ private fun LazyGridScope.secureLinksListGridHeader(
         ) {
             Text(
                 text = stringResource(id = textResId),
-                style = ProtonTheme.typography.body2Regular,
-                color = PassTheme.colors.textWeak
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             IconButton(
@@ -125,7 +126,7 @@ private fun LazyGridScope.secureLinksListGridHeader(
                 Icon(
                     painter = painterResource(id = CoreR.drawable.ic_proton_three_dots_vertical),
                     contentDescription = null,
-                    tint = ProtonTheme.colors.iconWeak
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }

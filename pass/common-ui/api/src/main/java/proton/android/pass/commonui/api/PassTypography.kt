@@ -41,13 +41,13 @@ data class PassTypography(
             heroRegular = TextStyle(
                 fontSize = 28.sp,
                 fontWeight = FontWeight.W700,
-                letterSpacing = 0.01.em,
+                letterSpacing = (-0.015).em,
                 lineHeight = 34.sp
             ),
             body3Regular = TextStyle(
                 fontSize = 14.sp,
                 fontWeight = FontWeight.W400,
-                letterSpacing = 0.02.em,
+                letterSpacing = 0.01.em,
                 lineHeight = 20.sp
             )
         )
@@ -92,6 +92,6 @@ fun PassTypography.body3Medium(enabled: Boolean = true): TextStyle = body3Unspec
 
 @Composable
 fun PassTypography.body3Bold(enabled: Boolean = true): TextStyle = body3Unspecified.copy(
-    fontWeight = FontWeight.W500,
+    fontWeight = FontWeight.W600,
     color = ProtonTheme.colors.textNorm(enabled)
 )

@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="profile_appearance_title">Appearance</string>
+    <string name="profile_appearance_subtitle">Customize navigation, icons, colors, and controls</string>
     <string name="profile_appearance_navbar">Navigation bar</string>
     <string name="profile_appearance_navbar_expressive">Floating</string>
     <string name="profile_appearance_navbar_md3">Standard</string>
-    <string name="profile_appearance_pastel_icons">Tinted icons</string>
+    <string name="profile_appearance_pastel_icons">Light pastel icons</string>
+    <string name="profile_appearance_dynamic_colors">Dynamic colors (Monet)</string>
+    <string name="profile_appearance_amoled_dark">AMOLED black dark theme</string>
+    <string name="profile_appearance_switch_style">Switch style</string>
+    <string name="profile_appearance_slider_style">Slider style</string>
+    <string name="profile_appearance_style_expressive">Expressive</string>
+    <string name="profile_appearance_style_standard">Standard MD3</string>
+    <string name="profile_appearance_theme_hint">Light, Dark, or System mode is configured in Settings.</string>
+    <string name="profile_positron_about_subtitle">by AltSquad · Powered by Proton Account</string>
+    <string name="profile_account_add_proton">Add Proton Account</string>
+    <string name="profile_account_manage_extra_password">Manage account &amp; extra password</string>
+    <string name="profile_account_sign_out_action">Sign out</string>
+    <string name="profile_quick_vaults">Vaults</string>
+    <string name="profile_quick_sync">Sync vaults</string>
+    <string name="profile_quick_actions_title">Workspace</string>
 </resources>

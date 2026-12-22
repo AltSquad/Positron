@@ -1,42 +1,36 @@
 /*
  * Copyright (c) 2023-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.composecomponents.impl.messages
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Icon
-import androidx.compose.material.IconButton
-import androidx.compose.material.MaterialTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.SnackbarData
+import androidx.compose.material.SnackbarDuration
+import androidx.compose.material.SnackbarHostState
+import androidx.compose.material.Surface
 import androidx.compose.material3.Icon as M3Icon
 import androidx.compose.material3.IconButton as M3IconButton
 import androidx.compose.material3.MaterialTheme as M3Theme
 import androidx.compose.material3.Snackbar as M3Snackbar
 import androidx.compose.material3.Text as M3Text
 import androidx.compose.material3.TextButton as M3TextButton
-import androidx.compose.material.SnackbarData
-import androidx.compose.material.SnackbarDuration
-import androidx.compose.material.SnackbarHostState
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
-import androidx.compose.material.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
@@ -49,7 +43,6 @@ import androidx.compose.ui.unit.dp
 import me.proton.core.compose.component.ProtonSnackbarHost
 import me.proton.core.compose.component.ProtonSnackbarHostState
 import me.proton.core.compose.component.ProtonSnackbarType
-import me.proton.core.compose.theme.ProtonTheme
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePairPreviewProvider
@@ -78,6 +71,12 @@ fun PassSnackbar(
         ProtonSnackbarType.ERROR -> scheme.onErrorContainer
         ProtonSnackbarType.NORM -> scheme.inverseOnSurface
     }
+    val resolvedActionColor = when (type) {
+        ProtonSnackbarType.SUCCESS -> scheme.primary
+        ProtonSnackbarType.WARNING -> scheme.tertiary
+        ProtonSnackbarType.ERROR -> scheme.error
+        ProtonSnackbarType.NORM -> actionColor
+    }
     M3Snackbar(
         modifier = modifier.padding(Spacing.mediumSmall),
         content = {
@@ -93,7 +92,7 @@ fun PassSnackbar(
                     M3TextButton(onClick = { performAction() }) {
                         M3Text(
                             text = actionLabel,
-                            color = actionColor,
+                            color = resolvedActionColor,
                             style = M3Theme.typography.labelLarge
                         )
                     }
@@ -109,7 +108,7 @@ fun PassSnackbar(
                 )
             }
         },
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(20.dp),
         containerColor = containerColor,
         contentColor = contentColor
     )

@@ -1,19 +1,19 @@
 /*
  * Copyright (c) 2024-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.features.security.center.sentinel.ui
@@ -24,21 +24,24 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Text
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import me.proton.core.compose.theme.ProtonTheme
-import proton.android.pass.commonui.api.PassTheme
+import androidx.compose.ui.unit.dp
 import proton.android.pass.commonui.api.Spacing
-import proton.android.pass.commonui.api.heroNorm
-import proton.android.pass.composecomponents.impl.buttons.PassCircleButton
+import proton.android.pass.composecomponents.impl.R as CompR
 import proton.android.pass.features.security.center.R
 import proton.android.pass.features.security.center.sentinel.presentation.SecurityCenterSentinelState
-import proton.android.pass.composecomponents.impl.R as CompR
 
 @Composable
 internal fun SecurityCenterSentinelBottomSheetContent(
@@ -46,10 +49,11 @@ internal fun SecurityCenterSentinelBottomSheetContent(
     onUiEvent: (SecurityCenterSentinelUiEvent) -> Unit,
     state: SecurityCenterSentinelState
 ) = with(state) {
+    val colorScheme = MaterialTheme.colorScheme
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(color = PassTheme.colors.backgroundNorm)
+            .background(color = colorScheme.surfaceContainerLow)
             .padding(all = Spacing.large),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.medium)
@@ -62,35 +66,53 @@ internal fun SecurityCenterSentinelBottomSheetContent(
         Text(
             text = stringResource(id = R.string.security_center_sentinel_title),
             textAlign = TextAlign.Center,
-            style = PassTheme.typography.heroNorm()
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.SemiBold,
+            color = colorScheme.onSurface
         )
 
         Text(
             text = stringResource(id = R.string.security_center_sentinel_subtitle),
             textAlign = TextAlign.Center,
-            style = ProtonTheme.typography.body1Regular,
-            color = ProtonTheme.colors.textWeak
+            style = MaterialTheme.typography.bodyMedium,
+            color = colorScheme.onSurfaceVariant
         )
 
         Column(
+            modifier = Modifier.fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(space = Spacing.small)
         ) {
-            PassCircleButton(
-                text = if (isSentinelEnabled) {
-                    R.string.security_center_sentinel_button_disable
+            Button(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
+                enabled = !isLoadingState.value(),
+                onClick = { primaryUiEvent?.let(onUiEvent) }
+            ) {
+                if (isLoadingState.value()) {
+                    CircularProgressIndicator(
+                        color = colorScheme.onPrimary,
+                        strokeWidth = 2.dp
+                    )
                 } else {
-                    R.string.security_center_sentinel_button_enable
-                }.let { textResId -> stringResource(id = textResId) },
-                onClick = { primaryUiEvent?.let(onUiEvent) },
-                isLoading = isLoadingState.value()
-            )
+                    Text(
+                        text = stringResource(
+                            if (isSentinelEnabled) {
+                                R.string.security_center_sentinel_button_disable
+                            } else {
+                                R.string.security_center_sentinel_button_enable
+                            }
+                        )
+                    )
+                }
+            }
 
-            PassCircleButton(
-                backgroundColor = PassTheme.colors.interactionNormMinor1,
-                text = stringResource(id = CompR.string.action_learn_more),
-                textColor = PassTheme.colors.interactionNormMajor2,
+            FilledTonalButton(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
                 onClick = { onUiEvent(SecurityCenterSentinelUiEvent.OnLearnMore) }
-            )
+            ) {
+                Text(text = stringResource(id = CompR.string.action_learn_more))
+            }
         }
     }
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="security_center_score_title">Vault health</string>
+    <string name="security_center_score_excellent">Strong protection</string>
+    <string name="security_center_score_good">Needs a quick review</string>
+    <string name="security_center_score_attention">Action recommended</string>
+    <string name="security_center_score_checking">Scanning your vault…</string>
+    <string name="security_center_score_all_clear">No active password or breach issues detected.</string>
+    <string name="security_center_score_issues_summary">%1$d security items to review</string>
+    <string name="security_center_score_sentinel_active">Sentinel active</string>
+</resources>

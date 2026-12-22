@@ -24,10 +24,10 @@ object PastelIconColors {
     val Autofill = PastelIconPair(Color(0xFFDCF0D6), Color(0xFF235A1F))
     val Passkeys = PastelIconPair(Color(0xFFD8EAFA), Color(0xFF1B4B7D))
     val SecureLinks = PastelIconPair(Color(0xFFF9E4CD), Color(0xFF7B440C))
-    val Appearance = PastelIconPair(Color(0xFFE8DFF8), Color(0xFF50318A))
+    val Appearance = PastelIconPair(Color(0xFFDCE4F8), Color(0xFF284378))
     val Settings = PastelIconPair(Color(0xFFE1E6EC), Color(0xFF394655))
     val Security = PastelIconPair(Color(0xFFD4ECEA), Color(0xFF155753))
-    val AllItems = PastelIconPair(Color(0xFFEAE2F4), Color(0xFF4A3175))
+    val AllItems = PastelIconPair(Color(0xFFDCE6F4), Color(0xFF2A4469))
     val Trash = PastelIconPair(Color(0xFFE9DFE0), Color(0xFF63383B))
     val Mfa = PastelIconPair(Color(0xFFE2E6F8), Color(0xFF324085))
 }

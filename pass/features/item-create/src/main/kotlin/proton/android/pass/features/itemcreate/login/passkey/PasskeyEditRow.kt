@@ -18,30 +18,37 @@
 
 package proton.android.pass.features.itemcreate.login.passkey
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Icon
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultNorm
+import androidx.compose.ui.unit.dp
 import proton.android.pass.common.api.SpecialCharacters
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemedBooleanPreviewProvider
 import proton.android.pass.composecomponents.impl.R
-import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
 import proton.android.pass.composecomponents.impl.form.ProtonTextFieldLabel
 import proton.android.pass.composecomponents.impl.form.SmallCrossIconButton
 import proton.android.pass.composecomponents.impl.R as CompR
@@ -59,39 +66,54 @@ internal fun PasskeyEditRow(
         "$labelTitle ${SpecialCharacters.DOT_SEPARATOR} $domain"
     }
 
-    Row(
-        modifier = modifier
-            .roundedContainerNorm()
-            .fillMaxWidth()
-            .padding(
-                start = Spacing.medium,
-                top = Spacing.medium,
-                end = Spacing.extraSmall,
-                bottom = Spacing.medium
-            ),
-        horizontalArrangement = Arrangement.spacedBy(space = Spacing.medium),
-        verticalAlignment = Alignment.CenterVertically
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow
     ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_person_key),
-            contentDescription = null,
-            tint = ProtonTheme.colors.iconWeak
-        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(
+                    start = Spacing.medium,
+                    top = Spacing.medium,
+                    end = Spacing.extraSmall,
+                    bottom = Spacing.medium
+                ),
+            horizontalArrangement = Arrangement.spacedBy(space = Spacing.medium),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(PastelIconColors.Passkeys.container),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    modifier = Modifier.size(20.dp),
+                    painter = painterResource(R.drawable.ic_person_key),
+                    contentDescription = null,
+                    tint = PastelIconColors.Passkeys.content
+                )
+            }
 
-        Column(modifier = Modifier.weight(1f)) {
-            ProtonTextFieldLabel(
-                text = label
-            )
+            Column(modifier = Modifier.weight(1f)) {
+                ProtonTextFieldLabel(
+                    text = label
+                )
 
-            Text(
-                text = username,
-                style = ProtonTheme.typography.defaultNorm(),
-                color = PassTheme.colors.textWeak
-            )
-        }
+                Text(
+                    text = username,
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
 
-        if (canDelete) {
-            SmallCrossIconButton(onClick = onDeleteClick)
+            if (canDelete) {
+                SmallCrossIconButton(onClick = onDeleteClick)
+            }
         }
     }
 }

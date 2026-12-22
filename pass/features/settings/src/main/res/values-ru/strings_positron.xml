@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_positron_brand_subtitle">от AltSquad · На базе Proton Account</string>
+    <string name="settings_positron_sync_status_idle">Proton Account синхронизирован</string>
+    <string name="settings_positron_sync_status_syncing">Синхронизация Proton Account…</string>
+    <string name="settings_positron_quick_theme">Тема</string>
+    <string name="settings_positron_quick_sync">Синхронизировать</string>
+</resources>

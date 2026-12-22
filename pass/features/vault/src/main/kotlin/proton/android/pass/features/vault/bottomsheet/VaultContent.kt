@@ -1,37 +1,39 @@
 /*
  * Copyright (c) 2023-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.features.vault.bottomsheet
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Scaffold
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.composecomponents.impl.container.InfoBanner
 import proton.android.pass.composecomponents.impl.uievents.value
@@ -54,6 +56,7 @@ fun VaultContent(
 ) {
     Scaffold(
         modifier = modifier.systemBarsPadding(),
+        containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
             CreateVaultBottomSheetTopBar(
                 showUpgradeButton = showUpgradeUi,
@@ -69,38 +72,52 @@ fun VaultContent(
         Column(
             modifier = Modifier
                 .padding(padding)
-                .padding(Spacing.medium)
-                .verticalScroll(rememberScrollState())
+                .padding(horizontal = Spacing.medium, vertical = Spacing.mediumSmall)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(Spacing.mediumSmall)
         ) {
             AnimatedVisibility(visible = showUpgradeUi) {
-                Column {
-                    InfoBanner(
-                        backgroundColor = PassTheme.colors.interactionNormMinor1,
-                        text = stringResource(R.string.bottomsheet_cannot_create_more_vaults)
-                    )
-                }
+                InfoBanner(
+                    backgroundColor = MaterialTheme.colorScheme.primaryContainer,
+                    text = stringResource(R.string.bottomsheet_cannot_create_more_vaults)
+                )
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow
+            ) {
+                VaultPreviewSection(
+                    modifier = Modifier.padding(Spacing.medium),
+                    state = state,
+                    onNameChange = onNameChange
+                )
+            }
 
-            VaultPreviewSection(
-                state = state,
-                onNameChange = onNameChange
-            )
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow
+            ) {
+                ColorSelectionSection(
+                    modifier = Modifier.padding(horizontal = Spacing.medium, vertical = Spacing.small),
+                    selected = state.color,
+                    onColorSelected = onColorChange
+                )
+            }
 
-            Spacer(modifier = Modifier.height(24.dp))
-
-            ColorSelectionSection(
-                selected = state.color,
-                onColorSelected = onColorChange
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            IconSelectionSection(
-                selected = state.icon,
-                onIconSelected = onIconChange
-            )
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(24.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow
+            ) {
+                IconSelectionSection(
+                    modifier = Modifier.padding(horizontal = Spacing.medium, vertical = Spacing.small),
+                    selected = state.icon,
+                    onIconSelected = onIconChange
+                )
+            }
         }
     }
 }

@@ -33,7 +33,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.Surface
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
@@ -72,7 +73,7 @@ fun OnBoardingContent(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(brush = PassTheme.colors.backgroundBrush),
+            .background(MaterialTheme.colorScheme.surface),
         verticalArrangement = Arrangement.Bottom
     ) {
         LaunchedEffect(
@@ -118,7 +119,12 @@ fun OnBoardingContent(
                 .align(Alignment.CenterHorizontally)
                 .padding(Spacing.medium)
                 .navigationBarsPadding(),
-            pageCount = uiState.enabledPages.size
+            pageCount = uiState.enabledPages.size,
+            activeColor = MaterialTheme.colorScheme.primary,
+            inactiveColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+            indicatorWidth = 10.dp,
+            indicatorHeight = 6.dp,
+            spacing = 6.dp
         )
     }
 }
@@ -160,7 +166,6 @@ fun autofillPageUiStateV2(): OnBoardingPageUiState = OnBoardingPageUiState(
     showSkipButton = true
 )
 
-
 @Composable
 fun fingerPrintPageUiStateV2(): OnBoardingPageUiState = OnBoardingPageUiState(
     page = Fingerprint,
@@ -169,7 +174,7 @@ fun fingerPrintPageUiStateV2(): OnBoardingPageUiState = OnBoardingPageUiState(
     image = @Composable {
         Image(
             modifier = Modifier
-                .padding(bottom = 32.dp)
+                .padding(bottom = 16.dp)
                 .widthIn(max = 182.dp)
                 .aspectRatio(ratio = 0.91f),
             painter = painterResource(id = R.drawable.onboarding_fingerprintv2),

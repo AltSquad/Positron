@@ -18,13 +18,28 @@
 
 package proton.android.pass.features.passkeys.select.ui.bottomsheet
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.CircularProgressIndicator
-import androidx.compose.material.Surface
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
@@ -33,14 +48,14 @@ import kotlinx.collections.immutable.toPersistentList
 import kotlinx.datetime.Instant
 import proton.android.pass.common.api.SpecialCharacters
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
+import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
 import proton.android.pass.commonui.api.bottomSheet
 import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetItem
 import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetItemIcon
-import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetItemList
 import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetItemSubtitle
 import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetItemTitle
-import proton.android.pass.composecomponents.impl.bottomsheet.withDividers
 import proton.android.pass.composecomponents.impl.uievents.IsLoadingState
 import proton.android.pass.domain.ByteArrayWrapper
 import proton.android.pass.domain.Passkey
@@ -55,21 +70,80 @@ internal fun SelectPasskeyBottomsheetContent(
     onPasskeySelected: (Passkey) -> Unit
 ) {
     if (isLoading.value()) {
-        Box(modifier = modifier.size(120.dp)) {
+        Box(
+            modifier = modifier
+                .fillMaxWidth()
+                .size(120.dp)
+        ) {
             CircularProgressIndicator(
                 modifier = Modifier
-                    .size(48.dp)
+                    .size(40.dp)
                     .align(Alignment.Center)
             )
         }
     } else {
-
-        val items = passkeys.map { pk -> passkeyItem(pk) { onPasskeySelected(pk) } }
-
-        BottomSheetItemList(
-            modifier = modifier.bottomSheet(),
-            items = items.withDividers().toPersistentList()
-        )
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .bottomSheet(horizontalPadding = PassTheme.dimens.bottomsheetHorizontalPadding),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            passkeys.forEachIndexed { index, pk ->
+                val topRadius = if (index == 0) 24.dp else 6.dp
+                val bottomRadius = if (index == passkeys.lastIndex) 24.dp else 6.dp
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(
+                        topStart = topRadius,
+                        topEnd = topRadius,
+                        bottomStart = bottomRadius,
+                        bottomEnd = bottomRadius
+                    ),
+                    color = MaterialTheme.colorScheme.surfaceContainerLow,
+                    onClick = { onPasskeySelected(pk) }
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = Spacing.medium, vertical = Spacing.mediumSmall),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.mediumSmall)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(40.dp)
+                                .clip(CircleShape)
+                                .background(PastelIconColors.Passkeys.container),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                modifier = Modifier.size(20.dp),
+                                painter = painterResource(CoreR.drawable.ic_proton_key_skeleton),
+                                contentDescription = null,
+                                tint = PastelIconColors.Passkeys.content
+                            )
+                        }
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = pk.userName,
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = FontWeight.Medium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = "${pk.domain} ${SpecialCharacters.DOT_SEPARATOR} ${pk.id.value}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

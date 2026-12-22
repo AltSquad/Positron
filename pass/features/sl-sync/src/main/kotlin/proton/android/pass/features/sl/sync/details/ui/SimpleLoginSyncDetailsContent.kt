@@ -23,7 +23,8 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.material.Scaffold
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -46,6 +47,7 @@ internal fun SimpleLoginSyncDetailsContent(
 ) = with(state) {
     Scaffold(
         modifier = modifier.systemBarsPadding(),
+        containerColor = MaterialTheme.colorScheme.surface,
         topBar = {
             PassExtendedTopBar(
                 modifier = modifier,

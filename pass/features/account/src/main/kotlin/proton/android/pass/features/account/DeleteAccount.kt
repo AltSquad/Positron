@@ -18,8 +18,9 @@
 
 package proton.android.pass.features.account
 
-import androidx.compose.material.Icon
-import androidx.compose.material.Surface
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -27,22 +28,23 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.ThemePreviewProvider
-import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
 import proton.android.pass.composecomponents.impl.setting.ColorSettingOption
+import me.proton.core.presentation.compose.R as CoreR
 
 @Composable
 fun DeleteAccount(modifier: Modifier = Modifier, onDeleteAccountClick: () -> Unit) {
     ColorSettingOption(
-        modifier = modifier.roundedContainerNorm(),
+        modifier = modifier,
         text = stringResource(R.string.account_delete_account),
-        textColor = PassTheme.colors.passwordInteractionNormMajor2,
-        iconBgColor = PassTheme.colors.passwordInteractionNormMinor1,
+        textColor = MaterialTheme.colorScheme.error,
+        iconBgColor = PastelIconColors.Trash.container,
         icon = {
             Icon(
-                painter = painterResource(me.proton.core.presentation.compose.R.drawable.ic_proton_trash_cross),
+                painter = painterResource(CoreR.drawable.ic_proton_trash_cross),
                 contentDescription = stringResource(R.string.account_delete_account_icon_content_description),
-                tint = PassTheme.colors.passwordInteractionNormMajor2
+                tint = PastelIconColors.Trash.content
             )
         },
         onClick = onDeleteAccountClick

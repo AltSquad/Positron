@@ -20,21 +20,21 @@ package proton.android.pass.features.itemcreate.note
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
-import androidx.compose.material.Surface
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultNorm
+import androidx.compose.ui.unit.dp
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePairPreviewProvider
-import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
 import proton.android.pass.composecomponents.impl.form.NoteInputPreviewParameter
 import proton.android.pass.composecomponents.impl.form.NoteInputPreviewProvider
 import proton.android.pass.composecomponents.impl.form.ProtonStateTextField
@@ -51,20 +51,30 @@ fun RoundedNoteSection(
     enabled: Boolean = true,
     onChange: (String) -> Unit
 ) {
-    ProtonStateTextField(
-        modifier = modifier
-            .roundedContainerNorm()
-            .padding(Spacing.medium),
-        textFieldModifier = textFieldModifier,
-        textStyle = ProtonTheme.typography.defaultNorm(enabled),
-        placeholder = { ProtonTextFieldPlaceHolder(text = stringResource(id = R.string.note_hint)) },
-        editable = enabled,
-        value = value,
-        onChange = onChange,
-        lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = NOTE_MIN_LINES),
-        verticalArrangement = Arrangement.Top,
-        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
-    )
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow
+    ) {
+        ProtonStateTextField(
+            modifier = Modifier.padding(Spacing.medium),
+            textFieldModifier = textFieldModifier,
+            textStyle = MaterialTheme.typography.bodyLarge.copy(
+                color = if (enabled) {
+                    MaterialTheme.colorScheme.onSurface
+                } else {
+                    MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                }
+            ),
+            placeholder = { ProtonTextFieldPlaceHolder(text = stringResource(id = R.string.note_hint)) },
+            editable = enabled,
+            value = value,
+            onChange = onChange,
+            lineLimits = TextFieldLineLimits.MultiLine(minHeightInLines = NOTE_MIN_LINES),
+            verticalArrangement = Arrangement.Top,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
+        )
+    }
 }
 
 class ThemedFullNoteInputPreviewProvider :

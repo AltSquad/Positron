@@ -23,8 +23,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Icon
-import androidx.compose.material.Text
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -32,10 +36,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import me.proton.core.compose.component.appbar.ProtonTopAppBar
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultSmallNorm
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.composecomponents.impl.buttons.CircleIconButton
@@ -48,6 +50,7 @@ import proton.android.pass.features.item.details.R
 import me.proton.core.presentation.R as CoreR
 import proton.android.pass.composecomponents.impl.R as CompR
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ItemDetailsTopBar(
     modifier: Modifier = Modifier,
@@ -64,9 +67,11 @@ internal fun ItemDetailsTopBar(
 ) {
     val itemColors = passItemColors(itemCategory = itemCategory)
 
-    ProtonTopAppBar(
+    TopAppBar(
         modifier = modifier,
-        backgroundColor = PassTheme.colors.itemDetailBackground,
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
         title = { },
         navigationIcon = {
             BackArrowCircleIconButton(
@@ -81,7 +86,7 @@ internal fun ItemDetailsTopBar(
         },
         actions = {
             Row(
-                modifier = modifier
+                modifier = Modifier
                     .height(height = 48.dp)
                     .padding(
                         horizontal = Spacing.mediumSmall,
@@ -126,11 +131,11 @@ private fun ItemDetailEditButton(
 ) {
     val textInvertColor = PassTheme.colors.textInvert
     val textNormColor = PassTheme.colors.textNorm
-    val (editButtonBackgroundColor, editButtonForegroundColor) = remember(isLoading, isEnabled) {
+    val (editButtonBackgroundColor, editButtonForegroundColor) = remember(isLoading, isEnabled, actionColor) {
         if (!isLoading && isEnabled) {
             actionColor to textInvertColor
         } else {
-            actionColor.copy(alpha = 0.1f) to textNormColor.copy(alpha = 0.2f)
+            actionColor.copy(alpha = 0.1f) to textNormColor.copy(alpha = 0.38f)
         }
     }
 
@@ -141,7 +146,8 @@ private fun ItemDetailEditButton(
         text = {
             Text(
                 text = stringResource(id = CompR.string.action_edit),
-                style = ProtonTheme.typography.defaultSmallNorm,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
                 color = editButtonForegroundColor
             )
         },

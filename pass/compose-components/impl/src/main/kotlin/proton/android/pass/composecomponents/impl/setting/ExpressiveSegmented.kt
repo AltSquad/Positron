@@ -57,7 +57,7 @@ fun ExpressiveRowContainer(
     index: Int,
     count: Int,
     modifier: Modifier = Modifier,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainer,
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow,
     content: @Composable () -> Unit
 ) {
     val shape = ExpressiveSegmentedDefaults.itemShape(index, count)
@@ -75,7 +75,7 @@ fun ExpressiveRowContainer(
 fun ExpressiveSettingGroup(
     modifier: Modifier = Modifier,
     items: List<@Composable () -> Unit>,
-    containerColor: Color = MaterialTheme.colorScheme.surfaceContainer
+    containerColor: Color = MaterialTheme.colorScheme.surfaceContainerLow
 ) {
     if (items.isEmpty()) return
     Column(

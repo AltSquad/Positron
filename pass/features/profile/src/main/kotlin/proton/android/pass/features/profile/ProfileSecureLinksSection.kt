@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -30,7 +31,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -43,7 +43,6 @@ import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemedBooleanPreviewProvider
 import proton.android.pass.composecomponents.impl.R as CompR
 import proton.android.pass.composecomponents.impl.container.Circle
-import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
 import proton.android.pass.composecomponents.impl.icon.PassPlusIcon
 import proton.android.pass.composecomponents.impl.setting.PastelMenuIcon
 
@@ -55,52 +54,57 @@ internal fun ProfileSecureLinksSection(
     secureLinksCount: Int
 ) {
     val colorScheme = MaterialTheme.colorScheme
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .roundedContainerNorm()
-            .clickable { onClick() }
-            .padding(horizontal = Spacing.medium, vertical = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        color = colorScheme.surfaceContainerLow
     ) {
         Row(
-            modifier = Modifier.weight(1f),
-            verticalAlignment = Alignment.CenterVertically
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { onClick() }
+                .padding(horizontal = Spacing.medium, vertical = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            PastelMenuIcon(
-                iconRes = CoreR.drawable.ic_proton_link,
-                colors = PastelIconColors.SecureLinks
-            )
-            Text(
-                text = stringResource(R.string.profile_option_secure_links),
-                style = MaterialTheme.typography.bodyLarge,
-                color = colorScheme.onSurface
-            )
-        }
-
-        if (shouldShowPlusIcon) {
-            PassPlusIcon()
-        } else {
             Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(space = Spacing.small)
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Circle(
-                    backgroundColor = colorScheme.surfaceContainerHigh
+                PastelMenuIcon(
+                    iconRes = CoreR.drawable.ic_proton_link,
+                    colors = PastelIconColors.SecureLinks
+                )
+                Text(
+                    text = stringResource(R.string.profile_option_secure_links),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = colorScheme.onSurface
+                )
+            }
+
+            if (shouldShowPlusIcon) {
+                PassPlusIcon()
+            } else {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(space = Spacing.small)
                 ) {
-                    Text(
-                        text = secureLinksCount.toString(),
-                        color = colorScheme.onSurface,
-                        style = MaterialTheme.typography.labelLarge
+                    Circle(
+                        backgroundColor = colorScheme.secondaryContainer
+                    ) {
+                        Text(
+                            text = secureLinksCount.toString(),
+                            color = colorScheme.onSecondaryContainer,
+                            style = MaterialTheme.typography.labelLarge
+                        )
+                    }
+
+                    Icon(
+                        painter = painterResource(CompR.drawable.ic_chevron_tiny_right),
+                        contentDescription = null,
+                        tint = colorScheme.onSurfaceVariant
                     )
                 }
-
-                Icon(
-                    painter = painterResource(CompR.drawable.ic_chevron_tiny_right),
-                    contentDescription = null,
-                    tint = colorScheme.onSurfaceVariant
-                )
             }
         }
     }

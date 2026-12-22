@@ -1,19 +1,19 @@
 /*
  * Copyright (c) 2024-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.features.report.ui
@@ -30,8 +30,10 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.LinearProgressIndicator
-import androidx.compose.material.Scaffold
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
@@ -40,9 +42,7 @@ import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import proton.android.pass.common.api.Some
-import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
-import proton.android.pass.composecomponents.impl.text.Text
 import proton.android.pass.composecomponents.impl.topbar.IconTopAppBar
 import proton.android.pass.composecomponents.impl.topbar.iconbutton.BackArrowCircleIconButton
 import proton.android.pass.features.report.R
@@ -57,6 +57,7 @@ internal fun ReportContent(
     state: ReportState,
     onEvent: (ReportNavContentEvent) -> Unit
 ) {
+    val colorScheme = MaterialTheme.colorScheme
     val pagerState: PagerState = rememberPagerState(initialPage = 0, pageCount = { 3 })
     val scope = rememberCoroutineScope()
     val backHandler = {
@@ -94,15 +95,16 @@ internal fun ReportContent(
     }
     Scaffold(
         modifier = modifier.systemBarsPadding(),
+        containerColor = colorScheme.surface,
         topBar = {
             IconTopAppBar(
-                backgroundColor = PassTheme.colors.itemDetailBackground,
+                backgroundColor = colorScheme.surface,
                 title = stringResource(R.string.report_toolbar_title),
                 navigationIcon = {
                     BackArrowCircleIconButton(
                         modifier = Modifier.padding(Spacing.mediumSmall, Spacing.extraSmall),
-                        color = PassTheme.colors.interactionNorm,
-                        backgroundColor = PassTheme.colors.interactionNormMinor1,
+                        color = colorScheme.onPrimaryContainer,
+                        backgroundColor = colorScheme.primaryContainer,
                         onUpClick = { backHandler() }
                     )
                 }
@@ -116,14 +118,17 @@ internal fun ReportContent(
         ) {
             LinearProgressIndicator(
                 modifier = Modifier.fillMaxWidth(),
-                progress = (pagerState.currentPage.toFloat() + 1) / ReportPage.entries.count(),
-                color = PassTheme.colors.interactionNorm
+                progress = { (pagerState.currentPage.toFloat() + 1) / ReportPage.entries.count() },
+                color = colorScheme.primary,
+                trackColor = colorScheme.surfaceContainerHigh
             )
-            Text.Body1Regular(
+            Text(
                 modifier = Modifier.padding(Spacing.medium),
-                text = stringResource(R.string.report_steps, pagerState.currentPage + 1, ReportPage.entries.count())
+                text = stringResource(R.string.report_steps, pagerState.currentPage + 1, ReportPage.entries.count()),
+                style = MaterialTheme.typography.labelLarge,
+                color = colorScheme.primary
             )
-            Spacer(modifier = Modifier.height(Spacing.medium))
+            Spacer(modifier = Modifier.height(Spacing.small))
             HorizontalPager(
                 modifier = Modifier,
                 state = pagerState,

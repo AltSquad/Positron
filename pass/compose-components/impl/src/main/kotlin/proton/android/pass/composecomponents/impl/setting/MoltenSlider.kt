@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -22,6 +24,8 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
 import kotlin.math.max
+import proton.android.pass.commonui.api.LocalAppearanceConfig
+import proton.android.pass.commonui.api.SliderStyle
 
 @Composable
 fun MoltenSlider(
@@ -31,6 +35,22 @@ fun MoltenSlider(
     modifier: Modifier = Modifier
 ) {
     val colorScheme = MaterialTheme.colorScheme
+    val sliderStyle = LocalAppearanceConfig.current.sliderStyle
+    if (sliderStyle == SliderStyle.STANDARD_MD3) {
+        Slider(
+            modifier = modifier.fillMaxWidth(),
+            value = value,
+            valueRange = valueRange,
+            onValueChange = onValueChange,
+            colors = SliderDefaults.colors(
+                thumbColor = colorScheme.primary,
+                activeTrackColor = colorScheme.primary,
+                inactiveTrackColor = colorScheme.secondaryContainer
+            )
+        )
+        return
+    }
+
     val span = (valueRange.endInclusive - valueRange.start).coerceAtLeast(0.0001f)
     val fraction = ((value - valueRange.start) / span).coerceIn(0f, 1f)
     val latestOnChange by rememberUpdatedState(onValueChange)

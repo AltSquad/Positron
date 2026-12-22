@@ -22,7 +22,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Surface
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,7 +54,7 @@ fun InAppMessageModalContent(
 ) {
     Column(
         modifier = modifier
-            .background(PassTheme.colors.bottomSheetBackground),
+            .background(MaterialTheme.colorScheme.surfaceContainerLow),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         InAppMessageHeader(

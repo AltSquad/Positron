@@ -1,19 +1,19 @@
 /*
  * Copyright (c) 2024-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.composecomponents.impl.buttons
@@ -28,19 +28,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.CircularProgressIndicator
-import androidx.compose.material.Text
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultNorm
-import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.applyIf
 
@@ -50,8 +49,8 @@ fun PassCircleButton(
     fillMaxWidth: Boolean = true,
     onClick: () -> Unit,
     text: String,
-    backgroundColor: Color = PassTheme.colors.interactionNormMajor2,
-    textColor: Color = PassTheme.colors.textInvert,
+    backgroundColor: Color = MaterialTheme.colorScheme.primary,
+    textColor: Color = MaterialTheme.colorScheme.onPrimary,
     isLoading: Boolean = false,
     contentHorizontalPadding: Dp = 0.dp,
     contentVerticalPadding: Dp = Spacing.medium
@@ -74,20 +73,22 @@ fun PassCircleButton(
     ) {
         Row(
             modifier = Modifier.align(Alignment.Center),
-            horizontalArrangement = Arrangement.spacedBy(space = Spacing.medium)
+            horizontalArrangement = Arrangement.spacedBy(space = Spacing.mediumSmall),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 text = text,
                 color = textColor,
-                style = ProtonTheme.typography.defaultNorm,
+                style = MaterialTheme.typography.labelLarge,
                 textAlign = TextAlign.Center
             )
 
             AnimatedVisibility(visible = isLoading) {
                 CircularProgressIndicator(
-                    modifier = Modifier
-                        .size(size = 20.dp)
-                        .align(alignment = Alignment.CenterVertically)
+                    modifier = Modifier.size(size = 18.dp),
+                    color = textColor,
+                    strokeWidth = 2.dp,
+                    strokeCap = StrokeCap.Round
                 )
             }
         }

@@ -21,6 +21,7 @@ package proton.android.pass.ui
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -123,12 +124,12 @@ internal fun InAppMessageBannerContainer(
 
                     AnimatedVisibility(
                         visible = entered && msgId !in dismissingIds,
-                        enter = fadeIn(tween(BANNER_ANIM_DURATION_MS)) +
-                            expandVertically(tween(BANNER_ANIM_DURATION_MS)) +
-                            slideInVertically(tween(BANNER_ANIM_DURATION_MS)) { it / 2 },
-                        exit = fadeOut(tween(BANNER_ANIM_DURATION_MS)) +
-                            shrinkVertically(tween(BANNER_ANIM_DURATION_MS)) +
-                            slideOutVertically(tween(BANNER_ANIM_DURATION_MS)) { it / 2 }
+                        enter = fadeIn(tween(BANNER_ANIM_DURATION_MS, easing = FastOutSlowInEasing)) +
+                            expandVertically(tween(BANNER_ANIM_DURATION_MS, easing = FastOutSlowInEasing)) +
+                            slideInVertically(tween(BANNER_ANIM_DURATION_MS, easing = FastOutSlowInEasing)) { it / 2 },
+                        exit = fadeOut(tween(BANNER_ANIM_DURATION_MS, easing = FastOutSlowInEasing)) +
+                            shrinkVertically(tween(BANNER_ANIM_DURATION_MS, easing = FastOutSlowInEasing)) +
+                            slideOutVertically(tween(BANNER_ANIM_DURATION_MS, easing = FastOutSlowInEasing)) { it / 2 }
                     ) {
                         when (message) {
                             is InAppMessage.Local -> LocalInAppMessageBanner(

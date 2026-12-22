@@ -20,31 +20,27 @@ package proton.android.pass.features.auth
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material.Icon
-import androidx.compose.material.Surface
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
-import proton.android.pass.composecomponents.impl.R
+import proton.android.pass.composecomponents.impl.brand.PositronLogoMark
 
 @Composable
 fun AuthScreenHeader(modifier: Modifier = Modifier) {
-    Column(modifier = modifier) {
-        Icon(
-            modifier = Modifier
-                .size(96.dp)
-                .padding(bottom = Spacing.medium),
-            painter = painterResource(R.drawable.ic_pass_logo),
-            contentDescription = null,
-            tint = Color.Unspecified
+    Column(
+        modifier = modifier.padding(top = Spacing.medium, bottom = Spacing.large),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        PositronLogoMark(
+            size = 84.dp,
+            useSurfaceBadge = true
         )
     }
 }

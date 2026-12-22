@@ -20,30 +20,35 @@ package proton.android.pass.features.item.details.reusedpass.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import me.proton.core.compose.theme.ProtonTheme
-import proton.android.pass.commonui.api.PassTheme
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import proton.android.pass.commonui.api.Spacing
-import proton.android.pass.commonui.api.heroNorm
 import proton.android.pass.features.item.details.R
 
 @Composable
 internal fun LoginItemDetailReusedPassHeader(modifier: Modifier = Modifier, password: String) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(space = Spacing.medium)
+        verticalArrangement = Arrangement.spacedBy(space = Spacing.small)
     ) {
         Text(
             text = password,
-            style = PassTheme.typography.heroNorm()
+            style = MaterialTheme.typography.headlineMedium.copy(
+                fontFamily = FontFamily.Monospace,
+                fontWeight = FontWeight.Bold
+            ),
+            color = MaterialTheme.colorScheme.onSurface
         )
 
         Text(
             text = stringResource(id = R.string.login_item_reused_passwords_subtitle),
-            style = ProtonTheme.typography.body1Regular
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }

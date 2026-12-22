@@ -28,14 +28,18 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -46,16 +50,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import me.proton.core.presentation.R as CoreR
 import proton.android.pass.autofill.api.AutofillStatus
 import proton.android.pass.autofill.api.AutofillSupportedStatus
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.Spacing
-import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
+import proton.android.pass.composecomponents.impl.brand.AltSquadFooter
+import proton.android.pass.composecomponents.impl.brand.PositronBrandLockup
+import proton.android.pass.composecomponents.impl.setting.ExpressiveSectionTitle
+import proton.android.pass.composecomponents.impl.setting.ExpressiveSettingGroup
 import proton.android.pass.composecomponents.impl.setting.PastelMenuIcon
 import proton.android.pass.composecomponents.impl.setting.SettingOption
 import proton.android.pass.composecomponents.impl.topbar.PassExtendedTopBar
+import proton.android.pass.features.profile.accountswitcher.AccountListItem
 import proton.android.pass.features.profile.accountswitcher.AccountSwitcherList
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -68,9 +77,11 @@ internal fun ProfileContent(
     var isExpanded by remember { mutableStateOf(false) }
     var showAppearanceSheet by remember { mutableStateOf(false) }
     val colorScheme = MaterialTheme.colorScheme
-    Box(
-        modifier = modifier.fillMaxSize()
-    ) {
+    val primaryAccount = remember(state.accounts) {
+        state.accounts.filterIsInstance<AccountListItem.Primary>().firstOrNull()
+    }
+
+    Box(modifier = modifier.fillMaxSize()) {
         Scaffold(
             modifier = Modifier.statusBarsPadding(),
             containerColor = colorScheme.surface,
@@ -86,58 +97,136 @@ internal fun ProfileContent(
                     .verticalScroll(rememberScrollState())
                     .background(colorScheme.surface)
                     .padding(padding)
-                    .padding(top = Spacing.medium)
+                    .padding(top = Spacing.small),
+                verticalArrangement = Arrangement.spacedBy(Spacing.medium)
             ) {
-                if (state.accounts.isNotEmpty()) {
-                    Text(
-                        modifier = Modifier.padding(horizontal = Spacing.medium),
-                        text = stringResource(R.string.profile_option_account),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = colorScheme.primary
-                    )
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = Spacing.medium),
+                    shape = RoundedCornerShape(28.dp),
+                    color = colorScheme.surfaceContainerLow
+                ) {
                     Column(
                         modifier = Modifier
-                            .padding(Spacing.medium)
-                            .roundedContainerNorm()
+                            .fillMaxWidth()
+                            .padding(horizontal = 20.dp, vertical = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        AccountSwitcherList(
-                            isExpanded = isExpanded,
-                            accountItemList = state.accounts,
-                            onExpandedChange = { isExpanded = it },
-                            onEvent = {
-                                onEvent(it)
-                                isExpanded = false
-                            }
+                        PositronBrandLockup(
+                            logoSize = 40.dp,
+                            showTagline = false
                         )
-                        if (state.canDisplaySignInToAnotherDeviceSection) {
-                            SignInToAnotherDeviceSection()
-                        }
+                        Text(
+                            text = stringResource(R.string.profile_positron_about_subtitle),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = colorScheme.onSurfaceVariant
+                        )
                     }
                 }
 
+                Column(modifier = Modifier.padding(horizontal = Spacing.medium)) {
+                    ExpressiveSectionTitle(text = stringResource(R.string.profile_option_account))
+                    val accountItems = buildList<@Composable () -> Unit> {
+                        if (state.accounts.isNotEmpty()) {
+                            add {
+                                AccountSwitcherList(
+                                    isExpanded = isExpanded,
+                                    accountItemList = state.accounts,
+                                    onExpandedChange = { isExpanded = it },
+                                    onEvent = {
+                                        onEvent(it)
+                                        isExpanded = false
+                                    }
+                                )
+                            }
+                            if (state.canDisplaySignInToAnotherDeviceSection) {
+                                add {
+                                    SignInToAnotherDeviceSection()
+                                }
+                            }
+                        }
+                        if (primaryAccount != null) {
+                            add {
+                                SettingOption(
+                                    text = stringResource(R.string.profile_account_manage_extra_password),
+                                    leadingIcon = {
+                                        PastelMenuIcon(
+                                            iconRes = CoreR.drawable.ic_proton_user_circle,
+                                            colors = PastelIconColors.Identity
+                                        )
+                                    },
+                                    onClick = {
+                                        onEvent(
+                                            AccountSwitchEvent.OnManageAccount(
+                                                userId = primaryAccount.accountItem.userId,
+                                                email = primaryAccount.accountItem.email.orEmpty(),
+                                                isPrimary = true
+                                            )
+                                        )
+                                    }
+                                )
+                            }
+                        }
+                        add {
+                            SettingOption(
+                                text = stringResource(R.string.profile_account_add_proton),
+                                leadingIcon = {
+                                    PastelMenuIcon(
+                                        iconRes = CoreR.drawable.ic_proton_user_plus,
+                                        colors = PastelIconColors.Login
+                                    )
+                                },
+                                onClick = { onEvent(AccountSwitchEvent.OnAddAccount) }
+                            )
+                        }
+                        if (primaryAccount != null) {
+                            add {
+                                SettingOption(
+                                    text = stringResource(R.string.profile_account_sign_out_action),
+                                    leadingIcon = {
+                                        PastelMenuIcon(
+                                            iconRes = CoreR.drawable.ic_proton_arrow_out_from_rectangle,
+                                            colors = PastelIconColors.Trash
+                                        )
+                                    },
+                                    onClick = {
+                                        onEvent(
+                                            AccountSwitchEvent.OnSignOut(
+                                                primaryAccount.accountItem.userId
+                                            )
+                                        )
+                                    }
+                                )
+                            }
+                        }
+                    }
+                    ExpressiveSettingGroup(
+                        containerColor = colorScheme.surfaceContainerLow,
+                        items = accountItems
+                    )
+                }
+
                 DataStorage(
-                    modifier = Modifier
-                        .padding(horizontal = Spacing.medium)
-                        .padding(bottom = Spacing.medium),
+                    modifier = Modifier.padding(horizontal = Spacing.medium),
                     state = state.dataStorageState,
                     onClick = { onEvent(ProfileUiEvent.OnStorageFullClick(it)) }
                 )
 
                 ItemSummary(
-                    modifier = Modifier
-                        .padding(bottom = Spacing.medium),
                     itemSummaryUiState = state.itemSummaryUiState,
                     onEvent = onEvent
                 )
 
                 Column(
-                    modifier = Modifier.padding(all = Spacing.medium),
+                    modifier = Modifier.padding(horizontal = Spacing.medium),
                     verticalArrangement = Arrangement.spacedBy(Spacing.medium)
                 ) {
                     AppLockSection(
                         appLockSectionState = state.appLockSectionState,
                         onEvent = onEvent
                     )
+
                     if (state.autofillStatus is AutofillSupportedStatus.Supported) {
                         AutofillProfileSection(
                             isChecked = state.autofillStatus.status is AutofillStatus.EnabledByOurService,
@@ -145,15 +234,67 @@ internal fun ProfileContent(
                         )
                     }
 
-                    if (state.canCreateAlias) {
-                        ProfileAliasesSection(
-                            onclick = { onEvent(ProfileUiEvent.OnAliasesClicked) }
+                    Column {
+                        ExpressiveSectionTitle(
+                            text = stringResource(R.string.profile_quick_actions_title)
+                        )
+                        val workspaceItems = buildList<@Composable () -> Unit> {
+                            add {
+                                SettingOption(
+                                    text = stringResource(R.string.profile_quick_vaults),
+                                    leadingIcon = {
+                                        PastelMenuIcon(
+                                            iconRes = CoreR.drawable.ic_proton_folders_filled,
+                                            colors = PastelIconColors.AllItems
+                                        )
+                                    },
+                                    onClick = { onEvent(ProfileUiEvent.OnVaultsClick) }
+                                )
+                            }
+                            add {
+                                SettingOption(
+                                    text = stringResource(R.string.profile_quick_sync),
+                                    leadingIcon = {
+                                        PastelMenuIcon(
+                                            iconRes = CoreR.drawable.ic_proton_arrows_rotate,
+                                            colors = PastelIconColors.Mfa
+                                        )
+                                    },
+                                    onClick = { onEvent(ProfileUiEvent.OnSyncClick) }
+                                )
+                            }
+                            if (state.canCreateAlias) {
+                                add {
+                                    SettingOption(
+                                        text = stringResource(R.string.profile_option_alias_management),
+                                        leadingIcon = {
+                                            PastelMenuIcon(
+                                                iconRes = CoreR.drawable.ic_proton_alias,
+                                                colors = PastelIconColors.Alias
+                                            )
+                                        },
+                                        onClick = { onEvent(ProfileUiEvent.OnAliasesClicked) }
+                                    )
+                                }
+                            }
+                            add {
+                                SettingOption(
+                                    text = stringResource(R.string.profile_option_generated_passwords),
+                                    leadingIcon = {
+                                        PastelMenuIcon(
+                                            iconRes = CoreR.drawable.ic_proton_key,
+                                            colors = PastelIconColors.Password
+                                        )
+                                    },
+                                    onClick = { onEvent(ProfileUiEvent.OnGeneratedPasswordsClicked) }
+                                )
+                            }
+                        }
+                        ExpressiveSettingGroup(
+                            containerColor = colorScheme.surfaceContainerLow,
+                            items = workspaceItems
                         )
                     }
-
-                    PasswordHistorySection(
-                        onclick = { onEvent(ProfileUiEvent.OnGeneratedPasswordsClicked) }
-                    )
 
                     if (state.passkeySupport is ProfilePasskeySupportSection.Show) {
                         PasskeyProfileSection(
@@ -167,24 +308,34 @@ internal fun ProfileContent(
                         onClick = { onEvent(ProfileUiEvent.OnSecureLinksClicked) }
                     )
 
-                    Column(
-                        modifier = Modifier.roundedContainerNorm()
-                    ) {
-                        SettingOption(
-                            text = stringResource(R.string.profile_appearance_title),
-                            leadingIcon = {
-                                PastelMenuIcon(
-                                    iconRes = CoreR.drawable.ic_proton_magic_proton_wand,
-                                    colors = PastelIconColors.Appearance
+                    ExpressiveSettingGroup(
+                        containerColor = colorScheme.surfaceContainerLow,
+                        items = listOf(
+                            {
+                                SettingOption(
+                                    text = stringResource(R.string.profile_appearance_title),
+                                    leadingIcon = {
+                                        PastelMenuIcon(
+                                            iconRes = CoreR.drawable.ic_proton_magic_proton_wand,
+                                            colors = PastelIconColors.Appearance
+                                        )
+                                    },
+                                    onClick = { showAppearanceSheet = true }
                                 )
                             },
-                            onClick = { showAppearanceSheet = true }
+                            {
+                                SettingOption(
+                                    text = stringResource(R.string.profile_option_settings),
+                                    leadingIcon = {
+                                        PastelMenuIcon(
+                                            iconRes = CoreR.drawable.ic_proton_cog_wheel,
+                                            colors = PastelIconColors.Settings
+                                        )
+                                    },
+                                    onClick = { onEvent(ProfileUiEvent.OnSettingsClick) }
+                                )
+                            }
                         )
-                    }
-
-                    AccountProfileSection(
-                        planInfo = state.accountType,
-                        onSettingsClick = { onEvent(ProfileUiEvent.OnSettingsClick) }
                     )
 
                     HelpCenterProfileSection(
@@ -201,6 +352,11 @@ internal fun ProfileContent(
                         onRateAppClick = { onEvent(ProfileUiEvent.OnRateAppClick) }
                     )
 
+                    AltSquadFooter(
+                        modifier = Modifier.fillMaxWidth(),
+                        showProtonAttribution = true
+                    )
+
                     Box(
                         modifier = Modifier
                             .combinedClickable(
@@ -208,7 +364,7 @@ internal fun ProfileContent(
                                 onLongClick = { onEvent(ProfileUiEvent.OnAppVersionLongClick) }
                             )
                             .fillMaxWidth()
-                            .padding(all = Spacing.large),
+                            .padding(vertical = Spacing.medium),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
@@ -217,11 +373,12 @@ internal fun ProfileContent(
                             color = colorScheme.onSurfaceVariant
                         )
                     }
+                    Spacer(modifier = Modifier.height(Spacing.large))
                 }
             }
         }
         Scrim(
-            onDismiss = { },
+            onDismiss = { isExpanded = false },
             visible = isExpanded
         )
         if (showAppearanceSheet) {
@@ -231,7 +388,6 @@ internal fun ProfileContent(
         }
     }
 }
-
 
 @Composable
 fun Scrim(onDismiss: () -> Unit, visible: Boolean) {

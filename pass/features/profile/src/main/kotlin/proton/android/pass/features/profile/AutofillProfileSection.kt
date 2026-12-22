@@ -18,11 +18,10 @@
 
 package proton.android.pass.features.profile
 
-import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -30,7 +29,7 @@ import me.proton.core.presentation.R as CoreR
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.ThemePreviewProvider
-import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
+import proton.android.pass.composecomponents.impl.setting.ExpressiveSettingGroup
 import proton.android.pass.composecomponents.impl.setting.PastelMenuIcon
 import proton.android.pass.composecomponents.impl.setting.SettingToggle
 
@@ -40,21 +39,25 @@ fun AutofillProfileSection(
     isChecked: Boolean,
     onClick: (Boolean) -> Unit
 ) {
-    Column(
-        modifier = modifier.roundedContainerNorm()
-    ) {
-        SettingToggle(
-            text = stringResource(R.string.profile_option_autofill),
-            isChecked = isChecked,
-            leadingIcon = {
-                PastelMenuIcon(
-                    iconRes = CoreR.drawable.ic_proton_bolt,
-                    colors = PastelIconColors.Autofill
+    ExpressiveSettingGroup(
+        modifier = modifier,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        items = listOf(
+            {
+                SettingToggle(
+                    text = stringResource(R.string.profile_option_autofill),
+                    isChecked = isChecked,
+                    leadingIcon = {
+                        PastelMenuIcon(
+                            iconRes = CoreR.drawable.ic_proton_bolt,
+                            colors = PastelIconColors.Autofill
+                        )
+                    },
+                    onClick = { onClick(isChecked) }
                 )
-            },
-            onClick = { onClick(isChecked) }
+            }
         )
-    }
+    )
 }
 
 @Preview

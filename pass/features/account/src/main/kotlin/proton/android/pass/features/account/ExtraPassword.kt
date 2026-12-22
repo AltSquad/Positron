@@ -21,27 +21,28 @@ package proton.android.pass.features.account
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Icon
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
-import me.proton.core.compose.theme.ProtonTheme
+import androidx.compose.ui.unit.dp
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemedBooleanPreviewProvider
-import proton.android.pass.commonui.api.body3Norm
-import proton.android.pass.commonui.api.body3Weak
-import proton.android.pass.composecomponents.impl.container.roundedContainerNorm
 import proton.android.pass.composecomponents.impl.setting.ColorSettingOption
-import proton.android.pass.composecomponents.impl.R as CompR
 import proton.android.pass.domain.UserId
+import me.proton.core.presentation.R as CoreR
+import proton.android.pass.composecomponents.impl.R as CompR
 
 @Composable
 internal fun ExtraPassword(
@@ -50,46 +51,59 @@ internal fun ExtraPassword(
     isExtraPasswordEnabled: Boolean,
     onEvent: (AccountContentEvent) -> Unit
 ) {
+    val colorScheme = MaterialTheme.colorScheme
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(Spacing.small)
     ) {
-        if (isExtraPasswordEnabled) {
-            ColorSettingOption(
-                modifier = Modifier.roundedContainerNorm(),
-                text = stringResource(R.string.account_settings_list_item_extra_password_header),
-                textColor = ProtonTheme.colors.textNorm,
-                iconBgColor = Color.Transparent,
-                icon = {
-                    Icon(
-                        imageVector = ImageVector.vectorResource(CompR.drawable.ic_three_dots_vertical_24),
-                        contentDescription = stringResource(id = CompR.string.action_content_description_menu),
-                        tint = ProtonTheme.colors.iconWeak
-                    )
-                },
-                subtitle = {
-                    Text(
-                        text = stringResource(R.string.account_settings_list_item_extra_password_active),
-                        style = PassTheme.typography.body3Norm()
-                            .copy(color = PassTheme.colors.cardInteractionNormMajor1)
-                    )
-                },
-                onClick = { onEvent(AccountContentEvent.ExtraPasswordOptions(userId)) }
-            )
-        } else {
-            ColorSettingOption(
-                modifier = Modifier.roundedContainerNorm(),
-                innerModifier = Modifier.padding(vertical = Spacing.medium),
-                text = stringResource(R.string.account_settings_list_item_extra_password_header_set),
-                textColor = PassTheme.colors.interactionNormMajor2,
-                iconBgColor = PassTheme.colors.interactionNormMinor1,
-                onClick = { onEvent(AccountContentEvent.SetExtraPassword) }
-            )
+        Surface(
+            shape = RoundedCornerShape(24.dp),
+            color = colorScheme.surfaceContainerLow
+        ) {
+            if (isExtraPasswordEnabled) {
+                ColorSettingOption(
+                    text = stringResource(R.string.account_settings_list_item_extra_password_header),
+                    textColor = colorScheme.onSurface,
+                    iconBgColor = PastelIconColors.Security.container,
+                    icon = {
+                        Icon(
+                            imageVector = ImageVector.vectorResource(CompR.drawable.ic_three_dots_vertical_24),
+                            contentDescription = stringResource(id = CompR.string.action_content_description_menu),
+                            tint = PastelIconColors.Security.content
+                        )
+                    },
+                    subtitle = {
+                        Text(
+                            text = stringResource(R.string.account_settings_list_item_extra_password_active),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = colorScheme.primary
+                        )
+                    },
+                    onClick = { onEvent(AccountContentEvent.ExtraPasswordOptions(userId)) }
+                )
+            } else {
+                ColorSettingOption(
+                    innerModifier = Modifier.padding(vertical = Spacing.extraSmall),
+                    text = stringResource(R.string.account_settings_list_item_extra_password_header_set),
+                    textColor = colorScheme.onSurface,
+                    iconBgColor = PastelIconColors.Security.container,
+                    icon = {
+                        Icon(
+                            painter = painterResource(CoreR.drawable.ic_proton_lock),
+                            contentDescription = null,
+                            tint = PastelIconColors.Security.content
+                        )
+                    },
+                    onClick = { onEvent(AccountContentEvent.SetExtraPassword) }
+                )
+            }
         }
 
         Text(
+            modifier = Modifier.padding(horizontal = Spacing.medium),
             text = stringResource(R.string.account_settings_list_item_extra_password_description),
-            style = PassTheme.typography.body3Weak()
+            style = MaterialTheme.typography.bodySmall,
+            color = colorScheme.onSurfaceVariant
         )
     }
 }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_positron_brand_subtitle">by AltSquad · Powered by Proton Account</string>
+    <string name="settings_positron_sync_status_idle">Proton Account synced</string>
+    <string name="settings_positron_sync_status_syncing">Syncing Proton Account…</string>
+    <string name="settings_positron_quick_theme">Theme</string>
+    <string name="settings_positron_quick_sync">Sync now</string>
+</resources>

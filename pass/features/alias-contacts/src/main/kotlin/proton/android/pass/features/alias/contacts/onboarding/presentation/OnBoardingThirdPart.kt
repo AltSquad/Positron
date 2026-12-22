@@ -21,19 +21,18 @@ package proton.android.pass.features.alias.contacts.onboarding.presentation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultNorm
-import me.proton.core.compose.theme.defaultUnspecified
 import proton.android.pass.common.api.SpecialCharacters
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
@@ -52,8 +51,11 @@ fun OnBoardingThirdPart(modifier: Modifier = Modifier) {
             append(stringResource(R.string.alias_contacts_bottomsheet_section_3))
             append(SpecialCharacters.SPACE)
             withStyle(
-                style = ProtonTheme.typography.defaultUnspecified
-                    .copy(PassTheme.colors.aliasInteractionNormMajor1)
+                style = MaterialTheme.typography.bodyLarge
+                    .copy(
+                        color = PassTheme.colors.aliasInteractionNormMajor1,
+                        fontWeight = FontWeight.Medium
+                    )
                     .toSpanStyle()
             ) {
                 append(stringResource(R.string.alias_contacts_bottomsheet_section_3_email))
@@ -61,7 +63,8 @@ fun OnBoardingThirdPart(modifier: Modifier = Modifier) {
         }
         Text(
             text = section3Text,
-            style = ProtonTheme.typography.defaultNorm
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurface
         )
         Image.Default(
             modifier = Modifier.fillMaxWidth(),

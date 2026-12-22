@@ -25,17 +25,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Icon
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
-import me.proton.core.compose.theme.ProtonTheme
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
@@ -75,7 +76,7 @@ internal fun SecureLinkCreateExpirationRow(
             Icon(
                 painter = painterResource(id = CoreR.drawable.ic_proton_clock),
                 contentDescription = null,
-                tint = PassTheme.colors.textNorm
+                tint = MaterialTheme.colorScheme.onSurface
             )
 
             Text(
@@ -83,13 +84,15 @@ internal fun SecureLinkCreateExpirationRow(
                     .fillMaxWidth()
                     .weight(weight = 1f, fill = false),
                 text = stringResource(id = R.string.secure_links_create_row_expiration_title),
-                style = ProtonTheme.typography.body1Regular
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurface
             )
 
             Icon(
                 painter = painterResource(id = CompR.drawable.ic_chevron_tiny_right),
                 contentDescription = null,
-                tint = PassTheme.colors.textNorm
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
 
@@ -98,8 +101,8 @@ internal fun SecureLinkCreateExpirationRow(
                 .padding(start = Spacing.large, bottom = Spacing.extraSmall)
                 .offset(y = -Spacing.extraSmall),
             text = expirationText,
-            style = ProtonTheme.typography.body2Regular,
-            color = PassTheme.colors.textWeak
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
     }
 }

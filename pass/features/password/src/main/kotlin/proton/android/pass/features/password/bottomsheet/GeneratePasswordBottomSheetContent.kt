@@ -23,22 +23,24 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.ButtonDefaults
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePairPreviewProvider
-import proton.android.pass.commonui.api.body3Inverted
 import proton.android.pass.commonui.api.bottomSheet
-import proton.android.pass.composecomponents.impl.buttons.CircleButton
 import proton.android.pass.features.password.R
 
 @Composable
@@ -80,17 +82,20 @@ internal fun GenPasswordBottomSheetContentPreview(
                 state = state,
                 onEvent = {},
                 buttonSection = {
-                    CircleButton(
+                    Button(
                         modifier = Modifier.fillMaxWidth(),
-                        contentPadding = PaddingValues(14.dp),
-                        color = PassTheme.colors.loginInteractionNormMajor1,
-                        elevation = ButtonDefaults.elevation(0.dp),
+                        shape = RoundedCornerShape(28.dp),
+                        contentPadding = PaddingValues(vertical = 14.dp, horizontal = 24.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        ),
                         onClick = { }
                     ) {
                         Text(
                             text = stringResource(R.string.generate_password_copy),
-                            style = PassTheme.typography.body3Inverted(),
-                            color = PassTheme.colors.textInvert
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
                 }

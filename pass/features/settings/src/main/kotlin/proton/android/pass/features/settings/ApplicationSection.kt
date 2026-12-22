@@ -1,24 +1,22 @@
 package proton.android.pass.features.settings
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import me.proton.core.presentation.R as CoreR
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.ThemedBooleanPreviewProvider
-import proton.android.pass.composecomponents.impl.setting.ColorSettingOption
 import proton.android.pass.composecomponents.impl.setting.ExpressiveSectionTitle
 import proton.android.pass.composecomponents.impl.setting.ExpressiveSettingGroup
+import proton.android.pass.composecomponents.impl.setting.PastelMenuIcon
 import proton.android.pass.composecomponents.impl.setting.SettingOption
 import proton.android.pass.composecomponents.impl.setting.SettingToggle
-import me.proton.core.presentation.compose.R as CoreR
 
 @Composable
 internal fun ApplicationSection(
@@ -30,19 +28,22 @@ internal fun ApplicationSection(
         add {
             SettingOption(
                 text = stringResource(R.string.settings_option_view_logs),
+                leadingIcon = {
+                    PastelMenuIcon(
+                        iconRes = CoreR.drawable.ic_proton_list_bullets,
+                        colors = PastelIconColors.Settings
+                    )
+                },
                 onClick = { onEvent(SettingsContentEvent.ViewLogs) }
             )
         }
         add {
-            ColorSettingOption(
+            SettingOption(
                 text = stringResource(R.string.settings_option_force_sync),
-                textColor = MaterialTheme.colorScheme.onSurface,
-                iconBgColor = PastelIconColors.Settings.container,
-                icon = {
-                    Icon(
-                        painter = painterResource(CoreR.drawable.ic_proton_arrows_rotate),
-                        contentDescription = "",
-                        tint = PastelIconColors.Settings.content
+                leadingIcon = {
+                    PastelMenuIcon(
+                        iconRes = CoreR.drawable.ic_proton_arrows_rotate,
+                        colors = PastelIconColors.Mfa
                     )
                 },
                 onClick = { onEvent(SettingsContentEvent.ForceSync) }
@@ -53,6 +54,12 @@ internal fun ApplicationSection(
                 SettingToggle(
                     text = stringResource(R.string.settings_share_telemetry),
                     isChecked = telemetryStatus.shareTelemetry,
+                    leadingIcon = {
+                        PastelMenuIcon(
+                            iconRes = CoreR.drawable.ic_proton_info_circle,
+                            colors = PastelIconColors.Passkeys
+                        )
+                    },
                     onClick = { onEvent(SettingsContentEvent.TelemetryChange(it)) }
                 )
             }
@@ -60,6 +67,12 @@ internal fun ApplicationSection(
                 SettingToggle(
                     text = stringResource(R.string.settings_share_crashes),
                     isChecked = telemetryStatus.shareCrashes,
+                    leadingIcon = {
+                        PastelMenuIcon(
+                            iconRes = CoreR.drawable.ic_proton_exclamation_circle,
+                            colors = PastelIconColors.Password
+                        )
+                    },
                     onClick = { onEvent(SettingsContentEvent.CrashReportChange(it)) }
                 )
             }
@@ -68,7 +81,10 @@ internal fun ApplicationSection(
 
     Column(modifier = modifier) {
         ExpressiveSectionTitle(text = stringResource(R.string.settings_application_section_title))
-        ExpressiveSettingGroup(items = items)
+        ExpressiveSettingGroup(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            items = items
+        )
     }
 }
 

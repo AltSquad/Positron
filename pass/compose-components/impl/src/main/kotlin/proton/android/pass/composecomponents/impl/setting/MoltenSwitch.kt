@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,6 +32,8 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import proton.android.pass.commonui.api.LocalAppearanceConfig
+import proton.android.pass.commonui.api.SwitchStyle
 
 /**
  * Material 3 Expressive Switch:
@@ -48,6 +52,31 @@ fun MoltenSwitch(
 ) {
     val haptic = LocalHapticFeedback.current
     val colorScheme = MaterialTheme.colorScheme
+    val switchStyle = LocalAppearanceConfig.current.switchStyle
+
+    if (switchStyle == SwitchStyle.STANDARD_MD3) {
+        Switch(
+            modifier = modifier,
+            checked = checked,
+            onCheckedChange = if (onCheckedChange != null) {
+                { next ->
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onCheckedChange(next)
+                }
+            } else null,
+            enabled = enabled,
+            interactionSource = interactionSource,
+            colors = SwitchDefaults.colors(
+                checkedThumbColor = colorScheme.onPrimary,
+                checkedTrackColor = colorScheme.primary,
+                uncheckedThumbColor = colorScheme.outline,
+                uncheckedTrackColor = colorScheme.surfaceContainerHighest,
+                uncheckedBorderColor = colorScheme.outline
+            )
+        )
+        return
+    }
+
     val isPressed by interactionSource.collectIsPressedAsState()
 
     val trackColor by animateColorAsState(

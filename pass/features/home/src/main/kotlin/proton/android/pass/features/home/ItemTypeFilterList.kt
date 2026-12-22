@@ -1,49 +1,54 @@
 /*
  * Copyright (c) 2023-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.features.home
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material.Icon
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
-import me.proton.core.compose.theme.ProtonTheme
-import me.proton.core.compose.theme.defaultSmallNorm
-import me.proton.core.compose.theme.overlineNorm
+import androidx.compose.ui.unit.dp
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
-import proton.android.pass.composecomponents.impl.buttons.CircleButton
 import proton.android.pass.searchoptions.api.SearchFilterType
 import proton.android.pass.searchoptions.api.SearchFilterType.Alias
 import proton.android.pass.searchoptions.api.SearchFilterType.All
@@ -65,44 +70,26 @@ internal fun ItemTypeFilterList(
     onItemTypeClick: (SearchFilterType) -> Unit
 ) {
     Row(
-        modifier = modifier.horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.extraSmall)
+        modifier = modifier
+            .horizontalScroll(rememberScrollState())
+            .padding(vertical = 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.small),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Spacer(modifier = Modifier.width(width = Spacing.mediumSmall))
-        ItemTypeButton(
-            All,
-            selected == All,
-            itemTypeCount.totalCount,
-            onItemTypeClick
-        )
-        ItemTypeButton(Login, selected == Login, itemTypeCount.loginCount, onItemTypeClick)
-        ItemTypeButton(Alias, selected == Alias, itemTypeCount.aliasCount, onItemTypeClick)
-        ItemTypeButton(Note, selected == Note, itemTypeCount.noteCount, onItemTypeClick)
-        ItemTypeButton(
-            CreditCard,
-            selected == CreditCard,
-            itemTypeCount.creditCardCount,
-            onItemTypeClick
-        )
-        ItemTypeButton(
-            Identity,
-            selected == Identity,
-            itemTypeCount.identityCount,
-            onItemTypeClick
-        )
-        ItemTypeButton(
-            Custom,
-            selected == Custom,
-            itemTypeCount.customCount,
-            onItemTypeClick
-        )
-
-        Spacer(modifier = Modifier.width(width = Spacing.mediumSmall))
+        Spacer(modifier = Modifier.width(Spacing.small))
+        ItemTypeChip(All, selected == All, itemTypeCount.totalCount, onItemTypeClick)
+        ItemTypeChip(Login, selected == Login, itemTypeCount.loginCount, onItemTypeClick)
+        ItemTypeChip(Alias, selected == Alias, itemTypeCount.aliasCount, onItemTypeClick)
+        ItemTypeChip(CreditCard, selected == CreditCard, itemTypeCount.creditCardCount, onItemTypeClick)
+        ItemTypeChip(Note, selected == Note, itemTypeCount.noteCount, onItemTypeClick)
+        ItemTypeChip(Identity, selected == Identity, itemTypeCount.identityCount, onItemTypeClick)
+        ItemTypeChip(Custom, selected == Custom, itemTypeCount.customCount, onItemTypeClick)
+        Spacer(modifier = Modifier.width(Spacing.small))
     }
 }
 
 @Composable
-private fun ItemTypeButton(
+private fun ItemTypeChip(
     searchFilterType: SearchFilterType,
     isSelected: Boolean,
     count: Int,
@@ -138,49 +125,76 @@ private fun ItemTypeButton(
         }
     }
 
-    CircleButton(
-        contentPadding = PaddingValues(Spacing.mediumSmall, Spacing.none),
-        color = if (isSelected) {
-            PassTheme.colors.interactionNormMajor1
-        } else {
-            PassTheme.colors.interactionNormMinor1
-        },
-        onClick = { onItemTypeClick(searchFilterType) }
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Spacing.extraSmall)
-        ) {
+    FilterChip(
+        selected = isSelected,
+        onClick = { onItemTypeClick(searchFilterType) },
+        shape = RoundedCornerShape(16.dp),
+        border = FilterChipDefaults.filterChipBorder(
+            enabled = true,
+            selected = isSelected,
+            borderColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f),
+            selectedBorderColor = MaterialTheme.colorScheme.primaryContainer
+        ),
+        colors = FilterChipDefaults.filterChipColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            labelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            iconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer
+        ),
+        leadingIcon = {
             Icon(
-                modifier = Modifier.height(Spacing.medium),
+                modifier = Modifier.size(16.dp),
                 painter = painterResource(id = filterIconRes),
-                contentDescription = stringResource(R.string.item_type_filter_list_icon_content_description),
-                tint = if (isSelected) {
-                    PassTheme.colors.textNorm
-                } else {
-                    PassTheme.colors.textWeak
+                contentDescription = stringResource(R.string.item_type_filter_list_icon_content_description)
+            )
+        },
+        label = {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text = stringResource(id = filterText),
+                    style = MaterialTheme.typography.labelLarge.copy(
+                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Medium
+                    )
+                )
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(
+                            if (isSelected) {
+                                MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+                            } else {
+                                MaterialTheme.colorScheme.surfaceContainerHigh
+                            }
+                        )
+                        .padding(horizontal = 6.dp, vertical = 1.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "$count",
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontWeight = FontWeight.SemiBold
+                        ),
+                        color = if (isSelected) {
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+                    )
                 }
-            )
-
-            Text(
-                text = stringResource(id = filterText),
-                style = ProtonTheme.typography.defaultSmallNorm,
-                color = PassTheme.colors.textNorm
-            )
-
-            Text(
-                text = "$count",
-                style = ProtonTheme.typography.overlineNorm,
-                color = PassTheme.colors.textNorm
-            )
+            }
         }
-    }
+    )
 }
 
 @[Preview Composable]
 internal fun ItemTypeFilterListPreview(@PreviewParameter(ThemePreviewProvider::class) isDark: Boolean) {
     PassTheme(isDark = isDark) {
-        Surface {
+        Surface(color = MaterialTheme.colorScheme.surface) {
             ItemTypeFilterList(
                 selected = Login,
                 itemTypeCount = ItemTypeCount(

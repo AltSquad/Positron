@@ -88,33 +88,48 @@ internal fun SecurityCenterHomeDarkWebMonitoringSection(
 
         AnimatedVisibility(paidDataBreachesVisible, enter = fadeIn(), exit = fadeOut()) {
             if (darkWebMonitoring is SecurityCenterHomeDarkWebMonitoring.PaidDataBreaches) {
-                SecurityCenterCounterRow(
-                    model = SecurityCenterCounterRowModel.Alert(
-                        title = stringResource(id = R.string.security_center_home_row_data_breaches_title),
-                        subtitle = stringResource(id = R.string.security_center_home_row_data_breaches_subtitle),
-                        count = darkWebMonitoring.dataBreachesCount
-                    ),
-                    onClick = { onUiEvent(SecurityCenterHomeUiEvent.OnShowDataBreaches) }
+                proton.android.pass.composecomponents.impl.setting.ExpressiveSettingGroup(
+                    containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainerLow,
+                    items = listOf {
+                        SecurityCenterCounterRow(
+                            model = SecurityCenterCounterRowModel.Alert(
+                                title = stringResource(id = R.string.security_center_home_row_data_breaches_title),
+                                subtitle = stringResource(id = R.string.security_center_home_row_data_breaches_subtitle),
+                                count = darkWebMonitoring.dataBreachesCount
+                            ),
+                            onClick = { onUiEvent(SecurityCenterHomeUiEvent.OnShowDataBreaches) }
+                        )
+                    }
                 )
             }
         }
 
         AnimatedVisibility(paidNoDataBreachesVisible, enter = fadeIn(), exit = fadeOut()) {
-            SecurityCenterCounterRow(
-                model = SecurityCenterCounterRowModel.Success(
-                    title = stringResource(id = R.string.security_center_home_dark_web_monitoring_title),
-                    subtitle = stringResource(id = R.string.security_center_home_row_no_data_breaches_subtitle)
-                ),
-                onClick = { onUiEvent(SecurityCenterHomeUiEvent.OnShowDataBreaches) }
+            proton.android.pass.composecomponents.impl.setting.ExpressiveSettingGroup(
+                containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainerLow,
+                items = listOf {
+                    SecurityCenterCounterRow(
+                        model = SecurityCenterCounterRowModel.Success(
+                            title = stringResource(id = R.string.security_center_home_dark_web_monitoring_title),
+                            subtitle = stringResource(id = R.string.security_center_home_row_no_data_breaches_subtitle)
+                        ),
+                        onClick = { onUiEvent(SecurityCenterHomeUiEvent.OnShowDataBreaches) }
+                    )
+                }
             )
         }
 
         AnimatedVisibility(paidLoadingVisible, enter = fadeIn(), exit = fadeOut()) {
-            SecurityCenterCounterRow(
-                model = SecurityCenterCounterRowModel.Loading(
-                    title = stringResource(id = R.string.security_center_home_dark_web_monitoring_title)
-                ),
-                onClick = { onUiEvent(SecurityCenterHomeUiEvent.OnShowDataBreaches) }
+            proton.android.pass.composecomponents.impl.setting.ExpressiveSettingGroup(
+                containerColor = androidx.compose.material3.MaterialTheme.colorScheme.surfaceContainerLow,
+                items = listOf {
+                    SecurityCenterCounterRow(
+                        model = SecurityCenterCounterRowModel.Loading(
+                            title = stringResource(id = R.string.security_center_home_dark_web_monitoring_title)
+                        ),
+                        onClick = { onUiEvent(SecurityCenterHomeUiEvent.OnShowDataBreaches) }
+                    )
+                }
             )
         }
     }

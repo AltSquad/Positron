@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <string name="on_boarding_autofill_content_v2">Positron fill in login details for you. No typing or copy paste required.</string>
+    <string name="on_boarding_autofill_content_v2">Positron fills in your login details automatically. No typing or copy-paste required.</string>
     <string name="on_boarding_autofill_title_v2">Enjoy the magic of AutoFill</string>
     <string name="on_boarding_autofill_button">Autofill with Positron</string>
     <string name="on_boarding_fingerprint_content">Set Positron to unlock with your fingerprint so only you have access.</string>
     <string name="on_boarding_fingerprint_title">Protect your most sensitive data</string>
     <string name="on_boarding_fingerprint_button">Enable fingerprint lock</string>
-    <string name="on_boarding_last_page_content">Stop sharing your real email address. Instead, hide it with email aliases—a Positron exclusive.</string>
+    <string name="on_boarding_last_page_content">Stop sharing your real email address. Protect your inbox with Hide-My-Email aliases built into Positron.</string>
     <string name="on_boarding_last_page_title">Control what lands in your inbox</string>
     <string name="on_boarding_last_page_button">Start using Positron</string>
     <string name="on_boarding_skip">Not now</string>
@@ -25,10 +25,10 @@
     <string name="onboarding_slide_2_title">Protect your inbox.</string>
     <string name="onboarding_slide_3_title">Stay Informed.</string>
     <string name="onboarding_slide_4_title">Secure sharing.</string>
-    <string name="onboarding_slide_1_subtitle">Securely in one place and protected by the most trusted name in privacy.</string>
-    <string name="onboarding_slide_2_subtitle">Use Hide-My-Email aliases against phishing threats.</string>
-    <string name="onboarding_slide_3_subtitle">Share passwords and sensitive information securely and effortlessly.</string>
-    <string name="onboarding_slide_4_subtitle">Get alerts when your email is found on the Dark web.</string>
-    <string name="create_an_account_button">Create an account</string>
-    <string name="sign_in_button">Sign in</string>
+    <string name="onboarding_slide_1_subtitle">Encrypted end-to-end and powered by Proton Account for zero-knowledge privacy.</string>
+    <string name="onboarding_slide_2_subtitle">Use Hide-My-Email aliases against phishing threats and trackers.</string>
+    <string name="onboarding_slide_3_subtitle">Get alerts when your email appears in a data breach.</string>
+    <string name="onboarding_slide_4_subtitle">Share passwords and sensitive items securely and effortlessly.</string>
+    <string name="create_an_account_button">Create Proton account</string>
+    <string name="sign_in_button">Sign in with Proton</string>
 </resources>

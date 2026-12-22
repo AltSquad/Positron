@@ -24,7 +24,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Surface
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -32,7 +33,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
-import me.proton.core.compose.theme.ProtonTheme
 import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
@@ -179,7 +179,7 @@ internal fun HomeEmptyListPreview(
     @PreviewParameter(ThemedSearchFilterTypePreviewProvider::class) input: Pair<Boolean, SearchFilterType>
 ) {
     PassTheme(isDark = input.first) {
-        Surface {
+        Surface(color = MaterialTheme.colorScheme.surface) {
             HomeEmptyList(
                 filterType = input.second,
                 canCreateItems = true,

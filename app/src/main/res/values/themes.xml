@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="ProtonTheme.Pass" parent="ProtonTheme.Light">
+    <style name="ProtonTheme.Pass" parent="ProtonTheme">
         <item name="brand_norm">@color/cornflower_blue_pass</item>
         <item name="brand_lighten_20">@color/portage_pass</item>
         <item name="brand_darken_20">@color/cornflower_blue_pass</item>
@@ -11,10 +11,24 @@
         <item name="proton_interaction_norm_pressed">@color/portage_pass</item>
         <item name="proton_background_norm">@color/pass_bg</item>
         <item name="android:windowBackground">@color/pass_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="materialButtonStyle">@style/ProtonButton.Rounded</item>
+        <item name="materialButtonOutlinedStyle">@style/ProtonButton.OutlinedButton.Rounded</item>
+        <item name="outlinedButtonStyle">@style/ProtonButton.OutlinedButton.Rounded</item>
     </style>
 
     <style name="ProtonTheme.Pass.AddAccount" parent="ProtonTheme.Pass">
         <item name="add_account_illustration">@drawable/welcome_header_pass</item>
         <item name="add_account_icon">@drawable/logo_pass_with_text_light</item>
+        <item name="add_account_subtitle">@string/welcome_subtitle_pass</item>
+    </style>
+
+    <style name="ProtonTheme.Splash.Pass" parent="ProtonTheme.Splash">
+        <item name="windowSplashScreenBackground">@color/pass_bg</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_positron</item>
+        <item name="postSplashScreenTheme">@style/ProtonTheme.Pass</item>
     </style>
 </resources>

@@ -25,10 +25,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.compose.material3.MaterialTheme
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import proton.android.pass.commonui.api.LifecycleEffect
-import proton.android.pass.commonui.api.PassTheme
 @Composable
 fun PassApp(
     modifier: Modifier = Modifier,
@@ -53,7 +53,7 @@ fun PassApp(
     )
     PassAppContent(
         modifier = modifier
-            .background(color = PassTheme.colors.backgroundStrong)
+            .background(color = MaterialTheme.colorScheme.surfaceContainer)
             .imePadding(),
         appUiState = appUiState,
         needsAuth = needsAuth,

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="cornflower_blue">#FFFF8A6B</color>
-    <color name="cornflower_blue_pass">#FFFF8A6B</color>
-    <color name="portage">#FFFFB4A0</color>
-    <color name="portage_pass">#FFFFB4A0</color>
-    <color name="pass_bg">#FF141218</color>
-    <color name="baltic_sea">#FF1C1A20</color>
-    <color name="cinder">#FF141218</color>
-    <color name="bastille">#FF1C1A20</color>
-    <color name="blackcurrant">#FF211F26</color>
+    <color name="cornflower_blue">#FFC1C6DD</color>
+    <color name="cornflower_blue_pass">#FFB4C5FF</color>
+    <color name="portage">#FFDBE1FF</color>
+    <color name="portage_pass">#FFDBE1FF</color>
+    <color name="pass_bg">#FF121318</color>
+    <color name="baltic_sea">#FF1A1B21</color>
+    <color name="cinder">#FF0D0E13</color>
+    <color name="bastille">#FF1A1B21</color>
+    <color name="blackcurrant">#FF1E1F25</color>
 </resources>

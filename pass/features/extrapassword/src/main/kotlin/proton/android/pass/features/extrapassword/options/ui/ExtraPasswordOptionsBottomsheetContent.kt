@@ -18,11 +18,11 @@
 
 package proton.android.pass.features.extrapassword.options.ui
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import kotlinx.collections.immutable.persistentListOf
-import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetItem
 import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetItemList
 import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetItemTitle
@@ -41,7 +41,7 @@ private fun remove(onClick: () -> Unit): BottomSheetItem = object : BottomSheetI
         get() = {
             BottomSheetItemTitle(
                 text = stringResource(R.string.extra_password_options_remove),
-                color = PassTheme.colors.passwordInteractionNormMajor1
+                color = MaterialTheme.colorScheme.error
             )
         }
     override val subtitle: (@Composable () -> Unit)?

@@ -1,19 +1,19 @@
 /*
  * Copyright (c) 2023-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.features.migrate.confirmvault
@@ -26,11 +26,15 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.material.CircularProgressIndicator
-import androidx.compose.material.Icon
-import androidx.compose.material.Scaffold
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,21 +44,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
-import me.proton.core.compose.component.appbar.ProtonTopAppBar
+import me.proton.core.presentation.R as CoreR
 import proton.android.pass.common.api.None
 import proton.android.pass.common.api.Some
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
-import proton.android.pass.commonui.api.body3Norm
+import proton.android.pass.composecomponents.impl.R as CompR
 import proton.android.pass.composecomponents.impl.buttons.LoadingCircleButton
 import proton.android.pass.composecomponents.impl.container.Circle
 import proton.android.pass.composecomponents.impl.container.PassInfoWarningBanner
-import proton.android.pass.composecomponents.impl.text.Text as PassText
 import proton.android.pass.domain.FolderId
 import proton.android.pass.domain.ShareId
 import proton.android.pass.features.migrate.R
-import proton.android.pass.composecomponents.impl.R as CompR
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun MigrateConfirmVaultContents(
     modifier: Modifier = Modifier,
@@ -64,6 +67,7 @@ internal fun MigrateConfirmVaultContents(
     onClose: () -> Unit,
     onConfirm: () -> Unit
 ) {
+    val colorScheme = MaterialTheme.colorScheme
     val hasSelection = state.selectedShareId is Some
     val folderSelected = state.selectedFolderId !is None
 
@@ -97,20 +101,23 @@ internal fun MigrateConfirmVaultContents(
 
     Scaffold(
         modifier = modifier.systemBarsPadding(),
+        containerColor = colorScheme.surface,
         topBar = {
-            ProtonTopAppBar(
-                modifier = Modifier.fillMaxWidth(),
+            TopAppBar(
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = colorScheme.surface
+                ),
                 title = {},
                 navigationIcon = {
                     Circle(
                         modifier = Modifier.padding(Spacing.mediumSmall, Spacing.extraSmall),
-                        backgroundColor = PassTheme.colors.interactionNormMinor1,
+                        backgroundColor = colorScheme.secondaryContainer,
                         onClick = onClose
                     ) {
                         Icon(
-                            painter = painterResource(me.proton.core.presentation.R.drawable.ic_proton_cross),
+                            painter = painterResource(CoreR.drawable.ic_proton_cross),
                             contentDescription = stringResource(CompR.string.action_close),
-                            tint = PassTheme.colors.interactionNormMajor2
+                            tint = colorScheme.onSecondaryContainer
                         )
                     }
                 },
@@ -121,17 +128,21 @@ internal fun MigrateConfirmVaultContents(
                             vertical = Spacing.extraSmall
                         ),
                         color = if (hasSelection) {
-                            PassTheme.colors.interactionNormMajor1
+                            colorScheme.primary
                         } else {
-                            PassTheme.colors.interactionNormMinor2
+                            colorScheme.surfaceContainerHighest
                         },
                         isLoading = state.isLoading.value(),
                         buttonEnabled = hasSelection,
                         text = {
                             Text(
                                 text = stringResource(R.string.migrate_item_confirm_confirm_button),
-                                color = PassTheme.colors.textInvert,
-                                style = PassTheme.typography.body3Norm()
+                                color = if (hasSelection) {
+                                    colorScheme.onPrimary
+                                } else {
+                                    colorScheme.onSurfaceVariant
+                                },
+                                style = MaterialTheme.typography.labelLarge
                             )
                         },
                         onClick = onConfirm
@@ -141,11 +152,13 @@ internal fun MigrateConfirmVaultContents(
         }
     ) { innerPadding ->
         Column(modifier = Modifier.padding(innerPadding)) {
-            PassText.Body1Regular(
+            Text(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = Spacing.medium, vertical = Spacing.medium),
                 text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color = colorScheme.onSurface,
                 textAlign = TextAlign.Center
             )
 
@@ -157,7 +170,7 @@ internal fun MigrateConfirmVaultContents(
                     PassInfoWarningBanner(
                         modifier = Modifier.align(Alignment.CenterHorizontally),
                         text = stringResource(id = R.string.migrate_item_warning_history),
-                        backgroundColor = PassTheme.colors.interactionNormMinor1
+                        backgroundColor = colorScheme.tertiaryContainer
                     )
                 }
 
@@ -165,7 +178,7 @@ internal fun MigrateConfirmVaultContents(
                     PassInfoWarningBanner(
                         modifier = Modifier.align(Alignment.CenterHorizontally),
                         text = stringResource(id = R.string.migrate_item_warning_secure_link),
-                        backgroundColor = PassTheme.colors.interactionNormMinor1
+                        backgroundColor = colorScheme.tertiaryContainer
                     )
                 }
             }
@@ -177,7 +190,7 @@ internal fun MigrateConfirmVaultContents(
                         .fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    CircularProgressIndicator()
+                    CircularProgressIndicator(color = colorScheme.primary)
                 }
             } else {
                 MigrateVaultSelectorContents(

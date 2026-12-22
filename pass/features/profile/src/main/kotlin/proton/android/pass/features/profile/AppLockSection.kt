@@ -1,28 +1,26 @@
 package proton.android.pass.features.profile
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import me.proton.core.presentation.R as CoreR
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.ThemePairPreviewProvider
-import proton.android.pass.composecomponents.impl.setting.ColorSettingOption
 import proton.android.pass.composecomponents.impl.setting.ExpressiveSectionTitle
 import proton.android.pass.composecomponents.impl.setting.ExpressiveSettingGroup
+import proton.android.pass.composecomponents.impl.setting.PastelMenuIcon
 import proton.android.pass.composecomponents.impl.setting.SettingOption
 import proton.android.pass.composecomponents.impl.setting.SettingToggle
 import proton.android.pass.preferences.AppLockTimePreference
 import proton.android.pass.preferences.value
-import me.proton.core.presentation.compose.R as CoreR
 
 @Composable
 internal fun AppLockSection(
@@ -53,6 +51,12 @@ internal fun AppLockSection(
                 text = unlockMethodValue,
                 label = unlockMethodLabel,
                 isLoading = appLockSectionState is AppLockSectionState.Loading,
+                leadingIcon = {
+                    PastelMenuIcon(
+                        iconRes = CoreR.drawable.ic_proton_lock,
+                        colors = PastelIconColors.Security
+                    )
+                },
                 onClick = { onEvent(ProfileUiEvent.OnAppLockTypeClick) }
             )
         }
@@ -62,6 +66,12 @@ internal fun AppLockSection(
                     SettingOption(
                         label = stringResource(R.string.app_lock_config_app_lock_time),
                         text = getAppLockTimePreferenceText(appLockSectionState.appLockTimePreference),
+                        leadingIcon = {
+                            PastelMenuIcon(
+                                iconRes = CoreR.drawable.ic_proton_clock,
+                                colors = PastelIconColors.Note
+                            )
+                        },
                         onClick = { onEvent(ProfileUiEvent.OnAppLockTimeClick) }
                     )
                 }
@@ -70,7 +80,13 @@ internal fun AppLockSection(
                 add {
                     SettingOption(
                         label = stringResource(R.string.app_lock_config_app_lock_time),
-                        text = secondsToText(seconds = appLockSectionState.seconds)
+                        text = secondsToText(seconds = appLockSectionState.seconds),
+                        leadingIcon = {
+                            PastelMenuIcon(
+                                iconRes = CoreR.drawable.ic_proton_clock,
+                                colors = PastelIconColors.Note
+                            )
+                        }
                     )
                 }
             }
@@ -79,6 +95,12 @@ internal fun AppLockSection(
                     SettingOption(
                         label = stringResource(R.string.app_lock_config_app_lock_time),
                         text = getAppLockTimePreferenceText(appLockSectionState.appLockTimePreference),
+                        leadingIcon = {
+                            PastelMenuIcon(
+                                iconRes = CoreR.drawable.ic_proton_clock,
+                                colors = PastelIconColors.Note
+                            )
+                        },
                         onClick = { onEvent(ProfileUiEvent.OnAppLockTimeClick) }
                     )
                 }
@@ -87,7 +109,13 @@ internal fun AppLockSection(
                 add {
                     SettingOption(
                         label = stringResource(R.string.app_lock_config_app_lock_time),
-                        text = secondsToText(seconds = appLockSectionState.seconds)
+                        text = secondsToText(seconds = appLockSectionState.seconds),
+                        leadingIcon = {
+                            PastelMenuIcon(
+                                iconRes = CoreR.drawable.ic_proton_clock,
+                                colors = PastelIconColors.Note
+                            )
+                        }
                     )
                 }
             }
@@ -96,6 +124,12 @@ internal fun AppLockSection(
                     SettingOption(
                         label = stringResource(R.string.app_lock_config_app_lock_time),
                         text = getAppLockTimePreferenceText(appLockSectionState.appLockTimePreference),
+                        leadingIcon = {
+                            PastelMenuIcon(
+                                iconRes = CoreR.drawable.ic_proton_clock,
+                                colors = PastelIconColors.Note
+                            )
+                        },
                         onClick = { onEvent(ProfileUiEvent.OnAppLockTimeClick) }
                     )
                 }
@@ -104,7 +138,13 @@ internal fun AppLockSection(
                 add {
                     SettingOption(
                         label = stringResource(R.string.app_lock_config_app_lock_time),
-                        text = secondsToText(seconds = appLockSectionState.seconds)
+                        text = secondsToText(seconds = appLockSectionState.seconds),
+                        leadingIcon = {
+                            PastelMenuIcon(
+                                iconRes = CoreR.drawable.ic_proton_clock,
+                                colors = PastelIconColors.Note
+                            )
+                        }
                     )
                 }
             }
@@ -117,6 +157,12 @@ internal fun AppLockSection(
                     text = stringResource(R.string.app_lock_config_use_system_lock_when_biometric_fails),
                     isChecked = appLockSectionState.biometricSystemLockPreference.value(),
                     isEnabled = !isToggleLocked,
+                    leadingIcon = {
+                        PastelMenuIcon(
+                            iconRes = CoreR.drawable.ic_proton_key,
+                            colors = PastelIconColors.Passkeys
+                        )
+                    },
                     belowContent = if (isToggleLocked) {
                         {
                             Text(
@@ -134,15 +180,12 @@ internal fun AppLockSection(
         }
         if (appLockSectionState is PinSection) {
             add {
-                ColorSettingOption(
+                SettingOption(
                     text = stringResource(R.string.profile_option_change_pin_code),
-                    textColor = MaterialTheme.colorScheme.onSurface,
-                    iconBgColor = PastelIconColors.Security.container,
-                    icon = {
-                        Icon(
-                            painter = painterResource(CoreR.drawable.ic_proton_grid_3),
-                            contentDescription = "",
-                            tint = PastelIconColors.Security.content
+                    leadingIcon = {
+                        PastelMenuIcon(
+                            iconRes = CoreR.drawable.ic_proton_grid_3,
+                            colors = PastelIconColors.Mfa
                         )
                     },
                     onClick = { onEvent(ProfileUiEvent.OnChangePinClick) }
@@ -153,7 +196,10 @@ internal fun AppLockSection(
 
     Column(modifier = modifier) {
         ExpressiveSectionTitle(text = stringResource(R.string.profile_security))
-        ExpressiveSettingGroup(items = items)
+        ExpressiveSettingGroup(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            items = items
+        )
     }
 }
 

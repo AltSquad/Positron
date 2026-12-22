@@ -30,21 +30,25 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.IconButton
-import androidx.compose.material.Surface
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.unit.dp
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
-import proton.android.pass.composecomponents.impl.container.roundedContainer
 import proton.android.pass.composecomponents.impl.icon.Icon
-import proton.android.pass.composecomponents.impl.text.Text
 import proton.android.pass.domain.PasswordHistoryEntryId
 import proton.android.pass.features.itemcreate.common.UIHiddenState
 import proton.android.pass.features.password.R
@@ -70,71 +74,87 @@ fun PasswordHistoryItem(
         is UIHiddenState.Empty -> ""
     }
 
-    Row(
-        modifier = modifier
-            .roundedContainer(
-                backgroundColor = Color.Transparent,
-                borderColor = PassTheme.colors.textWeak
-            )
-            .padding(all = Spacing.medium),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLow
     ) {
-        Column(
-            modifier = Modifier.weight(1f)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = Spacing.medium, vertical = Spacing.mediumSmall),
+            horizontalArrangement = Arrangement.spacedBy(Spacing.small),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            AnimatedContent(
-                targetState = password,
-                transitionSpec = {
-                    fadeIn().togetherWith(fadeOut())
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
+                AnimatedContent(
+                    targetState = password,
+                    transitionSpec = {
+                        fadeIn().togetherWith(fadeOut())
+                    }
+                ) { pass ->
+                    Text(
+                        modifier = Modifier.clickable {
+                            onPasswordClick()
+                        },
+                        text = pass,
+                        style = MaterialTheme.typography.bodyLarge.copy(
+                            fontFamily = if (isPasswordVisible) FontFamily.Monospace else FontFamily.Default,
+                            fontWeight = FontWeight.Medium
+                        ),
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
                 }
-            ) { pass ->
-                Text.Body1Regular(
-                    modifier = Modifier.clickable {
-                        onPasswordClick()
+
+                Spacer(modifier = Modifier.height(height = Spacing.extraSmall))
+
+                Text(
+                    text = when (val label = item.dateLabel) {
+                        is PasswordDateLabel.Today ->
+                            stringResource(R.string.password_history_today, label.time)
+                        is PasswordDateLabel.Yesterday ->
+                            stringResource(R.string.password_history_yesterday, label.time)
+                        is PasswordDateLabel.DaysAgo ->
+                            stringResource(R.string.password_history_before_yesterday, label.days, label.time)
                     },
-                    text = pass,
-                    color = PassTheme.colors.textWeak
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
-            Spacer(modifier = Modifier.height(height = Spacing.small))
-
-            Text.Body1Regular(
-                text = when (val label = item.dateLabel) {
-                    is PasswordDateLabel.Today ->
-                        stringResource(R.string.password_history_today, label.time)
-                    is PasswordDateLabel.Yesterday ->
-                        stringResource(R.string.password_history_yesterday, label.time)
-                    is PasswordDateLabel.DaysAgo ->
-                        stringResource(R.string.password_history_before_yesterday, label.days, label.time)
-                },
-                color = PassTheme.colors.textWeak
-            )
-        }
-
-        Row {
-            IconButton(
-                onClick = {
-                    onChangeVisibility(!isPasswordVisible)
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.extraSmall)) {
+                FilledTonalIconButton(
+                    colors = IconButtonDefaults.filledTonalIconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                    ),
+                    onClick = {
+                        onChangeVisibility(!isPasswordVisible)
+                    }
+                ) {
+                    Icon.Default(
+                        id = if (isPasswordVisible) PresentationR.drawable.ic_proton_eye_slash
+                        else PresentationR.drawable.ic_proton_eye,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
-            ) {
-                Icon.Default(
-                    id = if (isPasswordVisible) PresentationR.drawable.ic_proton_eye_slash
-                    else PresentationR.drawable.ic_proton_eye,
-                    tint = PassTheme.colors.passwordInteractionNormMajor2
-                )
-            }
 
-            IconButton(
-                onClick = {
-                    onThreeDotsClick()
+                FilledTonalIconButton(
+                    colors = IconButtonDefaults.filledTonalIconButtonColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                    ),
+                    onClick = {
+                        onThreeDotsClick()
+                    }
+                ) {
+                    Icon.Default(
+                        id = PresentationR.drawable.ic_proton_three_dots_vertical,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
-            ) {
-                Icon.Default(
-                    id = PresentationR.drawable.ic_proton_three_dots_vertical,
-                    tint = PassTheme.colors.passwordInteractionNormMajor2
-                )
             }
         }
     }

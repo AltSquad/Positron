@@ -26,8 +26,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.Divider
-import androidx.compose.material.Surface
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateMapOf
@@ -198,9 +199,9 @@ fun SelectVaultBottomsheetContent(
                 )
 
                 if (index < state.vaults.lastIndex) {
-                    Divider(
+                    HorizontalDivider(
                         modifier = Modifier.padding(horizontal = PassTheme.dimens.bottomsheetHorizontalPadding),
-                        color = PassTheme.colors.inputBackgroundStrong
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
                     )
                 }
             }

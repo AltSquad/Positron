@@ -19,29 +19,37 @@
 package proton.android.pass.features.item.details.passkey.bottomsheet.ui
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Icon
-import androidx.compose.material.Surface
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
+import androidx.compose.ui.unit.dp
 import kotlinx.datetime.Instant
 import proton.android.pass.commonui.api.PassTheme
+import proton.android.pass.commonui.api.PastelIconColors
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemePreviewProvider
 import proton.android.pass.commonui.api.asAnnotatedString
 import proton.android.pass.commonui.api.bottomSheet
 import proton.android.pass.composecomponents.impl.bottomsheet.BottomSheetTitle
-import proton.android.pass.composecomponents.impl.container.roundedContainer
-import proton.android.pass.composecomponents.impl.form.PassDivider
 import proton.android.pass.composecomponents.impl.item.SectionSubtitle
 import proton.android.pass.composecomponents.impl.item.SectionTitle
 import proton.android.pass.composecomponents.impl.utils.passFormattedDateText
@@ -63,41 +71,42 @@ internal fun PasskeyDetailBottomSheetContent(modifier: Modifier = Modifier, pass
     ) {
         BottomSheetTitle(title = stringResource(R.string.passkey_detail_bottomsheet_title))
 
-        Column(
-            modifier = Modifier.roundedContainer(
-                backgroundColor = PassTheme.colors.bottomSheetBackground,
-                borderColor = PassTheme.colors.inputBorderNorm
-            )
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerLow
         ) {
-            PasskeyDetailRow(
-                title = stringResource(R.string.passkey_detail_bottomsheet_username),
-                subtitle = passkey.userName,
-                icon = CompR.drawable.ic_person_key
-            )
+            Column(modifier = Modifier.fillMaxWidth()) {
+                PasskeyDetailRow(
+                    title = stringResource(R.string.passkey_detail_bottomsheet_username),
+                    subtitle = passkey.userName,
+                    icon = CompR.drawable.ic_person_key
+                )
 
-            PassDivider()
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
 
-            PasskeyDetailRow(
-                title = stringResource(R.string.passkey_detail_bottomsheet_domain),
-                subtitle = passkey.domain,
-                icon = CoreR.drawable.ic_proton_earth
-            )
+                PasskeyDetailRow(
+                    title = stringResource(R.string.passkey_detail_bottomsheet_domain),
+                    subtitle = passkey.domain,
+                    icon = CoreR.drawable.ic_proton_earth
+                )
 
-            PassDivider()
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
 
-            PasskeyDetailRow(
-                title = stringResource(R.string.passkey_detail_bottomsheet_key),
-                subtitle = passkey.id.value,
-                icon = CoreR.drawable.ic_proton_key
-            )
+                PasskeyDetailRow(
+                    title = stringResource(R.string.passkey_detail_bottomsheet_key),
+                    subtitle = passkey.id.value,
+                    icon = CoreR.drawable.ic_proton_key
+                )
 
-            PassDivider()
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
 
-            PasskeyDetailRow(
-                title = stringResource(R.string.passkey_detail_bottomsheet_created),
-                subtitle = passFormattedDateText(endInstant = passkey.createTime),
-                icon = CoreR.drawable.ic_proton_calendar_today
-            )
+                PasskeyDetailRow(
+                    title = stringResource(R.string.passkey_detail_bottomsheet_created),
+                    subtitle = passFormattedDateText(endInstant = passkey.createTime),
+                    icon = CoreR.drawable.ic_proton_calendar_today
+                )
+            }
         }
     }
 }
@@ -116,11 +125,20 @@ private fun PasskeyDetailRow(
         horizontalArrangement = Arrangement.spacedBy(Spacing.medium),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(
-            painter = painterResource(id = icon),
-            contentDescription = null,
-            tint = PassTheme.colors.loginInteractionNormMajor2
-        )
+        Box(
+            modifier = Modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(PastelIconColors.Passkeys.container),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                modifier = Modifier.size(20.dp),
+                painter = painterResource(id = icon),
+                contentDescription = null,
+                tint = PastelIconColors.Passkeys.content
+            )
+        }
 
         Column(
             modifier = Modifier.weight(1f),

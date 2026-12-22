@@ -1,19 +1,19 @@
 /*
  * Copyright (c) 2024-2026 Proton AG
- * This file is part of Proton AG and Proton Pass.
+ * This file is part of Proton AG and Positron.
  *
- * Proton Pass is free software: you can redistribute it and/or modify
+ * Positron is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
  *
- * Proton Pass is distributed in the hope that it will be useful,
+ * Positron is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with Proton Pass.  If not, see <https://www.gnu.org/licenses/>.
+ * along with Positron.  If not, see <https://www.gnu.org/licenses/>.
  */
 
 package proton.android.pass.features.item.options.aliases.trash.dialogs.ui
@@ -26,24 +26,25 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.Checkbox
-import androidx.compose.material.CheckboxDefaults
-import androidx.compose.material.CircularProgressIndicator
-import androidx.compose.material.Surface
-import androidx.compose.material.Text
-import androidx.compose.material.TextButton
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CheckboxDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import me.proton.core.compose.component.ProtonDialogTitle
-import me.proton.core.compose.theme.ProtonTheme
 import proton.android.pass.commonui.api.PassTheme
 import proton.android.pass.commonui.api.Spacing
 import proton.android.pass.commonui.api.ThemedBooleanPreviewProvider
@@ -63,96 +64,109 @@ internal fun ItemOptionsAliasTrashDialogContent(
 ) = with(state) {
     NoPaddingDialog(
         modifier = modifier.padding(horizontal = Spacing.medium),
-        backgroundColor = PassTheme.colors.backgroundStrong,
+        backgroundColor = MaterialTheme.colorScheme.surfaceContainerHigh,
         onDismissRequest = {
             if (!isLoading) {
                 onUiEvent(ItemOptionsAliasTrashDialogUiEvent.OnDismiss)
             }
         }
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = Spacing.large),
-            verticalArrangement = Arrangement.spacedBy(space = Spacing.mediumSmall)
+        Surface(
+            shape = RoundedCornerShape(28.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh
         ) {
-            ProtonDialogTitle(
-                modifier = Modifier.padding(
-                    top = Spacing.large,
-                    bottom = Spacing.medium
-                ),
-                title = stringResource(id = R.string.item_options_alias_trash_dialog_title)
-            )
-
-            Text(
-                text = stringResource(id = R.string.item_options_alias_trash_dialog_message),
-                style = ProtonTheme.typography.body1Regular
-            )
-
-            Row(
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable {
-                        ItemOptionsAliasTrashDialogUiEvent
-                            .OnRemindMeChange(!isRemindMeEnabled)
-                            .also(onUiEvent)
-                    }
-                    .offset(x = -Spacing.small),
-                verticalAlignment = Alignment.CenterVertically
+                    .padding(horizontal = Spacing.large),
+                verticalArrangement = Arrangement.spacedBy(space = Spacing.mediumSmall)
             ) {
-                Checkbox(
-                    colors = CheckboxDefaults.colors(
-                        checkedColor = PassTheme.colors.interactionNormMajor2
+                Text(
+                    modifier = Modifier.padding(
+                        top = Spacing.large,
+                        bottom = Spacing.extraSmall
                     ),
-                    checked = isRemindMeEnabled,
-                    onCheckedChange = { isChecked ->
-                        onUiEvent(ItemOptionsAliasTrashDialogUiEvent.OnRemindMeChange(isChecked))
-                    }
+                    text = stringResource(id = R.string.item_options_alias_trash_dialog_title),
+                    style = MaterialTheme.typography.headlineSmall.copy(
+                        fontWeight = FontWeight.SemiBold
+                    ),
+                    color = MaterialTheme.colorScheme.onSurface
                 )
 
                 Text(
-                    text = stringResource(id = R.string.item_options_alias_trash_dialog_checkbox_text),
-                    style = ProtonTheme.typography.body2Regular,
-                    color = PassTheme.colors.textNorm
+                    text = stringResource(id = R.string.item_options_alias_trash_dialog_message),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-            }
 
-            if (isLoading) {
-                Box(
+                Row(
                     modifier = Modifier
-                        .align(alignment = Alignment.End)
-                        .padding(bottom = Spacing.medium)
+                        .fillMaxWidth()
+                        .clickable {
+                            ItemOptionsAliasTrashDialogUiEvent
+                                .OnRemindMeChange(!isRemindMeEnabled)
+                                .also(onUiEvent)
+                        }
+                        .offset(x = -Spacing.small),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.height(48.dp)
+                    Checkbox(
+                        colors = CheckboxDefaults.colors(
+                            checkedColor = MaterialTheme.colorScheme.primary,
+                            checkmarkColor = MaterialTheme.colorScheme.onPrimary,
+                            uncheckedColor = MaterialTheme.colorScheme.outline
+                        ),
+                        checked = isRemindMeEnabled,
+                        onCheckedChange = { isChecked ->
+                            onUiEvent(ItemOptionsAliasTrashDialogUiEvent.OnRemindMeChange(isChecked))
+                        }
+                    )
+
+                    Text(
+                        text = stringResource(id = R.string.item_options_alias_trash_dialog_checkbox_text),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
-            } else {
-                Column(
-                    modifier = Modifier
-                        .align(alignment = Alignment.End)
-                        .padding(bottom = Spacing.medium)
-                ) {
-                    ItemOptionsAliasTrashDialogButton(
-                        textResId = R.string.item_options_alias_trash_dialog_button_text_disable,
-                        onClick = {
-                            onUiEvent(ItemOptionsAliasTrashDialogUiEvent.OnDisable)
-                        }
-                    )
 
-                    ItemOptionsAliasTrashDialogButton(
-                        textResId = R.string.item_options_alias_trash_dialog_button_text_trash,
-                        onClick = {
-                            onUiEvent(ItemOptionsAliasTrashDialogUiEvent.OnTrash)
-                        }
-                    )
+                if (isLoading) {
+                    Box(
+                        modifier = Modifier
+                            .align(alignment = Alignment.End)
+                            .padding(bottom = Spacing.medium)
+                    ) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(32.dp),
+                            strokeWidth = 3.dp
+                        )
+                    }
+                } else {
+                    Column(
+                        modifier = Modifier
+                            .align(alignment = Alignment.End)
+                            .padding(bottom = Spacing.medium)
+                    ) {
+                        ItemOptionsAliasTrashDialogButton(
+                            textResId = R.string.item_options_alias_trash_dialog_button_text_disable,
+                            onClick = {
+                                onUiEvent(ItemOptionsAliasTrashDialogUiEvent.OnDisable)
+                            }
+                        )
 
-                    ItemOptionsAliasTrashDialogButton(
-                        textResId = CompR.string.action_cancel,
-                        onClick = {
-                            onUiEvent(ItemOptionsAliasTrashDialogUiEvent.OnDismiss)
-                        }
-                    )
+                        ItemOptionsAliasTrashDialogButton(
+                            textResId = R.string.item_options_alias_trash_dialog_button_text_trash,
+                            onClick = {
+                                onUiEvent(ItemOptionsAliasTrashDialogUiEvent.OnTrash)
+                            }
+                        )
+
+                        ItemOptionsAliasTrashDialogButton(
+                            textResId = CompR.string.action_cancel,
+                            onClick = {
+                                onUiEvent(ItemOptionsAliasTrashDialogUiEvent.OnDismiss)
+                            }
+                        )
+                    }
                 }
             }
         }
@@ -171,8 +185,8 @@ private fun ColumnScope.ItemOptionsAliasTrashDialogButton(
     ) {
         Text(
             text = stringResource(id = textResId),
-            style = ProtonTheme.typography.body2Regular,
-            color = PassTheme.colors.interactionNormMajor2
+            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+            color = MaterialTheme.colorScheme.primary
         )
     }
 }
@@ -184,7 +198,7 @@ internal fun ItemOptionsAliasTrashDialogPreview(
     val (isDark, isRemindMeEnabled) = input
 
     PassTheme(isDark = isDark) {
-        Surface {
+        Surface(color = MaterialTheme.colorScheme.surface) {
             ItemOptionsAliasTrashDialogContent(
                 state = ItemOptionsAliasTrashDialogState(
                     isLoadingState = IsLoadingState.NotLoading,

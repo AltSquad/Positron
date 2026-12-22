@@ -75,5 +75,8 @@ sealed interface ProfileUiEvent {
     @JvmInline
     value class OnStorageFullClick(val canUpgrade: Boolean) : ProfileUiEvent
 
+    data object OnSyncClick : ProfileUiEvent
+
+    data object OnVaultsClick : ProfileUiEvent
 
 }

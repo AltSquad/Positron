@@ -28,35 +28,39 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.PagerState
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
-import proton.android.pass.commonui.api.PassPalette
 import proton.android.pass.commonui.api.Spacing
 
 @Composable
 fun LineIndicator(modifier: Modifier = Modifier, pagerState: PagerState) {
     Row(
         modifier = modifier
-            .padding(Spacing.medium)
+            .padding(horizontal = Spacing.medium, vertical = Spacing.small)
             .fillMaxWidth(),
-        horizontalArrangement = Arrangement.Start
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         repeat(pagerState.pageCount) { iteration ->
             val isSelected = pagerState.currentPage == iteration
             val animatedColor by animateColorAsState(
-                targetValue = if (isSelected) PassPalette.White100 else PassPalette.White10,
-                animationSpec = tween(durationMillis = 300)
+                targetValue = if (isSelected) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerHighest
+                },
+                animationSpec = tween(durationMillis = 280),
+                label = "welcome_indicator_color"
             )
             Box(
                 modifier = Modifier
-                    .padding(Spacing.extraSmall)
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(CircleShape)
                     .background(animatedColor)
-                    .weight(1f)
+                    .weight(if (isSelected) 1.6f else 1f)
                     .height(6.dp)
             )
         }
