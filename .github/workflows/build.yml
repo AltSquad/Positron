@@ -12,7 +12,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
 
     steps:
       - name: Checkout repository
@@ -26,9 +26,14 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+          gradle-home-cache-cleanup: true
 
       - name: Build Positron fdroidProdRelease APK
-        run: ./gradlew :app:assembleFdroidProdRelease -PdisableSentryUpload=true --no-daemon --stacktrace
+        env:
+          GRADLE_OPTS: -Xms2g -Xmx10g -XX:+UseParallelGC -Dfile.encoding=UTF-8
+        run: ./gradlew :app:assembleFdroidProdRelease -PdisableSentryUpload=true -Pandroid.enableR8.fullMode=false -Dorg.gradle.jvmargs="-Xms2g -Xmx10g -XX:+UseParallelGC -Dfile.encoding=UTF-8" --no-daemon --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
